@@ -1,0 +1,57 @@
+{
+ "id": "neon-alley",
+ "name": "Hẻm neon",
+ "style": "cyberpunk",
+ "note": "Con hẻm mưa đêm, biển hiệu soi bóng xuống mặt đường ướt.",
+ "palette": [
+  "#06060e",
+  "#1b1a40",
+  "#ff2f79",
+  "#22d3ea",
+  "#ffd2a0"
+ ],
+ "quiet": "top",
+ "thumb": "thumb.jpg",
+ "params": [
+  {
+   "id": "rain",
+   "label": "Lượng mưa",
+   "min": 0,
+   "max": 2,
+   "step": 0.05,
+   "value": 1
+  },
+  {
+   "id": "wet",
+   "label": "Độ ướt mặt đường",
+   "min": 0,
+   "max": 1.5,
+   "step": 0.05,
+   "value": 1
+  },
+  {
+   "id": "flick",
+   "label": "Chập chờn",
+   "min": 0,
+   "max": 1,
+   "step": 0.05,
+   "value": 0.7
+  },
+  {
+   "id": "fps",
+   "label": "Khung hình mỗi giây",
+   "min": 15,
+   "max": 60,
+   "step": 5,
+   "value": 30
+  },
+  {
+   "id": "res",
+   "label": "Độ nét",
+   "min": 0.5,
+   "max": 1,
+   "step": 0.05,
+   "value": 1
+  }
+ ]
+}

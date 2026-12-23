@@ -1,0 +1,13 @@
+/* The lean is one angle for the whole family. Type leans, and so does every bar and strip that belongs to type. */
+.tg { --lean: -11deg; }
+.tg-num, .tg-ttl { font-family: var(--font, 'Big Shoulders Variable'); font-variation-settings: 'opsz' 72; font-weight: 900; transform: skewX(var(--lean, -11deg)); margin: 0; }
+.tg-num { display: inline-block; line-height: .8; letter-spacing: -.02em; text-box: trim-both cap alphabetic; font-variant-numeric: tabular-nums; }
+.tg-ttl { line-height: 1.1; letter-spacing: -.008em; }
+.tg-st { font-family: 'Big Shoulders Stencil Variable'; font-weight: 900; }
+.tg-txt { font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: calc(22px * var(--t)); line-height: 1.24; margin: 0; }
+.tg-dim { color: var(--muted); }
+.tg-hot { color: var(--accent); }
+.tg-svg { display: block; overflow: visible; flex: none; }
+.tg-svg text { font-family: 'Barlow Condensed', sans-serif; font-weight: 600; fill: var(--ink); }
+/* Sideways type leans along its own line, which now runs down the screen. */
+.vertical :is(.tg-num, .tg-ttl):not(.tach *, .g *, .pass *, .month *, .habit *, .bars *, .lap *, .decal *) { transform: skewY(11deg); line-height: 1.16; text-box: normal; }

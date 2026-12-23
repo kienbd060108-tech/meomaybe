@@ -1,0 +1,85 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><title>Đèo đêm</title><body><script src="../_kit/kit.js"></script><script>
+/* A mountain pass from the lookout. The road is a spline baked to a map (distance across, metres along, height);
+   the hillside is ray-marched once per resolution into a buffer. Each frame only lights that buffer:
+   long-exposure trails, headlights that sweep the trees, reflector posts that wake up as cars come near. */
+const PTS=[[128,8],[70,26],[22,40],[-22,52],[-44,62],[-49,74],[-36,84],[0,90],[42,98],[76,110],[90,124],[82,139],[56,147],[14,154],[-34,166],[-66,182],[-74,200],[-58,214],[-16,224],[34,238],[62,256],[60,276],[34,290],[-14,306],[-56,328],[-60,352],[-30,374],[24,398],[60,430],[50,470],[0,520]];
+MM.run({
+pack:{id:'touge-night',name:'Đèo đêm',style:'cars-jdm',note:'Đường đèo nhìn từ đài quan sát: vệt đèn xe phơi sáng, cọc phản quang sáng lên khi xe tới gần.',palette:['#060a14','#13243f','#d8321f','#ffb258','#eaf2ff'],quiet:'top-left',
+ params:[{id:'traffic',label:'Lượng xe',min:0,max:8,step:1,value:6},{id:'speed',label:'Tốc độ xe',min:.2,max:2.5,step:.05,value:1},{id:'trail',label:'Độ dài vệt đèn',min:.2,max:2.5,step:.05,value:1},{id:'city',label:'Đèn thành phố',min:0,max:2,step:.05,value:1}]},
+init(k){
+ /* resample a Catmull–Rom spline to 256 points */
+ const M=256,raw=[],n=PTS.length;for(let i=0;i<n-1;i++)for(let j=0;j<24;j++){const t=j/24,p=[PTS[Math.max(0,i-1)],PTS[i],PTS[i+1],PTS[Math.min(n-1,i+2)]],c=q=>.5*(2*p[1][q]+(p[2][q]-p[0][q])*t+(2*p[0][q]-5*p[1][q]+4*p[2][q]-p[3][q])*t*t+(3*p[1][q]-p[0][q]-3*p[2][q]+p[3][q])*t*t*t);raw.push([c(0),c(1)]);}
+ let L=0;const acc=[0];for(let i=1;i<raw.length;i++){L+=Math.hypot(raw[i][0]-raw[i-1][0],raw[i][1]-raw[i-1][1]);acc.push(L);}
+ const pt=new Float32Array(M*2);let j=0;for(let i=0;i<M;i++){const s=L*i/(M-1);while(j<acc.length-2&&acc[j+1]<s)j++;const t=Math.min(1,(s-acc[j])/(acc[j+1]-acc[j]));pt[i*2]=raw[j][0]+(raw[j+1][0]-raw[j][0])*t;pt[i*2+1]=raw[j][1]+(raw[j+1][1]-raw[j][1])*t;}
+ this.len=L;
+ const geo=`#define X0 -190.
+#define XS 400.
+#define ZS 560.
+float base(vec2 q){float z=q.y;float y=34.-z*.33+z*z*.00012;y+=.55*max(0.,q.x-78.-.05*z)+.004*pow(max(0.,q.x-70.),2.);y-=.10*max(0.,-q.x-40.);y+=(vn(q*.018+5.)-.5)*16.;return y;}
+`;
+ const mp=k.prog(geo+`uniform vec2 uPt[256];uniform float uLen;void main(){vec2 q=vec2(X0+uv.x*XS,uv.y*ZS);float bd=1e9,bs=0.,sg=1.;vec2 bp=q;for(int i=0;i<255;i++){vec2 a=uPt[i],b=uPt[i+1],d=b-a,w=q-a;float t=sat(dot(w,d)/dot(d,d));vec2 c=a+d*t;float e=dot(q-c,q-c);if(e<bd){bd=e;bs=(float(i)+t)/255.*uLen;bp=c;sg=d.x*w.y-d.y*w.x>0.?1.:-1.;}}o=vec4(sqrt(bd)*sg,bs,base(bp),1);}`);
+ this.map=k.rt(1024,1434,'rgba32f',{near:true});k.use(mp).fv('uPt',2,pt).f1('uLen',L).full(this.map);
+ this.bake=k.prog(geo+`uniform sampler2D uMap;layout(location=0) out vec4 A;layout(location=1) out vec4 B;
+ vec4 M(vec2 q){return texture(uMap,vec2((q.x-X0)/XS,q.y/ZS));}
+ vec4 M2(vec2 q){vec2 s=vec2(1024.,1434.),p=vec2((q.x-X0)/XS,q.y/ZS)*s-.5,f=fract(p);ivec2 i=ivec2(floor(p));vec4 a=texelFetch(uMap,i,0),b=texelFetch(uMap,i+ivec2(1,0),0),c=texelFetch(uMap,i+ivec2(0,1),0),d=texelFetch(uMap,i+ivec2(1,1),0);if(abs(a.y-d.y)>4.||abs(b.y-c.y)>4.)return a;return mix(mix(a,b,f.x),mix(c,d,f.x),f.y);}
+ float ground(vec2 q,vec4 m){float d=abs(m.x);return mix(m.z,base(q)+(d-5.)*.0,ss(4.6,17.,d));}
+ /* cedars: one cone per jittered cell, none near the road */
+ float tree(vec2 q,out float hsh){float best=0.;hsh=0.;for(int c=0;c<2;c++){vec2 g=q/5.4+float(c)*.5,i=floor(g);vec2 h=h22(i+float(c)*31.);vec2 o=(i+.5+(h-.5)*.55-float(c)*.5)*5.4;float r=length(q-o);float md=abs(M(o).x);if(md<8.4+h.x*3.||o.y<5.)continue;float H=(5.+7.*h.y*h.y+2.5*h.x)*(.30+.70*ss(9.,38.,md)),R=1.7+H*.13;float y=H*(1.-r/R);y+=.55*sin(y*3.4+h.x*20.)*step(0.,y)*.5;if(y>best){best=y;hsh=h.x+h.y;}}return best;}
+ float H(vec2 q,out float th,out float hs){vec4 m=M(q);float g=ground(q,m);th=tree(q,hs);float d=abs(m.x);float rail=step(5.,q.y)*step(4.45,d)*step(d,4.72)*.78*step(3.,m.y);return g+max(th,rail);}
+ void main(){vec2 p=(uv-.5)*vec2(uAsp,1);vec3 ro=vec3(8,79,-34);float pt=.29,yw=uAsp>1.2?-.10:.02;vec3 rd=normalize(vec3(p.x,p.y,1.02));rd.yz=mat2(cos(pt),sin(pt),-sin(pt),cos(pt))*rd.yz;rd.xz=mat2(cos(yw),-sin(yw),sin(yw),cos(yw))*rd.xz;
+ float t=30.,th,hs,lt=t;bool hit=false;for(int i=0;i<620;i++){vec3 x=ro+rd*t;if(x.z>556.||x.y>120.||x.x<X0+3.||x.x>X0+XS-3.)break;float h=H(x.xz,th,hs);if(x.y<h){hit=true;break;}lt=t;t+=clamp((x.y-h)*.34,.05+t*.0006,7.);}
+ if(!hit){A=vec4(0,0,0,-1);B=vec4(rd,0);return;}
+ for(int i=0;i<8;i++){float m=.5*(lt+t);vec3 x=ro+rd*m;if(x.y<H(x.xz,th,hs))t=m;else lt=m;}
+ vec3 x=ro+rd*t;float h=H(x.xz,th,hs);float a1,a2,e=.12+t*.0011;vec3 n=normalize(vec3(H(x.xz-vec2(e,0),a1,a2)-H(x.xz+vec2(e,0),a1,a2),2.*e,H(x.xz-vec2(0,e),a1,a2)-H(x.xz+vec2(0,e),a1,a2)));
+ vec4 m=M2(x.xz);if(x.z<5.)m.x=60.;float g=ground(x.xz,m);float mat=th>.05?1.:abs(m.x)<4.42?0.:(abs(m.x)<4.8&&x.y-g>.08?2.:3.);
+ /* mat + tree brightness; how high above the ground; distance */
+ A=vec4(m.x,m.y,mat+.9*sat(hs*.5),t);B=vec4(n.x,n.z,x.y-g,fbm(x.xz*.35,4));}`,null,'in vec2 uv;');
+ this.back=k.prog(`uniform sampler2D uB;void main(){ivec2 ip=ivec2(gl_FragCoord.xy);vec3 rd=texelFetch(uB,ip,0).xyz;vec2 as=vec2(uAsp,1);
+ vec3 c=vec3(0);float el=rd.y,az=rd.x/rd.z;
+ vec3 top=uPal[0]*.9,mid=uPal[1]*.95;c=mix(mid,top,ss(-.02,.42,el));c+=mix(uPal[3],uPal[1],.45)*.30*exp(-abs(el+.02)*13.)*ss(1.5,.0,abs(az+.15));
+ /* moonlit cirrus */
+ float cl=fbm(vec2(az*2.2+el*3.,el*9.)+3.,5);c+=uPal[1]*ss(.48,.8,cl)*ss(.02,.16,el)*.55;
+ float al=1.;for(int i=3;i>=0;i--){float f=float(i);float r=.050-.030*(3.-f)+(.040+.012*f)*(fbm(vec2(az*(1.6+f*.8)+f*13.,f),5)-.42)*2.4;float m=ss(r+.0015,r-.0015,el);vec3 mc=mix(uPal[0]*1.1,mix(uPal[1],uPal[3],.10)*.62,f/3.5);mc+=uPal[1]*.35*ss(-.10,.0,el-r)*(1.-f*.2)*.4;c=mix(c,mc,m);if(m>.5)al=0.;}
+ o=vec4(c,al);}`);
+ this.main=k.prog(`uniform sampler2D uA_,uB,uBk;uniform vec4 uCar[8];uniform float uTr,uCi,uN;
+ void main(){ivec2 ip=ivec2(gl_FragCoord.xy);vec4 a=texelFetch(uA_,ip,0),b=texelFetch(uB,ip,0);vec3 c;
+ if(a.w<0.){vec4 bk=texelFetch(uBk,ip,0);c=bk.rgb;vec3 rd=b.xyz;float az=rd.x/rd.z,el=rd.y;
+  if(bk.a>.5){vec2 G=vec2(az,el*1.1)*70.;vec2 id=floor(G);vec3 h=h32(id);float z=length(fract(G)-.5-(h.xy-.5)*.7);c+=uPal[4]*pow(ss(.80,1.,h.z),3.)*ss(.10,.0,z)*(.7+.3*sin(uT*(.6+h.x*2.)+h.y*50.))*.9*ss(.03,.2,el);}
+  /* the city on the plain, below the ridges */
+  float pl=-.012-el;if(pl>0.){vec2 w=vec2(az/ (pl*5.+.05),.10/(pl+.012));vec3 L=vec3(0);for(int i=0;i<3;i++){float gx=60.+45.*float(i),gy=16.+9.*float(i);vec2 G=vec2(az*gx,log(pl+.02)*gy)+float(i)*17.+40.;vec2 id=floor(G);vec3 h=h32(id);float dn=ss(.47,.70,N(id*.013+float(i)*.3).r);dn=max(dn*dn,.9*ss(.80,.92,N(id*.006+.5).g))*(.35+1.3*h.x*h.x);vec2 f=(fract(G)-.5-(h.xy-.5)*.6)*vec2(1.,clamp((pl+.02)/gy*gx,.35,1.6));float d=dot(f,f);float tw=.65+.35*sin(uT*(1.+h.y*4.)+h.x*70.);L+=mix(uPal[3],mix(uPal[4],uPal[2],step(.92,h.x)),step(.7,h.x))*ss(.72,1.,h.z)*dn*exp(-d*34.)*tw;}
+   float ma=ss(.0,.012,pl);c=mix(c,uPal[0]*.8+uPal[1]*.16,ma*.8);c+=L*2.3*uCi*ma+uPal[3]*.055*uCi*exp(-pl*26.);}
+ }else{float d=a.x,s=a.y,mt=floor(a.z),rn=fract(a.z),t=a.w,hg=b.z;vec3 n=vec3(b.x,sqrt(max(0.,1.-b.x*b.x-b.y*b.y)),b.y);
+  float moon=sat(dot(n,normalize(vec3(-.55,.62,.35))));vec3 al;if(mt<.5){al=vec3(.055)*(.8+.5*b.w);float ln=max(ss(.16+t*.0012,.06,abs(d))*1.,ss(.14+t*.0012,.05,abs(abs(d)-3.7)));al=mix(al,vec3(.42),ln*.8);}
+  else if(mt<1.5)al=mix(vec3(.020,.050,.040),vec3(.055,.085,.045),rn)*(.45+1.1*ss(0.,7.,hg));else if(mt<2.5)al=vec3(.40);else al=vec3(.055,.065,.045)*(.6+b.w);
+  c=al*(uPal[1]*vec3(.8,.95,1.)*15.*moon*moon+uPal[1]*3.2*(.4+.6*n.y));
+  float ad=abs(d);vec3 tr=vec3(0);vec3 li=vec3(0);float eye=0.,wl=.10+t*.0013;
+  for(int i=0;i<8;i++){if(float(i)>=uN)break;vec4 C=uCar[i];float dir=C.y;float ds=(s-C.x)*dir;/* >0: ahead of the car */
+   float lane=-1.75*dir;
+   /* beams: a pool on the road ahead, spill on trees and rail */
+   float fw=ds>0.?exp(-ds*.030)*ss(0.,5.,ds):exp(ds*.55);float sp=2.2+max(ds,0.)*.20;float dl=d-lane;float be=fw*exp(-dl*dl/(sp*sp))+.55*fw*exp(-max(ad-3.,0.)*.16)*ss(-2.,14.,ds)*step(.5,mt);
+   li+=mix(uPal[3],uPal[4],C.z)*be*5.;
+   eye+=ss(-2.,10.,ds)*exp(-max(ds,0.)*.018);
+   if(ad<8.){/* streaks left on the exposure: white in front, red behind, both on their own lane */
+    float ln=(46.+30.*C.w)*uTr;float tail=ds<0.?exp(ds/ln)*ss(0.,-2.,ds):0.;float hd=ds<1.5?exp(-abs(ds)*.35):0.;
+    float w1=abs(abs(dl)-.62);float core=exp(-w1*w1/(wl*wl*.6)),halo=exp(-w1*w1*2.2)*.12+exp(-dl*dl*.16)*.045;
+    vec3 cc=dir>0.?uPal[2]:mix(uPal[3],uPal[4],.55);float gn=(core*min(1.,.16/wl+.35)+halo);tr+=cc*tail*gn*(dir>0.?13.:9.)+(dir>0.?uPal[2]*2.:uPal[4])*hd*gn*7.;}
+  }
+  c+=al*li*(mt>.5&&mt<1.5?.55+.45*n.y:1.)*1.5;
+  c+=tr*(mt<.5?1.:.0)+tr*.5*step(.5,mt)*ss(9.,4.4,ad);
+  /* reflector posts every 8 m on the rail, amber left, white right */
+  float cs=abs(fract(s/8.+.5)-.5)*8.;float po=exp(-pow(max(cs-.05,0.)/(.16+t*.0011),2.))*exp(-pow(max(abs(ad-4.6)-.05,0.)/(.20+t*.0011),2.));c+=(d>0.?uPal[3]:uPal[4])*po*(.10+3.6*min(eye,1.3));
+  float ce=abs(fract(s/8.)-.5)*8.;float ey=exp(-(ce*ce+d*d)/pow(.12+t*.0011,2.));c+=uPal[4]*ey*(.03+1.6*min(eye,1.2))*step(mt,.5);
+  float fo=1.-exp(-max(t-70.,0.)*.0023);vec3 fg=mix(uPal[1]*.55,mix(uPal[1],uPal[3],.07)*.7,sat(uv.y*1.4-.3));c=mix(c,fg,fo*.85);c+=tr*fo*.22;}
+ o=vec4(c,1);}`);
+ this.fin=k.prog(`uniform sampler2D uS,uG;void main(){vec3 c=texture(uS,uv).rgb+texture(uG,uv).rgb*.13;
+ float mi=N(vec2(uv.x*uAsp*.35+uT*.0035,uv.y*.9)).r;c+=mix(uPal[1],uPal[3],.12)*ss(.45,.8,mi)*exp(-pow((uv.y-.60)/.10,2.))*.16;
+ vec2 q=uv-.5;c*=1.-dot(q,q)*.8;vec3 s=toS(film(c*1.25));s+=grain(gl_FragCoord.xy,uT)*.012;o=vec4(dith(s),1);}`);
+ this.car=new Float32Array(32);this.off=[.02,.55,.31,.80,.17,.66,.43,.93];this.sp=[21,24,18,22,26,19,23,20];
+},
+size(k){this.g=k.mrt(k.w,k.h,['rgba32f','rgba16f']);k.use(this.bake).tex('uMap',this.map).full(this.g);this.bk=k.rt(k.w,k.h,'rgba16f',{near:true});k.use(this.back).tex('uB',this.g.t[1]).full(this.bk);
+ this.s=k.rt(k.w,k.h,'r11');this.b=k.bloom(k.w/2,k.h/2,6);},
+draw(k){const c=this.car,L=this.len;for(let i=0;i<8;i++){const dir=i%2?-1:1,loop=L+420,s=((this.off[i]*loop+k.t*this.sp[i]*k.p.speed)%loop)-20;c[i*4]=dir>0?s:L-s;c[i*4+1]=dir;c[i*4+2]=(i*.37)%1;c[i*4+3]=(i*.61)%1;}
+ k.use(this.main).tex('uA_',this.g.t[0]).tex('uB',this.g.t[1]).tex('uBk',this.bk).fv('uCar',4,c).f1('uTr',k.p.trail).f1('uCi',k.p.city*(1+k.a.bass*.8)).f1('uN',k.p.traffic).full(this.s);
+ this.b.run(this.s,.5,1);k.use(this.fin).tex('uS',this.s).tex('uG',this.b).full(null);}
+});
+</script></body></html>

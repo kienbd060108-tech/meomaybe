@@ -1,0 +1,71 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><title>Cửa kính hoa hồng</title><body><script src="../_kit/kit.js"></script><script>
+/* A rose window in a dark nave. The glass is painted once; light shafts are three cheap radial passes over it at
+   quarter size, so they carry the colours of the glass. Candles and dust are sprites. */
+const ND=150;
+MM.run({
+pack:{id:'rose-window',name:'Cửa kính hoa hồng',style:'gothic',note:'Cửa sổ kính màu trong thánh đường tối, bụi bay trong luồng sáng, nến cháy bên dưới.',palette:['#07060a','#1d2f6e','#a3182e','#e2912f','#ffe3b0'],quiet:'left',
+ params:[{id:'shaft',label:'Luồng sáng',min:0,max:2,step:.05,value:1},{id:'dust',label:'Bụi',min:0,max:1.5,step:.05,value:1},{id:'candle',label:'Ánh nến',min:0,max:1.6,step:.05,value:1}]},
+init(k){
+ /* r lead/stone tracery, gba unused: colour comes from cell ids in the shader */
+ this.win=k.prog(`uniform vec4 uC;vec3 pick(float h){h=fract(h);return h<.40?uPal[1]*1.6:h<.68?uPal[2]*1.25:h<.86?uPal[3]:h<.95?uPal[4]:mix(uPal[1],uPal[3],.35)*vec3(.5,1.3,.8);}
+ void main(){vec2 p=(uv-.5)*vec2(uAsp,1)-uC.xy;p/=uC.z;float r=length(p),a=atan(p.x,p.y);float lead=1e3,stone=1e3;vec3 g=vec3(0);float cell=0.;
+  #define SEC(n,of) (mod(a+of+PI/n,TAU/n)-PI/n)
+  #define ID(n,of) floor((a+of+PI/n)/(TAU/n))
+  float inside=ss(1.0,.995,r);
+  /* centre: twelve petals about a boss */
+  float s=SEC(12.,0.);vec2 q=r*vec2(sin(s),cos(s));float i0=ID(12.,0.);
+  if(r<.105){cell=1.;g=uPal[4];lead=min(lead,abs(r-.055));stone=min(stone,abs(r-.105)-.006);if(r>.055)g=mix(uPal[3],uPal[2],mod(floor(a/TAU*8.+8.),2.));lead=min(lead,abs(r*sin(mod(a,TAU/8.)-PI/8.*1.))+step(r,.055)*9.);}
+  else if(r<.40){float pet=length((q-vec2(0,.255))*vec2(1.95,1.))-.128;stone=min(stone,abs(pet)-.007);stone=min(stone,abs(r-.40)-.013);stone=min(stone,abs(r-.105)-.007);
+   if(pet<0.){g=pick(mod(i0,2.)*.45+.05);float inn=length((q-vec2(0,.255))*vec2(1.95,1.))-.070;lead=min(lead,abs(inn));if(inn<0.)g=mod(i0,2.)<.5?uPal[3]:uPal[1]*2.2;lead=min(lead,abs(q.x)+step(inn,0.)*9.);}else{float s2=SEC(12.,PI/12.);g=pick(.2+.5*step(.27,r));lead=min(lead,abs(r-.27)+0.);lead=min(lead,abs(r*sin(s2)));}}
+  else{ /* twenty-four lancets, then a ring of quatrefoils */
+   float n=24.,t=SEC(n,PI/n);float id=ID(n,PI/n);vec2 w=r*vec2(sin(t),cos(t));
+   if(r<.745){float hw=r*.1315-.012;float d=abs(w.x)-hw;float top=length(vec2(w.x,w.y-.655))-.074;float l=w.y>.655?top:d;stone=min(stone,abs(l)-.007);stone=min(stone,abs(r-.40)-.013);if(l<0.){float b=floor((r-.40)/.058);g=pick(h21(vec2(mod(id,4.),b)+3.)+mod(id,2.)*.41);lead=min(lead,abs(mod(r-.40,.058)-.029)*1.+0.);lead=.029-abs(mod(r-.40,.058)-.029);float dia=length(vec2(w.x,mod(r-.40,.116)-.058)*vec2(1.,.8))-.024;lead=min(lead,abs(dia));if(dia<0.)g=pick(.7+mod(id+b,2.)*.2);}else{g=pick(.1);stone=min(stone,l-.018);} stone=min(stone,abs(r-.745)-.012);}
+   else{float t2=SEC(n,0.);float id2=ID(n,0.);vec2 c=r*vec2(sin(t2),cos(t2))-vec2(0,.853);float ro=length(c)-.088;stone=min(stone,abs(ro)-.006);if(ro<0.){vec2 e=abs(c);float qf=min(length(e-vec2(.034,0))-.032,length(e-vec2(0,.034))-.032);stone=min(stone,abs(qf)-.005);if(qf<0.){g=mod(id2,2.)<.5?uPal[2]*1.3:uPal[1]*2.;float cc=length(c)-.018;lead=min(lead,abs(cc));if(cc<0.)g=uPal[4];lead=min(lead,min(e.x,e.y)+step(cc,0.)*9.);}else g=uPal[3]*.8;}else{g=pick(.05);float sp=length(r*vec2(sin(SEC(n,PI/n)),cos(SEC(n,PI/n)))-vec2(0,.918))-.022;stone=min(stone,abs(sp)-.004);if(sp<0.)g=uPal[3];}stone=min(stone,abs(r-.745)-.012);stone=min(stone,abs(r-.965)-.02);if(r>.965)g=vec3(0);}}
+  float gl=.62+.5*fbm(p*9.+3.,4)+.35*(h21(floor(p*34.))-.5);g*=gl;float aa=1.4/(uRes.y*uC.z);float ld=ss(.0036-aa,.0036+aa,lead);float st=ss(-aa,aa,stone);
+  float sky=.72+.5*ss(-1.,1.,p.y+.3*p.x);vec3 c=g*ld*st*inside*sky;o=vec4(c,(1.-st)*inside);}`);
+ this.blit=k.prog(`uniform sampler2D uS,uW;void main(){vec2 p=uv*vec2(uAsp,1);float c=.72+.55*N(vec2(p.x*.22-uT*.006,p.y*.2+uT*.002)).r+uA.y*.35;o=vec4(texture(uS,uv).rgb*mix(1.,c,.9),1);}`);
+ this.nave=k.prog(`uniform vec4 uC;uniform sampler2D uW,uB;uniform float uK;
+ float rib(float d,float w){return ss(w,0.,abs(d));}
+ void main(){vec2 p=(uv-.5)*vec2(uAsp,1);vec2 q=(p-uC.xy)/uC.z;float r=length(q);vec4 w=texture(uW,uv);
+  /* wall around the rose: coursed stone under a pointed vault */
+  vec2 b=p*vec2(9.,17.);b.x+=.5*mod(floor(b.y),2.);vec2 f=fract(b);float mo=ss(.0,.05,min(f.x,1.-f.x))*ss(.0,.09,min(f.y,1.-f.y));float al=(.55+.45*mo)*(.7+.5*h21(floor(b)))*(.55+.8*fbm(p*7.,5));
+  vec3 c=vec3(al)*.10;float light=0.;
+  /* mouldings: stepped rings */
+  float dr=r-1.;float ring=0.;for(int i=0;i<4;i++){float x=dr-.018-float(i)*.042;ring+=ss(.021,.0,abs(x))*(.55+.45*sign(x)*sin(atan(q.y,q.x)+2.4));}float beads=ss(.6,.2,length(vec2(fract(atan(q.x,q.y)*96./TAU)-.5,(dr-.185)*15.)))*.8;
+  float nz=.5+.5*dot(normalize(q),vec2(-.3,.95));
+  vec3 rim=texture(uB,uv).rgb;c*=rim*3.2+uPal[1]*.12+.02;c+=(ring*.20+beads*.14)*(rim*2.+uPal[1]*.10)*step(0.,dr);
+  c+=w.a*(uPal[1]*.05+rim*.10);
+  /* clustered piers left and right frame the picture, ribs spring to the crown */
+  float ax=abs(p.x-uC.x);float hw=uC.z*1.62;float arch=length(vec2(ax+hw*.55,(p.y-.10)*.82))-hw*1.56;float in_=p.y>.10?arch:ax-hw*1.01;float pier=ss(-.0,.004,in_);
+  float fl=0.;float sh=0.;for(int i=0;i<4;i++){float x=in_-.012-float(i)*.034;float d=x/.017;if(abs(d)<1.){sh=.25+.75*pow(sat(.5-.5*d+.15),1.5);fl=1.;}}
+  vec3 pc=vec3(.05)*(.7+.5*fbm(p*vec2(22.,5.),4))*(sh*1.2+.12)*(rim*5.+uPal[1]*.22+uPal[3]*uK*.55*exp(-pow((p.y+.36)*3.6,2.)));pc*=ss(.62,.0,in_);c=mix(c,pc,pier);
+  /* gallery under the window: blind arcade */
+  if(p.y<-.30&&pier<.5){float gx=(p.x-uC.x)*8.5;float id=floor(gx),x=fract(gx)-.5;float y=(p.y+.50)*8.5;float ar=y>.95?length(vec2(abs(x)+.18,y-.95))-.56:abs(x)-.38;float a=ss(.02,-.02,ar);float ed=ss(.05,.0,abs(ar));vec3 k=vec3(.06)*(.7+.5*fbm(p*40.,3));k=mix(k,k*.10,a);k+=ed*.035;k*=uPal[3]*uK*1.6*(.35+.65*ss(-.28,-.5,p.y))+rim*2.;k*=ss(-.300,-.306,p.y);k+=ss(.004,.0,abs(p.y+.303))*(rim*.9+uPal[3]*.05*uK);c=k;}
+  c+=w.rgb*1.05;o=vec4(c,1);}`);
+ this.ray=k.prog(`uniform sampler2D uS;uniform vec4 uC;uniform float uK;uniform vec2 uO;void main(){vec2 d=(uv-uO)*uK;vec3 c=vec3(0);float w=0.;for(int i=0;i<10;i++){float f=float(i);float a=pow(.93,f);c+=texture(uS,uv-d*f/10.).rgb*a;w+=a;}o=vec4(c/w,1);}`);
+ /* candles: rows on an iron stand; b = x,y,scale,seed */
+ const cs=[];k.seed(3);for(let row=0;row<3;row++){const n=[13,10,7][row];for(let i=0;i<n;i++)cs.push(row,(i+.5)/n-.5,k.rnd(),k.rnd());}
+ this.cn=cs.length/4;this.cm=k.mesh(k.QUAD,[2],new Float32Array(cs),[4]);
+ this.can=k.prog(`uniform float uK;void main(){vec2 p=q;float fl=vF;vec3 c=vec3(0);float a=0.;
+  float w=.052;float top=-.02+.05*sin(vS*9.);if(p.y<top&&abs(p.x)<w){float sh=.35+.65*sqrt(max(0.,1.-p.x*p.x/w/w));float gl=exp((p.y-top)*7.);c=(uPal[4]*(.10+1.1*gl)+uPal[3]*.35*gl)*sh*uK;a=1.;float dr=ss(.012,.0,abs(p.x-w*.55*sin(vS*20.)))*ss(-.35,.0,p.y-top);c*=1.+.4*dr;}
+  vec2 f=p-vec2(.012*sin(uT*6.+vS*30.)*(p.y)*2.,top+.075);float y=f.y;float ww=.026*sqrt(sat((y+.055)/.05))*ss(.115,.0,y);float m=ss(ww,ww*.25,abs(f.x))*step(-.055,y)*step(y,.115);vec3 fc=mix(uPal[3]*1.6,uPal[4]*3.6,m)*m*fl;fc+=uPal[1]*1.2*ss(.02,.0,length(f-vec2(0,-.045)));c+=fc*uK;
+  float d=length(f*vec2(1.,.85));c+=uPal[3]*(.010/(d*d+.012))*.35*fl*uK*ss(.95,.3,length(q-vec2(0,.05)));c+=uPal[3]*.12*exp(-d*7.)*fl*uK*ss(.95,.3,length(q));
+  o=vec4(c,a);}`,
+ `layout(location=0) in vec2 a;layout(location=1) in vec4 b;uniform vec4 uC;out vec2 q;out float vF,vS;void main(){q=a;vS=b.z;float s=.150-.014*(2.-b.x);float x=uC.x+b.y*uC.z*(2.5-.42*b.x)*1.0;float y=-.415+.052*(2.-b.x)-.05+.018*sin(b.w*20.)+.03*(1.-abs(b.y)*2.);vF=.86+.14*sin(uT*(5.+b.z*4.)+b.w*30.)*sin(uT*(2.3+b.w)+b.z*9.);gl_Position=vec4((vec2(x,y)+a*s)*vec2(2./uAsp,2.),0,1);}`,'in vec2 q;in float vF,vS;out vec4 o;');
+ const ds=[];for(let i=0;i<ND;i++)ds.push(k.rnd(),k.rnd(),k.rnd(),k.rnd());this.dm=k.mesh(k.QUAD,[2],new Float32Array(ds),[4]);
+ this.dst=k.prog(`uniform sampler2D uR;uniform float uDu;void main(){vec3 l=texture(uR,vU).rgb;float d=length(q);float a=mix(ss(1.,.2,d),ss(1.,.86,d)*.35,vB);o=vec4((l*2.6+uPal[4]*.004)*a*vA_*uDu,0);}`,
+ `layout(location=0) in vec2 a;layout(location=1) in vec4 b;uniform vec2 uPush;out vec2 q,vU;out float vB,vA_;void main(){q=a;float z=b.z;vec2 p=b.xy+vec2(uT*(.0016+.0024*b.w),-uT*(.0012+.002*z))+.03*vec2(sin(uT*.13*(1.+b.w)+b.z*40.),cos(uT*.11+b.w*50.));p=fract(p)*1.1-.05;vec2 m=(p-uM.xy)*vec2(uAsp,1);p+=m/vec2(uAsp,1)*.05*uM.w/(dot(m,m)*30.+.35);vB=step(.90,b.w);float s=mix(.0012+.0016*z*z,.007+.008*z,vB);vA_=(.5+.5*sin(uT*(.4+b.z)+b.w*60.))*mix(1.,.35,vB);vU=p;gl_Position=vec4(p*2.-1.+a*s*vec2(2./uAsp,2.),0,1);}`,'in vec2 q,vU;in float vB,vA_;out vec4 o;');
+ this.fin=k.prog(`uniform sampler2D uS,uG,uR;uniform float uSh;uniform vec4 uC;void main(){vec2 p=(uv-.5)*vec2(uAsp,1);vec3 r=texture(uR,uv).rgb;float n=N(vec2(p.x*.5+uT*.004,p.y*.4-uT*.002)).r,n2=N(p*1.1+vec2(-uT*.006,uT*.003)).r;float sm=.45+1.1*n*n2*2.;
+  vec3 c=texture(uS,uv).rgb+texture(uG,uv).rgb*.08+r*uSh*sm*1.15*mix(1.,.22,ss(1.02,.97,length((p-uC.xy)/uC.z)));vec2 q=uv-vec2(.5);c*=1.-dot(q,q)*.7;vec3 s=toS(film(c*1.3));s+=grain(gl_FragCoord.xy,uT)*.013;o=vec4(dith(s),1);}`);
+},
+size(k){const wide=k.asp>1.2;this.C=[wide?.29:0,.115,wide?.335:Math.min(.335,k.asp*.40)];const C=this.C;this.w=k.rt(k.w,k.h,'rgba16f');k.use(this.win).f4('uC',C[0],C[1],C[2],0).full(this.w);
+ this.wb=k.bloom(k.w/4,k.h/4,6);this.wb.run(this.w,0,1);this.nv=k.rt(k.w,k.h,'r11');this.key='';this.s=k.rt(k.w,k.h,'r11');this.b=k.bloom(k.w/4,k.h/4,5);this.r=k.pair(k.w/4,k.h/4,'r11');},
+draw(k){const C=this.C,cx=C[0]/k.asp+.5,cy=C[1]+.5,key=k.pal.join();if(this.key!==key){this.key=key;k.use(this.win).f4('uC',C[0],C[1],C[2],0).full(this.w);this.wb.run(this.w,0,1);k.use(this.nave).tex('uW',this.w).tex('uB',this.wb).f4('uC',C[0],C[1],C[2],0).f1('uK',k.p.candle).full(this.nv);}
+ /* clouds pass outside: the whole window breathes */
+ k.use(this.blit).tex('uS',this.nv).full(this.s);
+ k.blend('over').use(this.can).f4('uC',C[0],C[1],C[2],0).f1('uK',k.p.candle*(1+k.a.bass*.4));this.cm.draw('TRIANGLE_STRIP',this.cn);k.blend(null);this.b.run(this.s,.4,1);
+ const ox=cx+.16+.05*Math.sin(k.t*.05)-(k.m.x-.5)*.05*k.m.on,oy=cy+.55,r=this.r;k.use(this.ray).f2('uO',ox,oy).f1('uK',.42).tex('uS',this.w).full(r.a);k.f1('uK',.24).tex('uS',r.a).full(r.b);k.f1('uK',.08).tex('uS',r.b).full(r.a);
+ k.into(this.s).blend('add').use(this.dst).tex('uR',r.a).f1('uDu',k.p.dust*3);this.dm.draw('TRIANGLE_STRIP',ND);k.blend(null);
+ k.use(this.fin).tex('uS',this.s).tex('uG',this.b).tex('uR',r.a).f4('uC',C[0],C[1],C[2],0).f1('uSh',k.p.shaft).full(null);}
+});
+</script></body></html>

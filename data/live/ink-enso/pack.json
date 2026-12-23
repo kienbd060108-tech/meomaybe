@@ -1,0 +1,57 @@
+{
+ "id": "ink-enso",
+ "name": "Vòng mực",
+ "style": "minimal-abstract",
+ "note": "Mô phỏng chất lỏng thật: nét bút mực vẽ vòng tròn rồi tan trong nước trên giấy dó.",
+ "palette": [
+  "#15171b",
+  "#3c4650",
+  "#b4372a",
+  "#d9cdb6",
+  "#f4ede0"
+ ],
+ "quiet": "left",
+ "thumb": "thumb.jpg",
+ "params": [
+  {
+   "id": "flow",
+   "label": "Dòng nước",
+   "min": 0,
+   "max": 2,
+   "step": 0.05,
+   "value": 1
+  },
+  {
+   "id": "stay",
+   "label": "Mực lưu lại",
+   "min": 0.3,
+   "max": 2,
+   "step": 0.05,
+   "value": 1
+  },
+  {
+   "id": "brush",
+   "label": "Độ dày nét",
+   "min": 0.5,
+   "max": 1.6,
+   "step": 0.05,
+   "value": 1
+  },
+  {
+   "id": "fps",
+   "label": "Khung hình mỗi giây",
+   "min": 15,
+   "max": 60,
+   "step": 5,
+   "value": 30
+  },
+  {
+   "id": "res",
+   "label": "Độ nét",
+   "min": 0.5,
+   "max": 1,
+   "step": 0.05,
+   "value": 1
+  }
+ ]
+}

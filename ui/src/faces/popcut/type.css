@@ -1,0 +1,10 @@
+/* Four papers. White and black are stock; the two coloured ones come from the palette, and what is printed on them is its ground. */
+.pc { --w: #f8f3e7; --k: #1a1917; }
+.pc .on-a { color: var(--ground); } .pc .on-b { color: var(--ground); } .pc .on-w { color: var(--k); } .pc .on-k { color: var(--w); }
+.pc-big { font-family: var(--font, 'Dela Gothic One'), 'Dela Gothic One', sans-serif; font-weight: 400; margin: 0; }
+.pc-txt { font-family: 'Lexend Variable', sans-serif; font-weight: 620; font-size: calc(18px * var(--t)); line-height: 1.36; margin: 0; }
+/* Jaro sets figures only: its file draws ừ ứ ử ự ủ ụ ù as capitals and hangs the horn over the next letter. */
+.pc-num { font-family: var(--font, 'Jaro Variable'), 'Jaro Variable', sans-serif; font-weight: 400; font-variant-numeric: tabular-nums; margin: 0; }
+.pc-dim { color: var(--muted); }
+.pc-svg { display: block; overflow: visible; flex: none; }
+.pc-svg text { font-family: 'Dela Gothic One', sans-serif; text-anchor: middle; dominant-baseline: central; }

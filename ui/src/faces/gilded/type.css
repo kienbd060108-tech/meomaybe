@@ -1,0 +1,9 @@
+/* The metal is mixed from the accent, so a silver or blood-red accent gives silver or blood-red metal. Text stays bone. */
+.gi { --g1: color-mix(in oklab, var(--accent) 48%, #120a02); --g2: color-mix(in oklab, var(--accent) 38%, #fff4cf); --g3: var(--accent); --blood: #a3242a; margin: 0; }
+.gi-goth { font-family: var(--font, 'Grenze Gotisch Variable'); font-weight: 420; line-height: 1.12; letter-spacing: -.005em; margin: 0; }
+.gi-caps { font-family: 'Cormorant SC', serif; font-weight: 600; font-size: calc(24px * var(--t)); line-height: 1.2; letter-spacing: .015em; margin: 0; }
+.gi-body { font-family: 'Cormorant Variable', serif; font-weight: 580; font-size: calc(22px * var(--t)); line-height: 1.24; margin: 0; }
+.gi-it { font-style: italic; }
+.gi-dim { color: var(--muted); }
+.gi-gold { color: color-mix(in oklab, var(--accent) 72%, #fff4cf); }
+.vertical .gi-goth:not(.steel *, .seal *, .month *, .sword *, .land *) { line-height: 1.24; }

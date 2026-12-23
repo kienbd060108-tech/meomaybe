@@ -1,0 +1,8 @@
+/* Two voices: a tall didone for what matters, a plain grotesk for the rest. Nothing in between. */
+.ed-fig { font-family: var(--font, 'Imbue Variable'); font-variation-settings: 'opsz' 100; font-weight: 300; line-height: .82; letter-spacing: -.025em; text-box: trim-both cap alphabetic; font-variant-numeric: lining-nums; }
+.ed-big { font-family: var(--font, 'Imbue Variable'); font-variation-settings: 'opsz' 100; font-weight: 340; line-height: 1.12; letter-spacing: -.012em; }
+.ed-txt { font-family: 'Hanken Grotesk Variable', sans-serif; font-weight: 430; font-size: calc(18px * var(--t)); line-height: 1.42; }
+.ed-txt, .ed-big { margin: 0; text-wrap: pretty; }
+.ed-dim { color: var(--muted); }
+/* Set sideways, letters centre on the line: trimming to cap height would push them out of it. */
+.vertical .ed-fig:not(.hour *, .pair *, .days *) { text-box: normal; line-height: 1.12; }

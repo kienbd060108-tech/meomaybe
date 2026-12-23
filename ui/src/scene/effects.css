@@ -1,0 +1,39 @@
+/* Ambient effects. Everything here is transform, opacity, mask or filter, and `.held` freezes it in place. */
+.held, .held * { animation-play-state: paused !important; }
+
+/* Masks and text fills stop at the box, letters do not: give descenders and accents room without moving anything. */
+.fx-sheen, .fx-gradient-flow, .fx-spotlight, .fx-scanline { padding: 48px; margin: -48px; }
+
+.fx-sheen { mask-image: linear-gradient(105deg, #000c 42%, #000 50%, #000c 58%); mask-size: 260% 100%; animation: fx-sheen 9s ease-in-out infinite; }
+@keyframes fx-sheen { 0%, 72% { mask-position: 130% 0; } 100% { mask-position: -30% 0; } }
+
+/* The gradient reaches the text through its fill, so shapes drawn in currentColor keep their ink. */
+.fx-gradient-flow { background: linear-gradient(100deg, var(--ink) 20%, var(--accent) 50%, var(--ink) 80%) 0 0 / 300% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: fx-flow 14s steps(210) infinite; }
+@keyframes fx-flow { to { background-position: -300% 0; } }
+
+.fx-spotlight { mask-image: radial-gradient(circle 16em at var(--sx, 22%) var(--sy, 20%), #000 30%, #0009 100%); transition: mask-position .2s; }
+
+.fx-glitch { animation: fx-glitch 7.3s steps(1) infinite; }
+@keyframes fx-glitch {
+  0%, 94%, 100% { transform: none; clip-path: none; filter: none; }
+  94.6% { transform: translateX(-5px); clip-path: inset(8% -20% 58% -20%); filter: drop-shadow(5px 0 var(--accent)); }
+  95.4% { transform: translateX(6px); clip-path: inset(38% -20% 22% -20%); filter: drop-shadow(-5px 0 var(--accent2)); }
+  96.2% { transform: translateX(-2px); clip-path: none; filter: drop-shadow(3px 0 var(--accent)); }
+  97% { transform: none; filter: none; }
+}
+
+.fx-scanline { mask-image: linear-gradient(#0000 0, #000 12%, #000 88%, #0000), repeating-linear-gradient(#000 0 2px, #000a 2px 4px); mask-size: 100% 40%, 100% 4px; mask-repeat: no-repeat, repeat; mask-composite: add; animation: fx-scan 6s linear infinite; }
+@keyframes fx-scan { from { mask-position: 0 -80%, 0 0; } to { mask-position: 0 180%, 0 0; } }
+
+.fx-breathe { animation: fx-breathe 7s ease-in-out infinite; }
+@keyframes fx-breathe { 50% { opacity: .78; } }
+
+.fx-flicker { animation: fx-flicker 11s steps(1) infinite; }
+@keyframes fx-flicker { 0%, 61%, 63.4%, 66%, 100% { opacity: 1; } 60.6% { opacity: .45; } 62.6% { opacity: .7; } 65.2% { opacity: .55; } }
+
+.fx-float { animation: fx-float 9s ease-in-out infinite; }
+@keyframes fx-float { 50% { transform: translateY(-7px); } }
+
+/* Sparks are six elements the Frame adds under the widget. */
+.fx-spark { position: absolute; bottom: 0; width: 8px; height: 8px; border-radius: 50%; background: radial-gradient(#fff3c4, #ff8a2b 55%, #0000 72%); opacity: 0; animation: fx-ember 5s ease-out infinite; pointer-events: none; }
+@keyframes fx-ember { 0% { opacity: 0; transform: translate(0, 0) scale(1.2); } 12% { opacity: .95; } 60% { opacity: .6; } 100% { opacity: 0; transform: translate(var(--drift), -190px) scale(.3); } }

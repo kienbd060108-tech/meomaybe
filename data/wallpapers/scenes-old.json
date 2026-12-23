@@ -1,0 +1,3806 @@
+{
+  "version": 1,
+  "count": 200,
+  "items": [
+    {
+      "id": "anim-anime-01",
+      "name": "Cánh hoa anh đào 01",
+      "style": "anime",
+      "styleLabel": "Anime & Manga",
+      "imageFile": "style-anime-01.jpg",
+      "thumbFile": "thumbs/anime/style-anime-01.jpg",
+      "effect": "sakura-petals",
+      "effectLabel": "Cánh hoa anh đào",
+      "accentColor": "#66cccc",
+      "palette": [
+        "#000000",
+        "#333399",
+        "#424153",
+        "#ffffff",
+        "#66cccc"
+      ],
+      "parallax": 0.5
+    },
+    {
+      "id": "anim-anime-02",
+      "name": "Bụi vàng trong gió 02",
+      "style": "anime",
+      "styleLabel": "Anime & Manga",
+      "imageFile": "style-anime-02.jpg",
+      "thumbFile": "thumbs/anime/style-anime-02.jpg",
+      "effect": "golden-motes",
+      "effectLabel": "Bụi vàng trong gió",
+      "accentColor": "#663399",
+      "palette": [
+        "#424153",
+        "#000000",
+        "#999999",
+        "#663399",
+        "#996633"
+      ],
+      "parallax": 0.6
+    },
+    {
+      "id": "anim-anime-03",
+      "name": "Ánh sao lấp lánh 03",
+      "style": "anime",
+      "styleLabel": "Anime & Manga",
+      "imageFile": "style-anime-03.jpg",
+      "thumbFile": "thumbs/anime/style-anime-03.jpg",
+      "effect": "starlight",
+      "effectLabel": "Ánh sao lấp lánh",
+      "accentColor": "#660000",
+      "palette": [
+        "#424153",
+        "#000000",
+        "#660000",
+        "#cc3333",
+        "#996633"
+      ],
+      "parallax": 0.7
+    },
+    {
+      "id": "anim-anime-04",
+      "name": "Quầng bokeh 04",
+      "style": "anime",
+      "styleLabel": "Anime & Manga",
+      "imageFile": "style-anime-04.jpg",
+      "thumbFile": "thumbs/anime/style-anime-04.jpg",
+      "effect": "bokeh-orbs",
+      "effectLabel": "Quầng bokeh",
+      "accentColor": "#abbcda",
+      "palette": [
+        "#424153",
+        "#999999",
+        "#000000",
+        "#abbcda",
+        "#cccccc"
+      ],
+      "parallax": 0.8
+    },
+    {
+      "id": "anim-anime-05",
+      "name": "Cánh hoa anh đào 05",
+      "style": "anime",
+      "styleLabel": "Anime & Manga",
+      "imageFile": "style-anime-05.jpg",
+      "thumbFile": "thumbs/anime/style-anime-05.jpg",
+      "effect": "sakura-petals",
+      "effectLabel": "Cánh hoa anh đào",
+      "accentColor": "#66cccc",
+      "palette": [
+        "#333399",
+        "#abbcda",
+        "#663399",
+        "#000000",
+        "#66cccc"
+      ],
+      "parallax": 0.9
+    },
+    {
+      "id": "anim-anime-06",
+      "name": "Đom đóm 06",
+      "style": "anime",
+      "styleLabel": "Anime & Manga",
+      "imageFile": "style-anime-06.jpg",
+      "thumbFile": "thumbs/anime/style-anime-06.jpg",
+      "effect": "fireflies",
+      "effectLabel": "Đom đóm",
+      "accentColor": "#0066cc",
+      "palette": [
+        "#424153",
+        "#333399",
+        "#0066cc",
+        "#000000",
+        "#66cccc"
+      ],
+      "parallax": 1
+    },
+    {
+      "id": "anim-anime-07",
+      "name": "Bụi vàng trong gió 07",
+      "style": "anime",
+      "styleLabel": "Anime & Manga",
+      "imageFile": "style-anime-07.jpg",
+      "thumbFile": "thumbs/anime/style-anime-07.jpg",
+      "effect": "golden-motes",
+      "effectLabel": "Bụi vàng trong gió",
+      "accentColor": "#663399",
+      "palette": [
+        "#424153",
+        "#000000",
+        "#999999",
+        "#663399",
+        "#993399"
+      ],
+      "parallax": 0.5
+    },
+    {
+      "id": "anim-anime-08",
+      "name": "Ánh sao lấp lánh 08",
+      "style": "anime",
+      "styleLabel": "Anime & Manga",
+      "imageFile": "style-anime-08.jpg",
+      "thumbFile": "thumbs/anime/style-anime-08.jpg",
+      "effect": "starlight",
+      "effectLabel": "Ánh sao lấp lánh",
+      "accentColor": "#660000",
+      "palette": [
+        "#cc3333",
+        "#424153",
+        "#000000",
+        "#660000",
+        "#663300"
+      ],
+      "parallax": 0.6
+    },
+    {
+      "id": "anim-anime-09",
+      "name": "Cánh hoa anh đào 09",
+      "style": "anime",
+      "styleLabel": "Anime & Manga",
+      "imageFile": "style-anime-09.jpg",
+      "thumbFile": "thumbs/anime/style-anime-09.jpg",
+      "effect": "sakura-petals",
+      "effectLabel": "Cánh hoa anh đào",
+      "accentColor": "#663300",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#663300",
+        "#996633",
+        "#e7d8b1"
+      ],
+      "parallax": 0.7
+    },
+    {
+      "id": "anim-anime-10",
+      "name": "Quầng bokeh 10",
+      "style": "anime",
+      "styleLabel": "Anime & Manga",
+      "imageFile": "style-anime-10.jpg",
+      "thumbFile": "thumbs/anime/style-anime-10.jpg",
+      "effect": "bokeh-orbs",
+      "effectLabel": "Quầng bokeh",
+      "accentColor": "#fdadc7",
+      "palette": [
+        "#424153",
+        "#663399",
+        "#999999",
+        "#333399",
+        "#fdadc7"
+      ],
+      "parallax": 0.8
+    },
+    {
+      "id": "anim-anime-11",
+      "name": "Tuyết nhẹ 11",
+      "style": "anime",
+      "styleLabel": "Anime & Manga",
+      "imageFile": "style-anime-11.jpg",
+      "thumbFile": "thumbs/anime/style-anime-11.jpg",
+      "effect": "gentle-snow",
+      "effectLabel": "Tuyết nhẹ",
+      "accentColor": "#660000",
+      "palette": [
+        "#000000",
+        "#abbcda",
+        "#cc3333",
+        "#999999",
+        "#660000"
+      ],
+      "parallax": 0.9
+    },
+    {
+      "id": "anim-anime-12",
+      "name": "Bụi vàng trong gió 12",
+      "style": "anime",
+      "styleLabel": "Anime & Manga",
+      "imageFile": "style-anime-12.jpg",
+      "thumbFile": "thumbs/anime/style-anime-12.jpg",
+      "effect": "golden-motes",
+      "effectLabel": "Bụi vàng trong gió",
+      "accentColor": "#424153",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#999999",
+        "#ffffff",
+        "#cccccc"
+      ],
+      "parallax": 1
+    },
+    {
+      "id": "anim-anime-13",
+      "name": "Cánh hoa anh đào 13",
+      "style": "anime",
+      "styleLabel": "Anime & Manga",
+      "imageFile": "style-anime-13.jpg",
+      "thumbFile": "thumbs/anime/style-anime-13.jpg",
+      "effect": "sakura-petals",
+      "effectLabel": "Cánh hoa anh đào",
+      "accentColor": "#fdadc7",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#999999",
+        "#ffffff",
+        "#fdadc7"
+      ],
+      "parallax": 0.5
+    },
+    {
+      "id": "anim-anime-14",
+      "name": "Ánh sao lấp lánh 14",
+      "style": "anime",
+      "styleLabel": "Anime & Manga",
+      "imageFile": "style-anime-14.jpg",
+      "thumbFile": "thumbs/anime/style-anime-14.jpg",
+      "effect": "starlight",
+      "effectLabel": "Ánh sao lấp lánh",
+      "accentColor": "#990000",
+      "palette": [
+        "#990000",
+        "#000000",
+        "#660000",
+        "#663300",
+        "#996633"
+      ],
+      "parallax": 0.6
+    },
+    {
+      "id": "anim-anime-15",
+      "name": "Đom đóm 15",
+      "style": "anime",
+      "styleLabel": "Anime & Manga",
+      "imageFile": "style-anime-15.jpg",
+      "thumbFile": "thumbs/anime/style-anime-15.jpg",
+      "effect": "fireflies",
+      "effectLabel": "Đom đóm",
+      "accentColor": "#fdadc7",
+      "palette": [
+        "#333399",
+        "#424153",
+        "#000000",
+        "#fdadc7",
+        "#ea4c88"
+      ],
+      "parallax": 0.7
+    },
+    {
+      "id": "anim-anime-16",
+      "name": "Quầng bokeh 16",
+      "style": "anime",
+      "styleLabel": "Anime & Manga",
+      "imageFile": "style-anime-16.jpg",
+      "thumbFile": "thumbs/anime/style-anime-16.jpg",
+      "effect": "bokeh-orbs",
+      "effectLabel": "Quầng bokeh",
+      "accentColor": "#999900",
+      "palette": [
+        "#000000",
+        "#663300",
+        "#996633",
+        "#666600",
+        "#999900"
+      ],
+      "parallax": 0.8
+    },
+    {
+      "id": "anim-anime-17",
+      "name": "Cánh hoa anh đào 17",
+      "style": "anime",
+      "styleLabel": "Anime & Manga",
+      "imageFile": "style-anime-17.jpg",
+      "thumbFile": "thumbs/anime/style-anime-17.jpg",
+      "effect": "sakura-petals",
+      "effectLabel": "Cánh hoa anh đào",
+      "accentColor": "#424153",
+      "palette": [
+        "#ffffff",
+        "#cccccc",
+        "#000000",
+        "#999999",
+        "#424153"
+      ],
+      "parallax": 0.9
+    },
+    {
+      "id": "anim-anime-18",
+      "name": "Bụi vàng trong gió 18",
+      "style": "anime",
+      "styleLabel": "Anime & Manga",
+      "imageFile": "style-anime-18.jpg",
+      "thumbFile": "thumbs/anime/style-anime-18.jpg",
+      "effect": "golden-motes",
+      "effectLabel": "Bụi vàng trong gió",
+      "accentColor": "#424153",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#ffffff",
+        "#999999",
+        "#cccccc"
+      ],
+      "parallax": 1
+    },
+    {
+      "id": "anim-anime-19",
+      "name": "Ánh sao lấp lánh 19",
+      "style": "anime",
+      "styleLabel": "Anime & Manga",
+      "imageFile": "style-anime-19.jpg",
+      "thumbFile": "thumbs/anime/style-anime-19.jpg",
+      "effect": "starlight",
+      "effectLabel": "Ánh sao lấp lánh",
+      "accentColor": "#996633",
+      "palette": [
+        "#424153",
+        "#999999",
+        "#e7d8b1",
+        "#996633",
+        "#cccccc"
+      ],
+      "parallax": 0.5
+    },
+    {
+      "id": "anim-anime-20",
+      "name": "Tuyết nhẹ 20",
+      "style": "anime",
+      "styleLabel": "Anime & Manga",
+      "imageFile": "style-anime-20.jpg",
+      "thumbFile": "thumbs/anime/style-anime-20.jpg",
+      "effect": "gentle-snow",
+      "effectLabel": "Tuyết nhẹ",
+      "accentColor": "#cc0000",
+      "palette": [
+        "#000000",
+        "#660000",
+        "#424153",
+        "#ea4c88",
+        "#cc0000"
+      ],
+      "parallax": 0.6
+    },
+    {
+      "id": "anim-cars-jdm-01",
+      "name": "Mưa neon 01",
+      "style": "cars-jdm",
+      "styleLabel": "Xe / JDM & Đua Đêm",
+      "imageFile": "style-cars-jdm-01.jpg",
+      "thumbFile": "thumbs/cars-jdm/style-cars-jdm-01.jpg",
+      "effect": "neon-rain",
+      "effectLabel": "Mưa neon",
+      "accentColor": "#fdadc7",
+      "palette": [
+        "#424153",
+        "#fdadc7",
+        "#663399",
+        "#993399",
+        "#000000"
+      ],
+      "parallax": 0.5
+    },
+    {
+      "id": "anim-cars-jdm-02",
+      "name": "Vệt tốc độ 02",
+      "style": "cars-jdm",
+      "styleLabel": "Xe / JDM & Đua Đêm",
+      "imageFile": "style-cars-jdm-02.jpg",
+      "thumbFile": "thumbs/cars-jdm/style-cars-jdm-02.jpg",
+      "effect": "speed-lines",
+      "effectLabel": "Vệt tốc độ",
+      "accentColor": "#663300",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#663300",
+        "#999999",
+        "#660000"
+      ],
+      "parallax": 0.6
+    },
+    {
+      "id": "anim-cars-jdm-03",
+      "name": "Tia lửa drift 03",
+      "style": "cars-jdm",
+      "styleLabel": "Xe / JDM & Đua Đêm",
+      "imageFile": "style-cars-jdm-03.jpg",
+      "thumbFile": "thumbs/cars-jdm/style-cars-jdm-03.jpg",
+      "effect": "drift-sparks",
+      "effectLabel": "Tia lửa drift",
+      "accentColor": "#ffcc33",
+      "palette": [
+        "#999999",
+        "#66cccc",
+        "#e7d8b1",
+        "#ffcc33",
+        "#424153"
+      ],
+      "parallax": 0.7
+    },
+    {
+      "id": "anim-cars-jdm-04",
+      "name": "Quầng bokeh 04",
+      "style": "cars-jdm",
+      "styleLabel": "Xe / JDM & Đua Đêm",
+      "imageFile": "style-cars-jdm-04.jpg",
+      "thumbFile": "thumbs/cars-jdm/style-cars-jdm-04.jpg",
+      "effect": "bokeh-orbs",
+      "effectLabel": "Quầng bokeh",
+      "accentColor": "#990000",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#660000",
+        "#990000",
+        "#333399"
+      ],
+      "parallax": 0.8
+    },
+    {
+      "id": "anim-cars-jdm-05",
+      "name": "Xung glitch 05",
+      "style": "cars-jdm",
+      "styleLabel": "Xe / JDM & Đua Đêm",
+      "imageFile": "style-cars-jdm-05.jpg",
+      "thumbFile": "thumbs/cars-jdm/style-cars-jdm-05.jpg",
+      "effect": "glitch-pulse",
+      "effectLabel": "Xung glitch",
+      "accentColor": "#660000",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#999999",
+        "#660000",
+        "#663300"
+      ],
+      "parallax": 0.9
+    },
+    {
+      "id": "anim-cars-jdm-06",
+      "name": "Mưa neon 06",
+      "style": "cars-jdm",
+      "styleLabel": "Xe / JDM & Đua Đêm",
+      "imageFile": "style-cars-jdm-06.jpg",
+      "thumbFile": "thumbs/cars-jdm/style-cars-jdm-06.jpg",
+      "effect": "neon-rain",
+      "effectLabel": "Mưa neon",
+      "accentColor": "#663300",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#663300",
+        "#cc3333",
+        "#660000"
+      ],
+      "parallax": 1
+    },
+    {
+      "id": "anim-cars-jdm-07",
+      "name": "Vệt tốc độ 07",
+      "style": "cars-jdm",
+      "styleLabel": "Xe / JDM & Đua Đêm",
+      "imageFile": "style-cars-jdm-07.jpg",
+      "thumbFile": "thumbs/cars-jdm/style-cars-jdm-07.jpg",
+      "effect": "speed-lines",
+      "effectLabel": "Vệt tốc độ",
+      "accentColor": "#0066cc",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#0066cc",
+        "#333399",
+        "#0099cc"
+      ],
+      "parallax": 0.5
+    },
+    {
+      "id": "anim-cars-jdm-08",
+      "name": "Tia lửa drift 08",
+      "style": "cars-jdm",
+      "styleLabel": "Xe / JDM & Đua Đêm",
+      "imageFile": "style-cars-jdm-08.jpg",
+      "thumbFile": "thumbs/cars-jdm/style-cars-jdm-08.jpg",
+      "effect": "drift-sparks",
+      "effectLabel": "Tia lửa drift",
+      "accentColor": "#cc0000",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#663300",
+        "#660000",
+        "#cc0000"
+      ],
+      "parallax": 0.6
+    },
+    {
+      "id": "anim-cars-jdm-09",
+      "name": "Quầng bokeh 09",
+      "style": "cars-jdm",
+      "styleLabel": "Xe / JDM & Đua Đêm",
+      "imageFile": "style-cars-jdm-09.jpg",
+      "thumbFile": "thumbs/cars-jdm/style-cars-jdm-09.jpg",
+      "effect": "bokeh-orbs",
+      "effectLabel": "Quầng bokeh",
+      "accentColor": "#663300",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#663300",
+        "#cccccc",
+        "#999999"
+      ],
+      "parallax": 0.7
+    },
+    {
+      "id": "anim-cars-jdm-10",
+      "name": "Vệt tốc độ 10",
+      "style": "cars-jdm",
+      "styleLabel": "Xe / JDM & Đua Đêm",
+      "imageFile": "style-cars-jdm-10.jpg",
+      "thumbFile": "thumbs/cars-jdm/style-cars-jdm-10.jpg",
+      "effect": "speed-lines",
+      "effectLabel": "Vệt tốc độ",
+      "accentColor": "#abbcda",
+      "palette": [
+        "#cccccc",
+        "#424153",
+        "#999999",
+        "#000000",
+        "#abbcda"
+      ],
+      "parallax": 0.8
+    },
+    {
+      "id": "anim-cars-jdm-11",
+      "name": "Mưa neon 11",
+      "style": "cars-jdm",
+      "styleLabel": "Xe / JDM & Đua Đêm",
+      "imageFile": "style-cars-jdm-11.jpg",
+      "thumbFile": "thumbs/cars-jdm/style-cars-jdm-11.jpg",
+      "effect": "neon-rain",
+      "effectLabel": "Mưa neon",
+      "accentColor": "#663300",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#663300",
+        "#996633",
+        "#999999"
+      ],
+      "parallax": 0.9
+    },
+    {
+      "id": "anim-cars-jdm-12",
+      "name": "Tia lửa drift 12",
+      "style": "cars-jdm",
+      "styleLabel": "Xe / JDM & Đua Đêm",
+      "imageFile": "style-cars-jdm-12.jpg",
+      "thumbFile": "thumbs/cars-jdm/style-cars-jdm-12.jpg",
+      "effect": "drift-sparks",
+      "effectLabel": "Tia lửa drift",
+      "accentColor": "#cc0000",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#cc3333",
+        "#660000",
+        "#cc0000"
+      ],
+      "parallax": 1
+    },
+    {
+      "id": "anim-cars-jdm-13",
+      "name": "Xung glitch 13",
+      "style": "cars-jdm",
+      "styleLabel": "Xe / JDM & Đua Đêm",
+      "imageFile": "style-cars-jdm-13.jpg",
+      "thumbFile": "thumbs/cars-jdm/style-cars-jdm-13.jpg",
+      "effect": "glitch-pulse",
+      "effectLabel": "Xung glitch",
+      "accentColor": "#333399",
+      "palette": [
+        "#999999",
+        "#424153",
+        "#cccccc",
+        "#000000",
+        "#333399"
+      ],
+      "parallax": 0.5
+    },
+    {
+      "id": "anim-cars-jdm-14",
+      "name": "Vệt tốc độ 14",
+      "style": "cars-jdm",
+      "styleLabel": "Xe / JDM & Đua Đêm",
+      "imageFile": "style-cars-jdm-14.jpg",
+      "thumbFile": "thumbs/cars-jdm/style-cars-jdm-14.jpg",
+      "effect": "speed-lines",
+      "effectLabel": "Vệt tốc độ",
+      "accentColor": "#996633",
+      "palette": [
+        "#424153",
+        "#000000",
+        "#999999",
+        "#cccccc",
+        "#996633"
+      ],
+      "parallax": 0.6
+    },
+    {
+      "id": "anim-cars-jdm-15",
+      "name": "Quầng bokeh 15",
+      "style": "cars-jdm",
+      "styleLabel": "Xe / JDM & Đua Đêm",
+      "imageFile": "style-cars-jdm-15.jpg",
+      "thumbFile": "thumbs/cars-jdm/style-cars-jdm-15.jpg",
+      "effect": "bokeh-orbs",
+      "effectLabel": "Quầng bokeh",
+      "accentColor": "#ea4c88",
+      "palette": [
+        "#424153",
+        "#000000",
+        "#663399",
+        "#ea4c88",
+        "#993399"
+      ],
+      "parallax": 0.7
+    },
+    {
+      "id": "anim-cars-jdm-16",
+      "name": "Mưa neon 16",
+      "style": "cars-jdm",
+      "styleLabel": "Xe / JDM & Đua Đêm",
+      "imageFile": "style-cars-jdm-16.jpg",
+      "thumbFile": "thumbs/cars-jdm/style-cars-jdm-16.jpg",
+      "effect": "neon-rain",
+      "effectLabel": "Mưa neon",
+      "accentColor": "#663300",
+      "palette": [
+        "#424153",
+        "#000000",
+        "#663300",
+        "#666600",
+        "#996633"
+      ],
+      "parallax": 0.8
+    },
+    {
+      "id": "anim-cars-jdm-17",
+      "name": "Tia lửa drift 17",
+      "style": "cars-jdm",
+      "styleLabel": "Xe / JDM & Đua Đêm",
+      "imageFile": "style-cars-jdm-17.jpg",
+      "thumbFile": "thumbs/cars-jdm/style-cars-jdm-17.jpg",
+      "effect": "drift-sparks",
+      "effectLabel": "Tia lửa drift",
+      "accentColor": "#ff6600",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#ff6600",
+        "#cc6633",
+        "#996633"
+      ],
+      "parallax": 0.9
+    },
+    {
+      "id": "anim-cars-jdm-18",
+      "name": "Vệt tốc độ 18",
+      "style": "cars-jdm",
+      "styleLabel": "Xe / JDM & Đua Đêm",
+      "imageFile": "style-cars-jdm-18.jpg",
+      "thumbFile": "thumbs/cars-jdm/style-cars-jdm-18.jpg",
+      "effect": "speed-lines",
+      "effectLabel": "Vệt tốc độ",
+      "accentColor": "#996633",
+      "palette": [
+        "#424153",
+        "#999999",
+        "#000000",
+        "#cccccc",
+        "#996633"
+      ],
+      "parallax": 1
+    },
+    {
+      "id": "anim-cars-jdm-19",
+      "name": "Xung glitch 19",
+      "style": "cars-jdm",
+      "styleLabel": "Xe / JDM & Đua Đêm",
+      "imageFile": "style-cars-jdm-19.jpg",
+      "thumbFile": "thumbs/cars-jdm/style-cars-jdm-19.jpg",
+      "effect": "glitch-pulse",
+      "effectLabel": "Xung glitch",
+      "accentColor": "#424153",
+      "palette": [
+        "#424153",
+        "#ffffff",
+        "#999999",
+        "#000000",
+        "#cccccc"
+      ],
+      "parallax": 0.5
+    },
+    {
+      "id": "anim-cars-jdm-20",
+      "name": "Mưa neon 20",
+      "style": "cars-jdm",
+      "styleLabel": "Xe / JDM & Đua Đêm",
+      "imageFile": "style-cars-jdm-20.jpg",
+      "thumbFile": "thumbs/cars-jdm/style-cars-jdm-20.jpg",
+      "effect": "neon-rain",
+      "effectLabel": "Mưa neon",
+      "accentColor": "#663300",
+      "palette": [
+        "#424153",
+        "#996633",
+        "#000000",
+        "#cccccc",
+        "#663300"
+      ],
+      "parallax": 0.6
+    },
+    {
+      "id": "anim-cyberpunk-01",
+      "name": "Mưa dữ liệu 01",
+      "style": "cyberpunk",
+      "styleLabel": "Cyberpunk & Sci-Fi",
+      "imageFile": "style-cyberpunk-01.jpg",
+      "thumbFile": "thumbs/cyberpunk/style-cyberpunk-01.jpg",
+      "effect": "cyber-rain",
+      "effectLabel": "Mưa dữ liệu",
+      "accentColor": "#e7d8b1",
+      "palette": [
+        "#424153",
+        "#999999",
+        "#cccccc",
+        "#e7d8b1",
+        "#000000"
+      ],
+      "parallax": 0.5
+    },
+    {
+      "id": "anim-cyberpunk-02",
+      "name": "Quét hologram 02",
+      "style": "cyberpunk",
+      "styleLabel": "Cyberpunk & Sci-Fi",
+      "imageFile": "style-cyberpunk-02.jpg",
+      "thumbFile": "thumbs/cyberpunk/style-cyberpunk-02.jpg",
+      "effect": "hologram-scan",
+      "effectLabel": "Quét hologram",
+      "accentColor": "#996633",
+      "palette": [
+        "#424153",
+        "#000000",
+        "#999999",
+        "#996633",
+        "#e7d8b1"
+      ],
+      "parallax": 0.6
+    },
+    {
+      "id": "anim-cyberpunk-03",
+      "name": "Xung glitch 03",
+      "style": "cyberpunk",
+      "styleLabel": "Cyberpunk & Sci-Fi",
+      "imageFile": "style-cyberpunk-03.jpg",
+      "thumbFile": "thumbs/cyberpunk/style-cyberpunk-03.jpg",
+      "effect": "glitch-pulse",
+      "effectLabel": "Xung glitch",
+      "accentColor": "#ffcc33",
+      "palette": [
+        "#424153",
+        "#000000",
+        "#ffffff",
+        "#999999",
+        "#ffcc33"
+      ],
+      "parallax": 0.7
+    },
+    {
+      "id": "anim-cyberpunk-04",
+      "name": "Mưa neon 04",
+      "style": "cyberpunk",
+      "styleLabel": "Cyberpunk & Sci-Fi",
+      "imageFile": "style-cyberpunk-04.jpg",
+      "thumbFile": "thumbs/cyberpunk/style-cyberpunk-04.jpg",
+      "effect": "neon-rain",
+      "effectLabel": "Mưa neon",
+      "accentColor": "#ff9900",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#333399",
+        "#ff9900",
+        "#ff6600"
+      ],
+      "parallax": 0.8
+    },
+    {
+      "id": "anim-cyberpunk-05",
+      "name": "Quầng bokeh 05",
+      "style": "cyberpunk",
+      "styleLabel": "Cyberpunk & Sci-Fi",
+      "imageFile": "style-cyberpunk-05.jpg",
+      "thumbFile": "thumbs/cyberpunk/style-cyberpunk-05.jpg",
+      "effect": "bokeh-orbs",
+      "effectLabel": "Quầng bokeh",
+      "accentColor": "#660000",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#660000",
+        "#663300",
+        "#996633"
+      ],
+      "parallax": 0.9
+    },
+    {
+      "id": "anim-cyberpunk-06",
+      "name": "Mưa dữ liệu 06",
+      "style": "cyberpunk",
+      "styleLabel": "Cyberpunk & Sci-Fi",
+      "imageFile": "style-cyberpunk-06.jpg",
+      "thumbFile": "thumbs/cyberpunk/style-cyberpunk-06.jpg",
+      "effect": "cyber-rain",
+      "effectLabel": "Mưa dữ liệu",
+      "accentColor": "#996633",
+      "palette": [
+        "#424153",
+        "#999999",
+        "#ffffff",
+        "#cccccc",
+        "#996633"
+      ],
+      "parallax": 1
+    },
+    {
+      "id": "anim-cyberpunk-07",
+      "name": "Quét hologram 07",
+      "style": "cyberpunk",
+      "styleLabel": "Cyberpunk & Sci-Fi",
+      "imageFile": "style-cyberpunk-07.jpg",
+      "thumbFile": "thumbs/cyberpunk/style-cyberpunk-07.jpg",
+      "effect": "hologram-scan",
+      "effectLabel": "Quét hologram",
+      "accentColor": "#66cccc",
+      "palette": [
+        "#663399",
+        "#424153",
+        "#993399",
+        "#999999",
+        "#66cccc"
+      ],
+      "parallax": 0.5
+    },
+    {
+      "id": "anim-cyberpunk-08",
+      "name": "Xung glitch 08",
+      "style": "cyberpunk",
+      "styleLabel": "Cyberpunk & Sci-Fi",
+      "imageFile": "style-cyberpunk-08.jpg",
+      "thumbFile": "thumbs/cyberpunk/style-cyberpunk-08.jpg",
+      "effect": "glitch-pulse",
+      "effectLabel": "Xung glitch",
+      "accentColor": "#663300",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#999999",
+        "#663300",
+        "#cccccc"
+      ],
+      "parallax": 0.6
+    },
+    {
+      "id": "anim-cyberpunk-09",
+      "name": "Mưa neon 09",
+      "style": "cyberpunk",
+      "styleLabel": "Cyberpunk & Sci-Fi",
+      "imageFile": "style-cyberpunk-09.jpg",
+      "thumbFile": "thumbs/cyberpunk/style-cyberpunk-09.jpg",
+      "effect": "neon-rain",
+      "effectLabel": "Mưa neon",
+      "accentColor": "#660000",
+      "palette": [
+        "#424153",
+        "#000000",
+        "#333399",
+        "#663399",
+        "#660000"
+      ],
+      "parallax": 0.7
+    },
+    {
+      "id": "anim-cyberpunk-10",
+      "name": "Mưa dữ liệu 10",
+      "style": "cyberpunk",
+      "styleLabel": "Cyberpunk & Sci-Fi",
+      "imageFile": "style-cyberpunk-10.jpg",
+      "thumbFile": "thumbs/cyberpunk/style-cyberpunk-10.jpg",
+      "effect": "cyber-rain",
+      "effectLabel": "Mưa dữ liệu",
+      "accentColor": "#ffcc33",
+      "palette": [
+        "#424153",
+        "#000000",
+        "#999999",
+        "#ffcc33",
+        "#abbcda"
+      ],
+      "parallax": 0.8
+    },
+    {
+      "id": "anim-cyberpunk-11",
+      "name": "Quét hologram 11",
+      "style": "cyberpunk",
+      "styleLabel": "Cyberpunk & Sci-Fi",
+      "imageFile": "style-cyberpunk-11.jpg",
+      "thumbFile": "thumbs/cyberpunk/style-cyberpunk-11.jpg",
+      "effect": "hologram-scan",
+      "effectLabel": "Quét hologram",
+      "accentColor": "#663300",
+      "palette": [
+        "#996633",
+        "#999999",
+        "#663300",
+        "#424153",
+        "#e7d8b1"
+      ],
+      "parallax": 0.9
+    },
+    {
+      "id": "anim-cyberpunk-12",
+      "name": "Quầng bokeh 12",
+      "style": "cyberpunk",
+      "styleLabel": "Cyberpunk & Sci-Fi",
+      "imageFile": "style-cyberpunk-12.jpg",
+      "thumbFile": "thumbs/cyberpunk/style-cyberpunk-12.jpg",
+      "effect": "bokeh-orbs",
+      "effectLabel": "Quầng bokeh",
+      "accentColor": "#0099cc",
+      "palette": [
+        "#424153",
+        "#0099cc",
+        "#000000",
+        "#999999",
+        "#e7d8b1"
+      ],
+      "parallax": 1
+    },
+    {
+      "id": "anim-cyberpunk-13",
+      "name": "Xung glitch 13",
+      "style": "cyberpunk",
+      "styleLabel": "Cyberpunk & Sci-Fi",
+      "imageFile": "style-cyberpunk-13.jpg",
+      "thumbFile": "thumbs/cyberpunk/style-cyberpunk-13.jpg",
+      "effect": "glitch-pulse",
+      "effectLabel": "Xung glitch",
+      "accentColor": "#663300",
+      "palette": [
+        "#cccccc",
+        "#663300",
+        "#424153",
+        "#999999",
+        "#000000"
+      ],
+      "parallax": 0.5
+    },
+    {
+      "id": "anim-cyberpunk-14",
+      "name": "Mưa dữ liệu 14",
+      "style": "cyberpunk",
+      "styleLabel": "Cyberpunk & Sci-Fi",
+      "imageFile": "style-cyberpunk-14.jpg",
+      "thumbFile": "thumbs/cyberpunk/style-cyberpunk-14.jpg",
+      "effect": "cyber-rain",
+      "effectLabel": "Mưa dữ liệu",
+      "accentColor": "#663399",
+      "palette": [
+        "#424153",
+        "#999999",
+        "#000000",
+        "#cccccc",
+        "#663399"
+      ],
+      "parallax": 0.6
+    },
+    {
+      "id": "anim-cyberpunk-15",
+      "name": "Mưa neon 15",
+      "style": "cyberpunk",
+      "styleLabel": "Cyberpunk & Sci-Fi",
+      "imageFile": "style-cyberpunk-15.jpg",
+      "thumbFile": "thumbs/cyberpunk/style-cyberpunk-15.jpg",
+      "effect": "neon-rain",
+      "effectLabel": "Mưa neon",
+      "accentColor": "#66cccc",
+      "palette": [
+        "#424153",
+        "#000000",
+        "#333399",
+        "#663399",
+        "#66cccc"
+      ],
+      "parallax": 0.7
+    },
+    {
+      "id": "anim-cyberpunk-16",
+      "name": "Quét hologram 16",
+      "style": "cyberpunk",
+      "styleLabel": "Cyberpunk & Sci-Fi",
+      "imageFile": "style-cyberpunk-16.jpg",
+      "thumbFile": "thumbs/cyberpunk/style-cyberpunk-16.jpg",
+      "effect": "hologram-scan",
+      "effectLabel": "Quét hologram",
+      "accentColor": "#663399",
+      "palette": [
+        "#424153",
+        "#999999",
+        "#663399",
+        "#000000",
+        "#996633"
+      ],
+      "parallax": 0.8
+    },
+    {
+      "id": "anim-cyberpunk-17",
+      "name": "Mưa dữ liệu 17",
+      "style": "cyberpunk",
+      "styleLabel": "Cyberpunk & Sci-Fi",
+      "imageFile": "style-cyberpunk-17.jpg",
+      "thumbFile": "thumbs/cyberpunk/style-cyberpunk-17.jpg",
+      "effect": "cyber-rain",
+      "effectLabel": "Mưa dữ liệu",
+      "accentColor": "#663300",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#663300",
+        "#996633",
+        "#999999"
+      ],
+      "parallax": 0.9
+    },
+    {
+      "id": "anim-cyberpunk-18",
+      "name": "Xung glitch 18",
+      "style": "cyberpunk",
+      "styleLabel": "Cyberpunk & Sci-Fi",
+      "imageFile": "style-cyberpunk-18.jpg",
+      "thumbFile": "thumbs/cyberpunk/style-cyberpunk-18.jpg",
+      "effect": "glitch-pulse",
+      "effectLabel": "Xung glitch",
+      "accentColor": "#333399",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#999999",
+        "#333399",
+        "#abbcda"
+      ],
+      "parallax": 1
+    },
+    {
+      "id": "anim-cyberpunk-19",
+      "name": "Quầng bokeh 19",
+      "style": "cyberpunk",
+      "styleLabel": "Cyberpunk & Sci-Fi",
+      "imageFile": "style-cyberpunk-19.jpg",
+      "thumbFile": "thumbs/cyberpunk/style-cyberpunk-19.jpg",
+      "effect": "bokeh-orbs",
+      "effectLabel": "Quầng bokeh",
+      "accentColor": "#66cccc",
+      "palette": [
+        "#333399",
+        "#424153",
+        "#663399",
+        "#66cccc",
+        "#999999"
+      ],
+      "parallax": 0.5
+    },
+    {
+      "id": "anim-cyberpunk-20",
+      "name": "Quét hologram 20",
+      "style": "cyberpunk",
+      "styleLabel": "Cyberpunk & Sci-Fi",
+      "imageFile": "style-cyberpunk-20.jpg",
+      "thumbFile": "thumbs/cyberpunk/style-cyberpunk-20.jpg",
+      "effect": "hologram-scan",
+      "effectLabel": "Quét hologram",
+      "accentColor": "#660000",
+      "palette": [
+        "#000000",
+        "#660000",
+        "#424153",
+        "#663300",
+        "#999999"
+      ],
+      "parallax": 0.6
+    },
+    {
+      "id": "anim-dark-01",
+      "name": "Tro bụi bay 01",
+      "style": "dark",
+      "styleLabel": "Dark & Moody",
+      "imageFile": "style-dark-01.jpg",
+      "thumbFile": "thumbs/dark/style-dark-01.jpg",
+      "effect": "ash",
+      "effectLabel": "Tro bụi bay",
+      "accentColor": "#990000",
+      "palette": [
+        "#000000",
+        "#663300",
+        "#660000",
+        "#990000",
+        "#996633"
+      ],
+      "parallax": 0.5
+    },
+    {
+      "id": "anim-dark-02",
+      "name": "Lông vũ đen 02",
+      "style": "dark",
+      "styleLabel": "Dark & Moody",
+      "imageFile": "style-dark-02.jpg",
+      "thumbFile": "thumbs/dark/style-dark-02.jpg",
+      "effect": "dark-feathers",
+      "effectLabel": "Lông vũ đen",
+      "accentColor": "#996633",
+      "palette": [
+        "#424153",
+        "#000000",
+        "#999999",
+        "#cccccc",
+        "#996633"
+      ],
+      "parallax": 0.6
+    },
+    {
+      "id": "anim-dark-03",
+      "name": "Sương máu 03",
+      "style": "dark",
+      "styleLabel": "Dark & Moody",
+      "imageFile": "style-dark-03.jpg",
+      "thumbFile": "thumbs/dark/style-dark-03.jpg",
+      "effect": "blood-mist",
+      "effectLabel": "Sương máu",
+      "accentColor": "#660000",
+      "palette": [
+        "#000000",
+        "#660000",
+        "#ffffff",
+        "#663300",
+        "#424153"
+      ],
+      "parallax": 0.7
+    },
+    {
+      "id": "anim-dark-04",
+      "name": "Than hồng nóng chảy 04",
+      "style": "dark",
+      "styleLabel": "Dark & Moody",
+      "imageFile": "style-dark-04.jpg",
+      "thumbFile": "thumbs/dark/style-dark-04.jpg",
+      "effect": "molten-embers",
+      "effectLabel": "Than hồng nóng chảy",
+      "accentColor": "#660000",
+      "palette": [
+        "#cc3333",
+        "#424153",
+        "#660000",
+        "#996633",
+        "#000000"
+      ],
+      "parallax": 0.8
+    },
+    {
+      "id": "anim-dark-05",
+      "name": "Tro bụi bay 05",
+      "style": "dark",
+      "styleLabel": "Dark & Moody",
+      "imageFile": "style-dark-05.jpg",
+      "thumbFile": "thumbs/dark/style-dark-05.jpg",
+      "effect": "ash",
+      "effectLabel": "Tro bụi bay",
+      "accentColor": "#660000",
+      "palette": [
+        "#cc3333",
+        "#424153",
+        "#660000",
+        "#996633",
+        "#000000"
+      ],
+      "parallax": 0.9
+    },
+    {
+      "id": "anim-dark-06",
+      "name": "Đom đóm 06",
+      "style": "dark",
+      "styleLabel": "Dark & Moody",
+      "imageFile": "style-dark-06.jpg",
+      "thumbFile": "thumbs/dark/style-dark-06.jpg",
+      "effect": "fireflies",
+      "effectLabel": "Đom đóm",
+      "accentColor": "#66cccc",
+      "palette": [
+        "#999999",
+        "#abbcda",
+        "#424153",
+        "#66cccc",
+        "#000000"
+      ],
+      "parallax": 1
+    },
+    {
+      "id": "anim-dark-07",
+      "name": "Lông vũ đen 07",
+      "style": "dark",
+      "styleLabel": "Dark & Moody",
+      "imageFile": "style-dark-07.jpg",
+      "thumbFile": "thumbs/dark/style-dark-07.jpg",
+      "effect": "dark-feathers",
+      "effectLabel": "Lông vũ đen",
+      "accentColor": "#cc0000",
+      "palette": [
+        "#000000",
+        "#660000",
+        "#990000",
+        "#cc0000",
+        "#cc3333"
+      ],
+      "parallax": 0.5
+    },
+    {
+      "id": "anim-dark-08",
+      "name": "Than hồng nóng chảy 08",
+      "style": "dark",
+      "styleLabel": "Dark & Moody",
+      "imageFile": "style-dark-08.jpg",
+      "thumbFile": "thumbs/dark/style-dark-08.jpg",
+      "effect": "molten-embers",
+      "effectLabel": "Than hồng nóng chảy",
+      "accentColor": "#cc0000",
+      "palette": [
+        "#000000",
+        "#cc0000",
+        "#660000",
+        "#990000",
+        "#999999"
+      ],
+      "parallax": 0.6
+    },
+    {
+      "id": "anim-dark-09",
+      "name": "Sương máu 09",
+      "style": "dark",
+      "styleLabel": "Dark & Moody",
+      "imageFile": "style-dark-09.jpg",
+      "thumbFile": "thumbs/dark/style-dark-09.jpg",
+      "effect": "blood-mist",
+      "effectLabel": "Sương máu",
+      "accentColor": "#cc0000",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#333399",
+        "#cc0000",
+        "#ffffff"
+      ],
+      "parallax": 0.7
+    },
+    {
+      "id": "anim-dark-10",
+      "name": "Tro bụi bay 10",
+      "style": "dark",
+      "styleLabel": "Dark & Moody",
+      "imageFile": "style-dark-10.jpg",
+      "thumbFile": "thumbs/dark/style-dark-10.jpg",
+      "effect": "ash",
+      "effectLabel": "Tro bụi bay",
+      "accentColor": "#cc0000",
+      "palette": [
+        "#000000",
+        "#660000",
+        "#990000",
+        "#cc0000",
+        "#cc3333"
+      ],
+      "parallax": 0.8
+    },
+    {
+      "id": "anim-dark-11",
+      "name": "Tuyết nhẹ 11",
+      "style": "dark",
+      "styleLabel": "Dark & Moody",
+      "imageFile": "style-dark-11.jpg",
+      "thumbFile": "thumbs/dark/style-dark-11.jpg",
+      "effect": "gentle-snow",
+      "effectLabel": "Tuyết nhẹ",
+      "accentColor": "#424153",
+      "palette": [
+        "#000000",
+        "#ffffff",
+        "#424153",
+        "#999999",
+        "#cccccc"
+      ],
+      "parallax": 0.9
+    },
+    {
+      "id": "anim-dark-12",
+      "name": "Lông vũ đen 12",
+      "style": "dark",
+      "styleLabel": "Dark & Moody",
+      "imageFile": "style-dark-12.jpg",
+      "thumbFile": "thumbs/dark/style-dark-12.jpg",
+      "effect": "dark-feathers",
+      "effectLabel": "Lông vũ đen",
+      "accentColor": "#660000",
+      "palette": [
+        "#000000",
+        "#660000",
+        "#663300",
+        "#cc6633",
+        "#996633"
+      ],
+      "parallax": 1
+    },
+    {
+      "id": "anim-dark-13",
+      "name": "Than hồng nóng chảy 13",
+      "style": "dark",
+      "styleLabel": "Dark & Moody",
+      "imageFile": "style-dark-13.jpg",
+      "thumbFile": "thumbs/dark/style-dark-13.jpg",
+      "effect": "molten-embers",
+      "effectLabel": "Than hồng nóng chảy",
+      "accentColor": "#663300",
+      "palette": [
+        "#000000",
+        "#663300",
+        "#660000",
+        "#cc3333",
+        "#424153"
+      ],
+      "parallax": 0.5
+    },
+    {
+      "id": "anim-dark-14",
+      "name": "Tro bụi bay 14",
+      "style": "dark",
+      "styleLabel": "Dark & Moody",
+      "imageFile": "style-dark-14.jpg",
+      "thumbFile": "thumbs/dark/style-dark-14.jpg",
+      "effect": "ash",
+      "effectLabel": "Tro bụi bay",
+      "accentColor": "#ffff00",
+      "palette": [
+        "#000000",
+        "#660000",
+        "#ffff00",
+        "#abbcda",
+        "#424153"
+      ],
+      "parallax": 0.6
+    },
+    {
+      "id": "anim-dark-15",
+      "name": "Sương máu 15",
+      "style": "dark",
+      "styleLabel": "Dark & Moody",
+      "imageFile": "style-dark-15.jpg",
+      "thumbFile": "thumbs/dark/style-dark-15.jpg",
+      "effect": "blood-mist",
+      "effectLabel": "Sương máu",
+      "accentColor": "#663300",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#999999",
+        "#cccccc",
+        "#663300"
+      ],
+      "parallax": 0.7
+    },
+    {
+      "id": "anim-dark-16",
+      "name": "Đom đóm 16",
+      "style": "dark",
+      "styleLabel": "Dark & Moody",
+      "imageFile": "style-dark-16.jpg",
+      "thumbFile": "thumbs/dark/style-dark-16.jpg",
+      "effect": "fireflies",
+      "effectLabel": "Đom đóm",
+      "accentColor": "#ffff00",
+      "palette": [
+        "#000000",
+        "#660000",
+        "#ffff00",
+        "#abbcda",
+        "#424153"
+      ],
+      "parallax": 0.8
+    },
+    {
+      "id": "anim-dark-17",
+      "name": "Tro bụi bay 17",
+      "style": "dark",
+      "styleLabel": "Dark & Moody",
+      "imageFile": "style-dark-17.jpg",
+      "thumbFile": "thumbs/dark/style-dark-17.jpg",
+      "effect": "ash",
+      "effectLabel": "Tro bụi bay",
+      "accentColor": "#424153",
+      "palette": [
+        "#424153",
+        "#999999",
+        "#cccccc",
+        "#000000",
+        "#ffffff"
+      ],
+      "parallax": 0.9
+    },
+    {
+      "id": "anim-dark-18",
+      "name": "Lông vũ đen 18",
+      "style": "dark",
+      "styleLabel": "Dark & Moody",
+      "imageFile": "style-dark-18.jpg",
+      "thumbFile": "thumbs/dark/style-dark-18.jpg",
+      "effect": "dark-feathers",
+      "effectLabel": "Lông vũ đen",
+      "accentColor": "#660000",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#660000",
+        "#663399",
+        "#333399"
+      ],
+      "parallax": 1
+    },
+    {
+      "id": "anim-dark-19",
+      "name": "Than hồng nóng chảy 19",
+      "style": "dark",
+      "styleLabel": "Dark & Moody",
+      "imageFile": "style-dark-19.jpg",
+      "thumbFile": "thumbs/dark/style-dark-19.jpg",
+      "effect": "molten-embers",
+      "effectLabel": "Than hồng nóng chảy",
+      "accentColor": "#cc0000",
+      "palette": [
+        "#000000",
+        "#660000",
+        "#990000",
+        "#cc0000",
+        "#cc3333"
+      ],
+      "parallax": 0.5
+    },
+    {
+      "id": "anim-dark-20",
+      "name": "Sương máu 20",
+      "style": "dark",
+      "styleLabel": "Dark & Moody",
+      "imageFile": "style-dark-20.jpg",
+      "thumbFile": "thumbs/dark/style-dark-20.jpg",
+      "effect": "blood-mist",
+      "effectLabel": "Sương máu",
+      "accentColor": "#0099cc",
+      "palette": [
+        "#0099cc",
+        "#66cccc",
+        "#424153",
+        "#ffffff",
+        "#abbcda"
+      ],
+      "parallax": 0.6
+    },
+    {
+      "id": "anim-fantasy-01",
+      "name": "Linh hồn ma thuật 01",
+      "style": "fantasy",
+      "styleLabel": "Fantasy & Thế Giới Phép Thuật",
+      "imageFile": "style-fantasy-01.jpg",
+      "thumbFile": "thumbs/fantasy/style-fantasy-01.jpg",
+      "effect": "arcane-wisps",
+      "effectLabel": "Linh hồn ma thuật",
+      "accentColor": "#ea4c88",
+      "palette": [
+        "#424153",
+        "#000000",
+        "#663399",
+        "#ea4c88",
+        "#993399"
+      ],
+      "parallax": 0.5
+    },
+    {
+      "id": "anim-fantasy-02",
+      "name": "Tia sét phép thuật 02",
+      "style": "fantasy",
+      "styleLabel": "Fantasy & Thế Giới Phép Thuật",
+      "imageFile": "style-fantasy-02.jpg",
+      "thumbFile": "thumbs/fantasy/style-fantasy-02.jpg",
+      "effect": "arcane-lightning",
+      "effectLabel": "Tia sét phép thuật",
+      "accentColor": "#333399",
+      "palette": [
+        "#424153",
+        "#e7d8b1",
+        "#333399",
+        "#996633",
+        "#cccccc"
+      ],
+      "parallax": 0.6
+    },
+    {
+      "id": "anim-fantasy-03",
+      "name": "Ký tự rune 03",
+      "style": "fantasy",
+      "styleLabel": "Fantasy & Thế Giới Phép Thuật",
+      "imageFile": "style-fantasy-03.jpg",
+      "thumbFile": "thumbs/fantasy/style-fantasy-03.jpg",
+      "effect": "runes",
+      "effectLabel": "Ký tự rune",
+      "accentColor": "#333399",
+      "palette": [
+        "#333399",
+        "#999999",
+        "#cccccc",
+        "#ffffff",
+        "#424153"
+      ],
+      "parallax": 0.7
+    },
+    {
+      "id": "anim-fantasy-04",
+      "name": "Đom đóm 04",
+      "style": "fantasy",
+      "styleLabel": "Fantasy & Thế Giới Phép Thuật",
+      "imageFile": "style-fantasy-04.jpg",
+      "thumbFile": "thumbs/fantasy/style-fantasy-04.jpg",
+      "effect": "fireflies",
+      "effectLabel": "Đom đóm",
+      "accentColor": "#663399",
+      "palette": [
+        "#424153",
+        "#999999",
+        "#000000",
+        "#663399",
+        "#996633"
+      ],
+      "parallax": 0.8
+    },
+    {
+      "id": "anim-fantasy-05",
+      "name": "Bụi vàng trong gió 05",
+      "style": "fantasy",
+      "styleLabel": "Fantasy & Thế Giới Phép Thuật",
+      "imageFile": "style-fantasy-05.jpg",
+      "thumbFile": "thumbs/fantasy/style-fantasy-05.jpg",
+      "effect": "golden-motes",
+      "effectLabel": "Bụi vàng trong gió",
+      "accentColor": "#0066cc",
+      "palette": [
+        "#424153",
+        "#333399",
+        "#0066cc",
+        "#000000",
+        "#cc6633"
+      ],
+      "parallax": 0.9
+    },
+    {
+      "id": "anim-fantasy-06",
+      "name": "Ánh sao lấp lánh 06",
+      "style": "fantasy",
+      "styleLabel": "Fantasy & Thế Giới Phép Thuật",
+      "imageFile": "style-fantasy-06.jpg",
+      "thumbFile": "thumbs/fantasy/style-fantasy-06.jpg",
+      "effect": "starlight",
+      "effectLabel": "Ánh sao lấp lánh",
+      "accentColor": "#663300",
+      "palette": [
+        "#424153",
+        "#000000",
+        "#999999",
+        "#663300",
+        "#996633"
+      ],
+      "parallax": 1
+    },
+    {
+      "id": "anim-fantasy-07",
+      "name": "Linh hồn ma thuật 07",
+      "style": "fantasy",
+      "styleLabel": "Fantasy & Thế Giới Phép Thuật",
+      "imageFile": "style-fantasy-07.jpg",
+      "thumbFile": "thumbs/fantasy/style-fantasy-07.jpg",
+      "effect": "arcane-wisps",
+      "effectLabel": "Linh hồn ma thuật",
+      "accentColor": "#66cccc",
+      "palette": [
+        "#424153",
+        "#cccccc",
+        "#66cccc",
+        "#abbcda",
+        "#999999"
+      ],
+      "parallax": 0.5
+    },
+    {
+      "id": "anim-fantasy-08",
+      "name": "Ký tự rune 08",
+      "style": "fantasy",
+      "styleLabel": "Fantasy & Thế Giới Phép Thuật",
+      "imageFile": "style-fantasy-08.jpg",
+      "thumbFile": "thumbs/fantasy/style-fantasy-08.jpg",
+      "effect": "runes",
+      "effectLabel": "Ký tự rune",
+      "accentColor": "#333399",
+      "palette": [
+        "#424153",
+        "#000000",
+        "#333399",
+        "#999999",
+        "#996633"
+      ],
+      "parallax": 0.6
+    },
+    {
+      "id": "anim-fantasy-09",
+      "name": "Đom đóm 09",
+      "style": "fantasy",
+      "styleLabel": "Fantasy & Thế Giới Phép Thuật",
+      "imageFile": "style-fantasy-09.jpg",
+      "thumbFile": "thumbs/fantasy/style-fantasy-09.jpg",
+      "effect": "fireflies",
+      "effectLabel": "Đom đóm",
+      "accentColor": "#336600",
+      "palette": [
+        "#424153",
+        "#000000",
+        "#336600",
+        "#996633",
+        "#663300"
+      ],
+      "parallax": 0.7
+    },
+    {
+      "id": "anim-fantasy-10",
+      "name": "Tia sét phép thuật 10",
+      "style": "fantasy",
+      "styleLabel": "Fantasy & Thế Giới Phép Thuật",
+      "imageFile": "style-fantasy-10.jpg",
+      "thumbFile": "thumbs/fantasy/style-fantasy-10.jpg",
+      "effect": "arcane-lightning",
+      "effectLabel": "Tia sét phép thuật",
+      "accentColor": "#663399",
+      "palette": [
+        "#000000",
+        "#663399",
+        "#424153",
+        "#999999",
+        "#abbcda"
+      ],
+      "parallax": 0.8
+    },
+    {
+      "id": "anim-fantasy-11",
+      "name": "Bụi vàng trong gió 11",
+      "style": "fantasy",
+      "styleLabel": "Fantasy & Thế Giới Phép Thuật",
+      "imageFile": "style-fantasy-11.jpg",
+      "thumbFile": "thumbs/fantasy/style-fantasy-11.jpg",
+      "effect": "golden-motes",
+      "effectLabel": "Bụi vàng trong gió",
+      "accentColor": "#0099cc",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#0099cc",
+        "#996633",
+        "#999999"
+      ],
+      "parallax": 0.9
+    },
+    {
+      "id": "anim-fantasy-12",
+      "name": "Linh hồn ma thuật 12",
+      "style": "fantasy",
+      "styleLabel": "Fantasy & Thế Giới Phép Thuật",
+      "imageFile": "style-fantasy-12.jpg",
+      "thumbFile": "thumbs/fantasy/style-fantasy-12.jpg",
+      "effect": "arcane-wisps",
+      "effectLabel": "Linh hồn ma thuật",
+      "accentColor": "#663300",
+      "palette": [
+        "#424153",
+        "#000000",
+        "#996633",
+        "#999999",
+        "#663300"
+      ],
+      "parallax": 1
+    },
+    {
+      "id": "anim-fantasy-13",
+      "name": "Ánh sao lấp lánh 13",
+      "style": "fantasy",
+      "styleLabel": "Fantasy & Thế Giới Phép Thuật",
+      "imageFile": "style-fantasy-13.jpg",
+      "thumbFile": "thumbs/fantasy/style-fantasy-13.jpg",
+      "effect": "starlight",
+      "effectLabel": "Ánh sao lấp lánh",
+      "accentColor": "#663300",
+      "palette": [
+        "#424153",
+        "#000000",
+        "#663300",
+        "#996633",
+        "#999999"
+      ],
+      "parallax": 0.5
+    },
+    {
+      "id": "anim-fantasy-14",
+      "name": "Ký tự rune 14",
+      "style": "fantasy",
+      "styleLabel": "Fantasy & Thế Giới Phép Thuật",
+      "imageFile": "style-fantasy-14.jpg",
+      "thumbFile": "thumbs/fantasy/style-fantasy-14.jpg",
+      "effect": "runes",
+      "effectLabel": "Ký tự rune",
+      "accentColor": "#663300",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#999999",
+        "#996633",
+        "#663300"
+      ],
+      "parallax": 0.6
+    },
+    {
+      "id": "anim-fantasy-15",
+      "name": "Đom đóm 15",
+      "style": "fantasy",
+      "styleLabel": "Fantasy & Thế Giới Phép Thuật",
+      "imageFile": "style-fantasy-15.jpg",
+      "thumbFile": "thumbs/fantasy/style-fantasy-15.jpg",
+      "effect": "fireflies",
+      "effectLabel": "Đom đóm",
+      "accentColor": "#66cccc",
+      "palette": [
+        "#000000",
+        "#66cccc",
+        "#424153",
+        "#abbcda",
+        "#333399"
+      ],
+      "parallax": 0.7
+    },
+    {
+      "id": "anim-fantasy-16",
+      "name": "Linh hồn ma thuật 16",
+      "style": "fantasy",
+      "styleLabel": "Fantasy & Thế Giới Phép Thuật",
+      "imageFile": "style-fantasy-16.jpg",
+      "thumbFile": "thumbs/fantasy/style-fantasy-16.jpg",
+      "effect": "arcane-wisps",
+      "effectLabel": "Linh hồn ma thuật",
+      "accentColor": "#333399",
+      "palette": [
+        "#424153",
+        "#000000",
+        "#333399",
+        "#999999",
+        "#663399"
+      ],
+      "parallax": 0.8
+    },
+    {
+      "id": "anim-fantasy-17",
+      "name": "Tia sét phép thuật 17",
+      "style": "fantasy",
+      "styleLabel": "Fantasy & Thế Giới Phép Thuật",
+      "imageFile": "style-fantasy-17.jpg",
+      "thumbFile": "thumbs/fantasy/style-fantasy-17.jpg",
+      "effect": "arcane-lightning",
+      "effectLabel": "Tia sét phép thuật",
+      "accentColor": "#0099cc",
+      "palette": [
+        "#ffffff",
+        "#66cccc",
+        "#abbcda",
+        "#0099cc",
+        "#424153"
+      ],
+      "parallax": 0.9
+    },
+    {
+      "id": "anim-fantasy-18",
+      "name": "Bụi vàng trong gió 18",
+      "style": "fantasy",
+      "styleLabel": "Fantasy & Thế Giới Phép Thuật",
+      "imageFile": "style-fantasy-18.jpg",
+      "thumbFile": "thumbs/fantasy/style-fantasy-18.jpg",
+      "effect": "golden-motes",
+      "effectLabel": "Bụi vàng trong gió",
+      "accentColor": "#66cccc",
+      "palette": [
+        "#424153",
+        "#999999",
+        "#abbcda",
+        "#66cccc",
+        "#333399"
+      ],
+      "parallax": 1
+    },
+    {
+      "id": "anim-fantasy-19",
+      "name": "Ký tự rune 19",
+      "style": "fantasy",
+      "styleLabel": "Fantasy & Thế Giới Phép Thuật",
+      "imageFile": "style-fantasy-19.jpg",
+      "thumbFile": "thumbs/fantasy/style-fantasy-19.jpg",
+      "effect": "runes",
+      "effectLabel": "Ký tự rune",
+      "accentColor": "#663300",
+      "palette": [
+        "#000000",
+        "#996633",
+        "#663300",
+        "#e7d8b1",
+        "#424153"
+      ],
+      "parallax": 0.5
+    },
+    {
+      "id": "anim-fantasy-20",
+      "name": "Ánh sao lấp lánh 20",
+      "style": "fantasy",
+      "styleLabel": "Fantasy & Thế Giới Phép Thuật",
+      "imageFile": "style-fantasy-20.jpg",
+      "thumbFile": "thumbs/fantasy/style-fantasy-20.jpg",
+      "effect": "starlight",
+      "effectLabel": "Ánh sao lấp lánh",
+      "accentColor": "#996633",
+      "palette": [
+        "#999999",
+        "#e7d8b1",
+        "#424153",
+        "#cccccc",
+        "#996633"
+      ],
+      "parallax": 0.6
+    },
+    {
+      "id": "anim-gothic-01",
+      "name": "Lông vũ đen 01",
+      "style": "gothic",
+      "styleLabel": "Gothic & Thánh Đường",
+      "imageFile": "style-gothic-01.jpg",
+      "thumbFile": "thumbs/gothic/style-gothic-01.jpg",
+      "effect": "dark-feathers",
+      "effectLabel": "Lông vũ đen",
+      "accentColor": "#663300",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#663300",
+        "#996633",
+        "#666600"
+      ],
+      "parallax": 0.5
+    },
+    {
+      "id": "anim-gothic-02",
+      "name": "Sương máu 02",
+      "style": "gothic",
+      "styleLabel": "Gothic & Thánh Đường",
+      "imageFile": "style-gothic-02.jpg",
+      "thumbFile": "thumbs/gothic/style-gothic-02.jpg",
+      "effect": "blood-mist",
+      "effectLabel": "Sương máu",
+      "accentColor": "#424153",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#999999",
+        "#cccccc",
+        "#ffffff"
+      ],
+      "parallax": 0.6
+    },
+    {
+      "id": "anim-gothic-03",
+      "name": "Tro bụi bay 03",
+      "style": "gothic",
+      "styleLabel": "Gothic & Thánh Đường",
+      "imageFile": "style-gothic-03.jpg",
+      "thumbFile": "thumbs/gothic/style-gothic-03.jpg",
+      "effect": "ash",
+      "effectLabel": "Tro bụi bay",
+      "accentColor": "#abbcda",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#999999",
+        "#cccccc",
+        "#abbcda"
+      ],
+      "parallax": 0.7
+    },
+    {
+      "id": "anim-gothic-04",
+      "name": "Than hồng nóng chảy 04",
+      "style": "gothic",
+      "styleLabel": "Gothic & Thánh Đường",
+      "imageFile": "style-gothic-04.jpg",
+      "thumbFile": "thumbs/gothic/style-gothic-04.jpg",
+      "effect": "molten-embers",
+      "effectLabel": "Than hồng nóng chảy",
+      "accentColor": "#ffff00",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#999999",
+        "#660000",
+        "#ffff00"
+      ],
+      "parallax": 0.8
+    },
+    {
+      "id": "anim-gothic-05",
+      "name": "Ký tự rune 05",
+      "style": "gothic",
+      "styleLabel": "Gothic & Thánh Đường",
+      "imageFile": "style-gothic-05.jpg",
+      "thumbFile": "thumbs/gothic/style-gothic-05.jpg",
+      "effect": "runes",
+      "effectLabel": "Ký tự rune",
+      "accentColor": "#663300",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#663300",
+        "#996633",
+        "#660000"
+      ],
+      "parallax": 0.9
+    },
+    {
+      "id": "anim-gothic-06",
+      "name": "Lông vũ đen 06",
+      "style": "gothic",
+      "styleLabel": "Gothic & Thánh Đường",
+      "imageFile": "style-gothic-06.jpg",
+      "thumbFile": "thumbs/gothic/style-gothic-06.jpg",
+      "effect": "dark-feathers",
+      "effectLabel": "Lông vũ đen",
+      "accentColor": "#abbcda",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#999999",
+        "#cccccc",
+        "#abbcda"
+      ],
+      "parallax": 1
+    },
+    {
+      "id": "anim-gothic-07",
+      "name": "Sương máu 07",
+      "style": "gothic",
+      "styleLabel": "Gothic & Thánh Đường",
+      "imageFile": "style-gothic-07.jpg",
+      "thumbFile": "thumbs/gothic/style-gothic-07.jpg",
+      "effect": "blood-mist",
+      "effectLabel": "Sương máu",
+      "accentColor": "#424153",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#999999",
+        "#cccccc",
+        "#ffffff"
+      ],
+      "parallax": 0.5
+    },
+    {
+      "id": "anim-gothic-08",
+      "name": "Tia sét phép thuật 08",
+      "style": "gothic",
+      "styleLabel": "Gothic & Thánh Đường",
+      "imageFile": "style-gothic-08.jpg",
+      "thumbFile": "thumbs/gothic/style-gothic-08.jpg",
+      "effect": "arcane-lightning",
+      "effectLabel": "Tia sét phép thuật",
+      "accentColor": "#abbcda",
+      "palette": [
+        "#424153",
+        "#000000",
+        "#999999",
+        "#cccccc",
+        "#abbcda"
+      ],
+      "parallax": 0.6
+    },
+    {
+      "id": "anim-gothic-09",
+      "name": "Tro bụi bay 09",
+      "style": "gothic",
+      "styleLabel": "Gothic & Thánh Đường",
+      "imageFile": "style-gothic-09.jpg",
+      "thumbFile": "thumbs/gothic/style-gothic-09.jpg",
+      "effect": "ash",
+      "effectLabel": "Tro bụi bay",
+      "accentColor": "#996633",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#999999",
+        "#996633",
+        "#cccccc"
+      ],
+      "parallax": 0.7
+    },
+    {
+      "id": "anim-gothic-10",
+      "name": "Than hồng nóng chảy 10",
+      "style": "gothic",
+      "styleLabel": "Gothic & Thánh Đường",
+      "imageFile": "style-gothic-10.jpg",
+      "thumbFile": "thumbs/gothic/style-gothic-10.jpg",
+      "effect": "molten-embers",
+      "effectLabel": "Than hồng nóng chảy",
+      "accentColor": "#996633",
+      "palette": [
+        "#999999",
+        "#424153",
+        "#000000",
+        "#cccccc",
+        "#996633"
+      ],
+      "parallax": 0.8
+    },
+    {
+      "id": "anim-gothic-11",
+      "name": "Lông vũ đen 11",
+      "style": "gothic",
+      "styleLabel": "Gothic & Thánh Đường",
+      "imageFile": "style-gothic-11.jpg",
+      "thumbFile": "thumbs/gothic/style-gothic-11.jpg",
+      "effect": "dark-feathers",
+      "effectLabel": "Lông vũ đen",
+      "accentColor": "#abbcda",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#999999",
+        "#cccccc",
+        "#abbcda"
+      ],
+      "parallax": 0.9
+    },
+    {
+      "id": "anim-gothic-12",
+      "name": "Ký tự rune 12",
+      "style": "gothic",
+      "styleLabel": "Gothic & Thánh Đường",
+      "imageFile": "style-gothic-12.jpg",
+      "thumbFile": "thumbs/gothic/style-gothic-12.jpg",
+      "effect": "runes",
+      "effectLabel": "Ký tự rune",
+      "accentColor": "#abbcda",
+      "palette": [
+        "#cccccc",
+        "#999999",
+        "#424153",
+        "#000000",
+        "#abbcda"
+      ],
+      "parallax": 1
+    },
+    {
+      "id": "anim-gothic-13",
+      "name": "Sương máu 13",
+      "style": "gothic",
+      "styleLabel": "Gothic & Thánh Đường",
+      "imageFile": "style-gothic-13.jpg",
+      "thumbFile": "thumbs/gothic/style-gothic-13.jpg",
+      "effect": "blood-mist",
+      "effectLabel": "Sương máu",
+      "accentColor": "#424153",
+      "palette": [
+        "#000000",
+        "#ffffff",
+        "#999999",
+        "#424153",
+        "#cccccc"
+      ],
+      "parallax": 0.5
+    },
+    {
+      "id": "anim-gothic-14",
+      "name": "Tro bụi bay 14",
+      "style": "gothic",
+      "styleLabel": "Gothic & Thánh Đường",
+      "imageFile": "style-gothic-14.jpg",
+      "thumbFile": "thumbs/gothic/style-gothic-14.jpg",
+      "effect": "ash",
+      "effectLabel": "Tro bụi bay",
+      "accentColor": "#abbcda",
+      "palette": [
+        "#cccccc",
+        "#999999",
+        "#424153",
+        "#000000",
+        "#abbcda"
+      ],
+      "parallax": 0.6
+    },
+    {
+      "id": "anim-gothic-15",
+      "name": "Linh hồn ma thuật 15",
+      "style": "gothic",
+      "styleLabel": "Gothic & Thánh Đường",
+      "imageFile": "style-gothic-15.jpg",
+      "thumbFile": "thumbs/gothic/style-gothic-15.jpg",
+      "effect": "arcane-wisps",
+      "effectLabel": "Linh hồn ma thuật",
+      "accentColor": "#424153",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#999999",
+        "#cccccc",
+        "#ffffff"
+      ],
+      "parallax": 0.7
+    },
+    {
+      "id": "anim-gothic-16",
+      "name": "Lông vũ đen 16",
+      "style": "gothic",
+      "styleLabel": "Gothic & Thánh Đường",
+      "imageFile": "style-gothic-16.jpg",
+      "thumbFile": "thumbs/gothic/style-gothic-16.jpg",
+      "effect": "dark-feathers",
+      "effectLabel": "Lông vũ đen",
+      "accentColor": "#cc0000",
+      "palette": [
+        "#000000",
+        "#990000",
+        "#660000",
+        "#cc3333",
+        "#cc0000"
+      ],
+      "parallax": 0.8
+    },
+    {
+      "id": "anim-gothic-17",
+      "name": "Than hồng nóng chảy 17",
+      "style": "gothic",
+      "styleLabel": "Gothic & Thánh Đường",
+      "imageFile": "style-gothic-17.jpg",
+      "thumbFile": "thumbs/gothic/style-gothic-17.jpg",
+      "effect": "molten-embers",
+      "effectLabel": "Than hồng nóng chảy",
+      "accentColor": "#663300",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#663300",
+        "#660000",
+        "#996633"
+      ],
+      "parallax": 0.9
+    },
+    {
+      "id": "anim-gothic-18",
+      "name": "Sương máu 18",
+      "style": "gothic",
+      "styleLabel": "Gothic & Thánh Đường",
+      "imageFile": "style-gothic-18.jpg",
+      "thumbFile": "thumbs/gothic/style-gothic-18.jpg",
+      "effect": "blood-mist",
+      "effectLabel": "Sương máu",
+      "accentColor": "#424153",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#999999",
+        "#cccccc",
+        "#ffffff"
+      ],
+      "parallax": 1
+    },
+    {
+      "id": "anim-gothic-19",
+      "name": "Ký tự rune 19",
+      "style": "gothic",
+      "styleLabel": "Gothic & Thánh Đường",
+      "imageFile": "style-gothic-19.jpg",
+      "thumbFile": "thumbs/gothic/style-gothic-19.jpg",
+      "effect": "runes",
+      "effectLabel": "Ký tự rune",
+      "accentColor": "#424153",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#999999",
+        "#cccccc",
+        "#ffffff"
+      ],
+      "parallax": 0.5
+    },
+    {
+      "id": "anim-gothic-20",
+      "name": "Tro bụi bay 20",
+      "style": "gothic",
+      "styleLabel": "Gothic & Thánh Đường",
+      "imageFile": "style-gothic-20.jpg",
+      "thumbFile": "thumbs/gothic/style-gothic-20.jpg",
+      "effect": "ash",
+      "effectLabel": "Tro bụi bay",
+      "accentColor": "#424153",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#999999",
+        "#cccccc",
+        "#ffffff"
+      ],
+      "parallax": 0.6
+    },
+    {
+      "id": "anim-japanese-lofi-01",
+      "name": "Cánh hoa anh đào 01",
+      "style": "japanese-lofi",
+      "styleLabel": "Nhật Bản & Lofi",
+      "imageFile": "style-japanese-lofi-01.jpg",
+      "thumbFile": "thumbs/japanese-lofi/style-japanese-lofi-01.jpg",
+      "effect": "sakura-petals",
+      "effectLabel": "Cánh hoa anh đào",
+      "accentColor": "#660000",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#663399",
+        "#999999",
+        "#660000"
+      ],
+      "parallax": 0.5
+    },
+    {
+      "id": "anim-japanese-lofi-02",
+      "name": "Lá phong rơi 02",
+      "style": "japanese-lofi",
+      "styleLabel": "Nhật Bản & Lofi",
+      "imageFile": "style-japanese-lofi-02.jpg",
+      "thumbFile": "thumbs/japanese-lofi/style-japanese-lofi-02.jpg",
+      "effect": "maple-leaves",
+      "effectLabel": "Lá phong rơi",
+      "accentColor": "#663300",
+      "palette": [
+        "#424153",
+        "#000000",
+        "#663300",
+        "#333399",
+        "#996633"
+      ],
+      "parallax": 0.6
+    },
+    {
+      "id": "anim-japanese-lofi-03",
+      "name": "Tuyết nhẹ 03",
+      "style": "japanese-lofi",
+      "styleLabel": "Nhật Bản & Lofi",
+      "imageFile": "style-japanese-lofi-03.jpg",
+      "thumbFile": "thumbs/japanese-lofi/style-japanese-lofi-03.jpg",
+      "effect": "gentle-snow",
+      "effectLabel": "Tuyết nhẹ",
+      "accentColor": "#663300",
+      "palette": [
+        "#424153",
+        "#000000",
+        "#996633",
+        "#663300",
+        "#cc6633"
+      ],
+      "parallax": 0.7
+    },
+    {
+      "id": "anim-japanese-lofi-04",
+      "name": "Đom đóm 04",
+      "style": "japanese-lofi",
+      "styleLabel": "Nhật Bản & Lofi",
+      "imageFile": "style-japanese-lofi-04.jpg",
+      "thumbFile": "thumbs/japanese-lofi/style-japanese-lofi-04.jpg",
+      "effect": "fireflies",
+      "effectLabel": "Đom đóm",
+      "accentColor": "#663300",
+      "palette": [
+        "#424153",
+        "#000000",
+        "#996633",
+        "#663300",
+        "#999999"
+      ],
+      "parallax": 0.8
+    },
+    {
+      "id": "anim-japanese-lofi-05",
+      "name": "Quầng bokeh 05",
+      "style": "japanese-lofi",
+      "styleLabel": "Nhật Bản & Lofi",
+      "imageFile": "style-japanese-lofi-05.jpg",
+      "thumbFile": "thumbs/japanese-lofi/style-japanese-lofi-05.jpg",
+      "effect": "bokeh-orbs",
+      "effectLabel": "Quầng bokeh",
+      "accentColor": "#663300",
+      "palette": [
+        "#424153",
+        "#996633",
+        "#663300",
+        "#000000",
+        "#cc6633"
+      ],
+      "parallax": 0.9
+    },
+    {
+      "id": "anim-japanese-lofi-06",
+      "name": "Cánh hoa anh đào 06",
+      "style": "japanese-lofi",
+      "styleLabel": "Nhật Bản & Lofi",
+      "imageFile": "style-japanese-lofi-06.jpg",
+      "thumbFile": "thumbs/japanese-lofi/style-japanese-lofi-06.jpg",
+      "effect": "sakura-petals",
+      "effectLabel": "Cánh hoa anh đào",
+      "accentColor": "#333399",
+      "palette": [
+        "#424153",
+        "#000000",
+        "#333399",
+        "#999999",
+        "#663399"
+      ],
+      "parallax": 1
+    },
+    {
+      "id": "anim-japanese-lofi-07",
+      "name": "Lá phong rơi 07",
+      "style": "japanese-lofi",
+      "styleLabel": "Nhật Bản & Lofi",
+      "imageFile": "style-japanese-lofi-07.jpg",
+      "thumbFile": "thumbs/japanese-lofi/style-japanese-lofi-07.jpg",
+      "effect": "maple-leaves",
+      "effectLabel": "Lá phong rơi",
+      "accentColor": "#663399",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#999999",
+        "#cccccc",
+        "#663399"
+      ],
+      "parallax": 0.5
+    },
+    {
+      "id": "anim-japanese-lofi-08",
+      "name": "Đom đóm 08",
+      "style": "japanese-lofi",
+      "styleLabel": "Nhật Bản & Lofi",
+      "imageFile": "style-japanese-lofi-08.jpg",
+      "thumbFile": "thumbs/japanese-lofi/style-japanese-lofi-08.jpg",
+      "effect": "fireflies",
+      "effectLabel": "Đom đóm",
+      "accentColor": "#663300",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#663300",
+        "#996633",
+        "#999999"
+      ],
+      "parallax": 0.6
+    },
+    {
+      "id": "anim-japanese-lofi-09",
+      "name": "Tuyết nhẹ 09",
+      "style": "japanese-lofi",
+      "styleLabel": "Nhật Bản & Lofi",
+      "imageFile": "style-japanese-lofi-09.jpg",
+      "thumbFile": "thumbs/japanese-lofi/style-japanese-lofi-09.jpg",
+      "effect": "gentle-snow",
+      "effectLabel": "Tuyết nhẹ",
+      "accentColor": "#660000",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#660000",
+        "#996633",
+        "#663300"
+      ],
+      "parallax": 0.7
+    },
+    {
+      "id": "anim-japanese-lofi-10",
+      "name": "Quầng bokeh 10",
+      "style": "japanese-lofi",
+      "styleLabel": "Nhật Bản & Lofi",
+      "imageFile": "style-japanese-lofi-10.jpg",
+      "thumbFile": "thumbs/japanese-lofi/style-japanese-lofi-10.jpg",
+      "effect": "bokeh-orbs",
+      "effectLabel": "Quầng bokeh",
+      "accentColor": "#663300",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#999999",
+        "#663300",
+        "#996633"
+      ],
+      "parallax": 0.8
+    },
+    {
+      "id": "anim-japanese-lofi-11",
+      "name": "Cánh hoa anh đào 11",
+      "style": "japanese-lofi",
+      "styleLabel": "Nhật Bản & Lofi",
+      "imageFile": "style-japanese-lofi-11.jpg",
+      "thumbFile": "thumbs/japanese-lofi/style-japanese-lofi-11.jpg",
+      "effect": "sakura-petals",
+      "effectLabel": "Cánh hoa anh đào",
+      "accentColor": "#996633",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#999999",
+        "#996633",
+        "#e7d8b1"
+      ],
+      "parallax": 0.9
+    },
+    {
+      "id": "anim-japanese-lofi-12",
+      "name": "Lá phong rơi 12",
+      "style": "japanese-lofi",
+      "styleLabel": "Nhật Bản & Lofi",
+      "imageFile": "style-japanese-lofi-12.jpg",
+      "thumbFile": "thumbs/japanese-lofi/style-japanese-lofi-12.jpg",
+      "effect": "maple-leaves",
+      "effectLabel": "Lá phong rơi",
+      "accentColor": "#663300",
+      "palette": [
+        "#424153",
+        "#000000",
+        "#996633",
+        "#663300",
+        "#660000"
+      ],
+      "parallax": 1
+    },
+    {
+      "id": "anim-japanese-lofi-13",
+      "name": "Đom đóm 13",
+      "style": "japanese-lofi",
+      "styleLabel": "Nhật Bản & Lofi",
+      "imageFile": "style-japanese-lofi-13.jpg",
+      "thumbFile": "thumbs/japanese-lofi/style-japanese-lofi-13.jpg",
+      "effect": "fireflies",
+      "effectLabel": "Đom đóm",
+      "accentColor": "#663399",
+      "palette": [
+        "#424153",
+        "#000000",
+        "#999999",
+        "#663399",
+        "#996633"
+      ],
+      "parallax": 0.5
+    },
+    {
+      "id": "anim-japanese-lofi-14",
+      "name": "Tuyết nhẹ 14",
+      "style": "japanese-lofi",
+      "styleLabel": "Nhật Bản & Lofi",
+      "imageFile": "style-japanese-lofi-14.jpg",
+      "thumbFile": "thumbs/japanese-lofi/style-japanese-lofi-14.jpg",
+      "effect": "gentle-snow",
+      "effectLabel": "Tuyết nhẹ",
+      "accentColor": "#663300",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#663300",
+        "#660000",
+        "#996633"
+      ],
+      "parallax": 0.6
+    },
+    {
+      "id": "anim-japanese-lofi-15",
+      "name": "Mưa neon 15",
+      "style": "japanese-lofi",
+      "styleLabel": "Nhật Bản & Lofi",
+      "imageFile": "style-japanese-lofi-15.jpg",
+      "thumbFile": "thumbs/japanese-lofi/style-japanese-lofi-15.jpg",
+      "effect": "neon-rain",
+      "effectLabel": "Mưa neon",
+      "accentColor": "#333399",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#999999",
+        "#333399",
+        "#abbcda"
+      ],
+      "parallax": 0.7
+    },
+    {
+      "id": "anim-japanese-lofi-16",
+      "name": "Cánh hoa anh đào 16",
+      "style": "japanese-lofi",
+      "styleLabel": "Nhật Bản & Lofi",
+      "imageFile": "style-japanese-lofi-16.jpg",
+      "thumbFile": "thumbs/japanese-lofi/style-japanese-lofi-16.jpg",
+      "effect": "sakura-petals",
+      "effectLabel": "Cánh hoa anh đào",
+      "accentColor": "#663300",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#999999",
+        "#996633",
+        "#663300"
+      ],
+      "parallax": 0.8
+    },
+    {
+      "id": "anim-japanese-lofi-17",
+      "name": "Lá phong rơi 17",
+      "style": "japanese-lofi",
+      "styleLabel": "Nhật Bản & Lofi",
+      "imageFile": "style-japanese-lofi-17.jpg",
+      "thumbFile": "thumbs/japanese-lofi/style-japanese-lofi-17.jpg",
+      "effect": "maple-leaves",
+      "effectLabel": "Lá phong rơi",
+      "accentColor": "#663300",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#663300",
+        "#999999",
+        "#336600"
+      ],
+      "parallax": 0.9
+    },
+    {
+      "id": "anim-japanese-lofi-18",
+      "name": "Quầng bokeh 18",
+      "style": "japanese-lofi",
+      "styleLabel": "Nhật Bản & Lofi",
+      "imageFile": "style-japanese-lofi-18.jpg",
+      "thumbFile": "thumbs/japanese-lofi/style-japanese-lofi-18.jpg",
+      "effect": "bokeh-orbs",
+      "effectLabel": "Quầng bokeh",
+      "accentColor": "#0066cc",
+      "palette": [
+        "#424153",
+        "#999999",
+        "#cccccc",
+        "#e7d8b1",
+        "#0066cc"
+      ],
+      "parallax": 1
+    },
+    {
+      "id": "anim-japanese-lofi-19",
+      "name": "Đom đóm 19",
+      "style": "japanese-lofi",
+      "styleLabel": "Nhật Bản & Lofi",
+      "imageFile": "style-japanese-lofi-19.jpg",
+      "thumbFile": "thumbs/japanese-lofi/style-japanese-lofi-19.jpg",
+      "effect": "fireflies",
+      "effectLabel": "Đom đóm",
+      "accentColor": "#66cccc",
+      "palette": [
+        "#424153",
+        "#66cccc",
+        "#cccccc",
+        "#333399",
+        "#999999"
+      ],
+      "parallax": 0.5
+    },
+    {
+      "id": "anim-japanese-lofi-20",
+      "name": "Tuyết nhẹ 20",
+      "style": "japanese-lofi",
+      "styleLabel": "Nhật Bản & Lofi",
+      "imageFile": "style-japanese-lofi-20.jpg",
+      "thumbFile": "thumbs/japanese-lofi/style-japanese-lofi-20.jpg",
+      "effect": "gentle-snow",
+      "effectLabel": "Tuyết nhẹ",
+      "accentColor": "#996633",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#999999",
+        "#996633",
+        "#cccccc"
+      ],
+      "parallax": 0.6
+    },
+    {
+      "id": "anim-space-cosmic-01",
+      "name": "Sao tinh vân 01",
+      "style": "space-cosmic",
+      "styleLabel": "Vũ Trụ & Nebula",
+      "imageFile": "style-space-cosmic-01.jpg",
+      "thumbFile": "thumbs/space-cosmic/style-space-cosmic-01.jpg",
+      "effect": "nebula-stars",
+      "effectLabel": "Sao tinh vân",
+      "accentColor": "#663300",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#cc6633",
+        "#996633",
+        "#663300"
+      ],
+      "parallax": 0.5
+    },
+    {
+      "id": "anim-space-cosmic-02",
+      "name": "Mưa sao băng 02",
+      "style": "space-cosmic",
+      "styleLabel": "Vũ Trụ & Nebula",
+      "imageFile": "style-space-cosmic-02.jpg",
+      "thumbFile": "thumbs/space-cosmic/style-space-cosmic-02.jpg",
+      "effect": "meteors",
+      "effectLabel": "Mưa sao băng",
+      "accentColor": "#663399",
+      "palette": [
+        "#663399",
+        "#424153",
+        "#999999",
+        "#cccccc",
+        "#abbcda"
+      ],
+      "parallax": 0.6
+    },
+    {
+      "id": "anim-space-cosmic-03",
+      "name": "Ánh sao lấp lánh 03",
+      "style": "space-cosmic",
+      "styleLabel": "Vũ Trụ & Nebula",
+      "imageFile": "style-space-cosmic-03.jpg",
+      "thumbFile": "thumbs/space-cosmic/style-space-cosmic-03.jpg",
+      "effect": "starlight",
+      "effectLabel": "Ánh sao lấp lánh",
+      "accentColor": "#660000",
+      "palette": [
+        "#424153",
+        "#999999",
+        "#e7d8b1",
+        "#660000",
+        "#cc6633"
+      ],
+      "parallax": 0.7
+    },
+    {
+      "id": "anim-space-cosmic-04",
+      "name": "Dải cực quang 04",
+      "style": "space-cosmic",
+      "styleLabel": "Vũ Trụ & Nebula",
+      "imageFile": "style-space-cosmic-04.jpg",
+      "thumbFile": "thumbs/space-cosmic/style-space-cosmic-04.jpg",
+      "effect": "aurora-ribbon",
+      "effectLabel": "Dải cực quang",
+      "accentColor": "#0066cc",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#333399",
+        "#0066cc",
+        "#993399"
+      ],
+      "parallax": 0.8
+    },
+    {
+      "id": "anim-space-cosmic-05",
+      "name": "Sao tinh vân 05",
+      "style": "space-cosmic",
+      "styleLabel": "Vũ Trụ & Nebula",
+      "imageFile": "style-space-cosmic-05.jpg",
+      "thumbFile": "thumbs/space-cosmic/style-space-cosmic-05.jpg",
+      "effect": "nebula-stars",
+      "effectLabel": "Sao tinh vân",
+      "accentColor": "#ffcc33",
+      "palette": [
+        "#000000",
+        "#cccc33",
+        "#e7d8b1",
+        "#ffcc33",
+        "#336600"
+      ],
+      "parallax": 0.9
+    },
+    {
+      "id": "anim-space-cosmic-06",
+      "name": "Mưa sao băng 06",
+      "style": "space-cosmic",
+      "styleLabel": "Vũ Trụ & Nebula",
+      "imageFile": "style-space-cosmic-06.jpg",
+      "thumbFile": "thumbs/space-cosmic/style-space-cosmic-06.jpg",
+      "effect": "meteors",
+      "effectLabel": "Mưa sao băng",
+      "accentColor": "#0099cc",
+      "palette": [
+        "#66cccc",
+        "#abbcda",
+        "#333399",
+        "#0099cc",
+        "#cccccc"
+      ],
+      "parallax": 1
+    },
+    {
+      "id": "anim-space-cosmic-07",
+      "name": "Ánh sao lấp lánh 07",
+      "style": "space-cosmic",
+      "styleLabel": "Vũ Trụ & Nebula",
+      "imageFile": "style-space-cosmic-07.jpg",
+      "thumbFile": "thumbs/space-cosmic/style-space-cosmic-07.jpg",
+      "effect": "starlight",
+      "effectLabel": "Ánh sao lấp lánh",
+      "accentColor": "#660000",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#660000",
+        "#996633",
+        "#cc3333"
+      ],
+      "parallax": 0.5
+    },
+    {
+      "id": "anim-space-cosmic-08",
+      "name": "Dải cực quang 08",
+      "style": "space-cosmic",
+      "styleLabel": "Vũ Trụ & Nebula",
+      "imageFile": "style-space-cosmic-08.jpg",
+      "thumbFile": "thumbs/space-cosmic/style-space-cosmic-08.jpg",
+      "effect": "aurora-ribbon",
+      "effectLabel": "Dải cực quang",
+      "accentColor": "#0099cc",
+      "palette": [
+        "#424153",
+        "#0099cc",
+        "#000000",
+        "#66cccc",
+        "#333399"
+      ],
+      "parallax": 0.6
+    },
+    {
+      "id": "anim-space-cosmic-09",
+      "name": "Quầng bokeh 09",
+      "style": "space-cosmic",
+      "styleLabel": "Vũ Trụ & Nebula",
+      "imageFile": "style-space-cosmic-09.jpg",
+      "thumbFile": "thumbs/space-cosmic/style-space-cosmic-09.jpg",
+      "effect": "bokeh-orbs",
+      "effectLabel": "Quầng bokeh",
+      "accentColor": "#333399",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#333399",
+        "#663399",
+        "#999999"
+      ],
+      "parallax": 0.7
+    },
+    {
+      "id": "anim-space-cosmic-10",
+      "name": "Sao tinh vân 10",
+      "style": "space-cosmic",
+      "styleLabel": "Vũ Trụ & Nebula",
+      "imageFile": "style-space-cosmic-10.jpg",
+      "thumbFile": "thumbs/space-cosmic/style-space-cosmic-10.jpg",
+      "effect": "nebula-stars",
+      "effectLabel": "Sao tinh vân",
+      "accentColor": "#663300",
+      "palette": [
+        "#424153",
+        "#000000",
+        "#996633",
+        "#663300",
+        "#ea4c88"
+      ],
+      "parallax": 0.8
+    },
+    {
+      "id": "anim-space-cosmic-11",
+      "name": "Mưa sao băng 11",
+      "style": "space-cosmic",
+      "styleLabel": "Vũ Trụ & Nebula",
+      "imageFile": "style-space-cosmic-11.jpg",
+      "thumbFile": "thumbs/space-cosmic/style-space-cosmic-11.jpg",
+      "effect": "meteors",
+      "effectLabel": "Mưa sao băng",
+      "accentColor": "#663300",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#cc3333",
+        "#663300",
+        "#996633"
+      ],
+      "parallax": 0.9
+    },
+    {
+      "id": "anim-space-cosmic-12",
+      "name": "Ánh sao lấp lánh 12",
+      "style": "space-cosmic",
+      "styleLabel": "Vũ Trụ & Nebula",
+      "imageFile": "style-space-cosmic-12.jpg",
+      "thumbFile": "thumbs/space-cosmic/style-space-cosmic-12.jpg",
+      "effect": "starlight",
+      "effectLabel": "Ánh sao lấp lánh",
+      "accentColor": "#ffcc33",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#996633",
+        "#663300",
+        "#ffcc33"
+      ],
+      "parallax": 1
+    },
+    {
+      "id": "anim-space-cosmic-13",
+      "name": "Dải cực quang 13",
+      "style": "space-cosmic",
+      "styleLabel": "Vũ Trụ & Nebula",
+      "imageFile": "style-space-cosmic-13.jpg",
+      "thumbFile": "thumbs/space-cosmic/style-space-cosmic-13.jpg",
+      "effect": "aurora-ribbon",
+      "effectLabel": "Dải cực quang",
+      "accentColor": "#333399",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#999999",
+        "#333399",
+        "#663399"
+      ],
+      "parallax": 0.5
+    },
+    {
+      "id": "anim-space-cosmic-14",
+      "name": "Sao tinh vân 14",
+      "style": "space-cosmic",
+      "styleLabel": "Vũ Trụ & Nebula",
+      "imageFile": "style-space-cosmic-14.jpg",
+      "thumbFile": "thumbs/space-cosmic/style-space-cosmic-14.jpg",
+      "effect": "nebula-stars",
+      "effectLabel": "Sao tinh vân",
+      "accentColor": "#0099cc",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#333399",
+        "#66cccc",
+        "#0099cc"
+      ],
+      "parallax": 0.6
+    },
+    {
+      "id": "anim-space-cosmic-15",
+      "name": "Mưa sao băng 15",
+      "style": "space-cosmic",
+      "styleLabel": "Vũ Trụ & Nebula",
+      "imageFile": "style-space-cosmic-15.jpg",
+      "thumbFile": "thumbs/space-cosmic/style-space-cosmic-15.jpg",
+      "effect": "meteors",
+      "effectLabel": "Mưa sao băng",
+      "accentColor": "#0066cc",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#333399",
+        "#0066cc",
+        "#0099cc"
+      ],
+      "parallax": 0.7
+    },
+    {
+      "id": "anim-space-cosmic-16",
+      "name": "Ánh sao lấp lánh 16",
+      "style": "space-cosmic",
+      "styleLabel": "Vũ Trụ & Nebula",
+      "imageFile": "style-space-cosmic-16.jpg",
+      "thumbFile": "thumbs/space-cosmic/style-space-cosmic-16.jpg",
+      "effect": "starlight",
+      "effectLabel": "Ánh sao lấp lánh",
+      "accentColor": "#abbcda",
+      "palette": [
+        "#999999",
+        "#cccccc",
+        "#abbcda",
+        "#000000",
+        "#424153"
+      ],
+      "parallax": 0.8
+    },
+    {
+      "id": "anim-space-cosmic-17",
+      "name": "Dải cực quang 17",
+      "style": "space-cosmic",
+      "styleLabel": "Vũ Trụ & Nebula",
+      "imageFile": "style-space-cosmic-17.jpg",
+      "thumbFile": "thumbs/space-cosmic/style-space-cosmic-17.jpg",
+      "effect": "aurora-ribbon",
+      "effectLabel": "Dải cực quang",
+      "accentColor": "#996633",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#999999",
+        "#996633",
+        "#e7d8b1"
+      ],
+      "parallax": 0.9
+    },
+    {
+      "id": "anim-space-cosmic-18",
+      "name": "Sao tinh vân 18",
+      "style": "space-cosmic",
+      "styleLabel": "Vũ Trụ & Nebula",
+      "imageFile": "style-space-cosmic-18.jpg",
+      "thumbFile": "thumbs/space-cosmic/style-space-cosmic-18.jpg",
+      "effect": "nebula-stars",
+      "effectLabel": "Sao tinh vân",
+      "accentColor": "#fdadc7",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#993399",
+        "#ea4c88",
+        "#fdadc7"
+      ],
+      "parallax": 1
+    },
+    {
+      "id": "anim-space-cosmic-19",
+      "name": "Mưa sao băng 19",
+      "style": "space-cosmic",
+      "styleLabel": "Vũ Trụ & Nebula",
+      "imageFile": "style-space-cosmic-19.jpg",
+      "thumbFile": "thumbs/space-cosmic/style-space-cosmic-19.jpg",
+      "effect": "meteors",
+      "effectLabel": "Mưa sao băng",
+      "accentColor": "#333399",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#333399",
+        "#663399",
+        "#993399"
+      ],
+      "parallax": 0.5
+    },
+    {
+      "id": "anim-space-cosmic-20",
+      "name": "Quầng bokeh 20",
+      "style": "space-cosmic",
+      "styleLabel": "Vũ Trụ & Nebula",
+      "imageFile": "style-space-cosmic-20.jpg",
+      "thumbFile": "thumbs/space-cosmic/style-space-cosmic-20.jpg",
+      "effect": "bokeh-orbs",
+      "effectLabel": "Quầng bokeh",
+      "accentColor": "#660000",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#660000",
+        "#993399",
+        "#333399"
+      ],
+      "parallax": 0.6
+    },
+    {
+      "id": "anim-nature-landscape-01",
+      "name": "Bong bóng dưới nước 01",
+      "style": "nature-landscape",
+      "styleLabel": "Thiên Nhiên & Núi Rừng",
+      "imageFile": "style-nature-landscape-01.jpg",
+      "thumbFile": "thumbs/nature-landscape/style-nature-landscape-01.jpg",
+      "effect": "underwater-bubbles",
+      "effectLabel": "Bong bóng dưới nước",
+      "accentColor": "#663300",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#996633",
+        "#663300",
+        "#cc6633"
+      ],
+      "parallax": 0.5
+    },
+    {
+      "id": "anim-nature-landscape-02",
+      "name": "Ánh sáng đại dương 02",
+      "style": "nature-landscape",
+      "styleLabel": "Thiên Nhiên & Núi Rừng",
+      "imageFile": "style-nature-landscape-02.jpg",
+      "thumbFile": "thumbs/nature-landscape/style-nature-landscape-02.jpg",
+      "effect": "caustics-glow",
+      "effectLabel": "Ánh sáng đại dương",
+      "accentColor": "#66cccc",
+      "palette": [
+        "#999999",
+        "#424153",
+        "#e7d8b1",
+        "#996633",
+        "#66cccc"
+      ],
+      "parallax": 0.6
+    },
+    {
+      "id": "anim-nature-landscape-03",
+      "name": "Rạn san hô sâu 03",
+      "style": "nature-landscape",
+      "styleLabel": "Thiên Nhiên & Núi Rừng",
+      "imageFile": "style-nature-landscape-03.jpg",
+      "thumbFile": "thumbs/nature-landscape/style-nature-landscape-03.jpg",
+      "effect": "deep-reef",
+      "effectLabel": "Rạn san hô sâu",
+      "accentColor": "#996633",
+      "palette": [
+        "#424153",
+        "#e7d8b1",
+        "#000000",
+        "#999999",
+        "#996633"
+      ],
+      "parallax": 0.7
+    },
+    {
+      "id": "anim-nature-landscape-04",
+      "name": "Đom đóm 04",
+      "style": "nature-landscape",
+      "styleLabel": "Thiên Nhiên & Núi Rừng",
+      "imageFile": "style-nature-landscape-04.jpg",
+      "thumbFile": "thumbs/nature-landscape/style-nature-landscape-04.jpg",
+      "effect": "fireflies",
+      "effectLabel": "Đom đóm",
+      "accentColor": "#333399",
+      "palette": [
+        "#333399",
+        "#424153",
+        "#999999",
+        "#663399",
+        "#993399"
+      ],
+      "parallax": 0.8
+    },
+    {
+      "id": "anim-nature-landscape-05",
+      "name": "Bong bóng dưới nước 05",
+      "style": "nature-landscape",
+      "styleLabel": "Thiên Nhiên & Núi Rừng",
+      "imageFile": "style-nature-landscape-05.jpg",
+      "thumbFile": "thumbs/nature-landscape/style-nature-landscape-05.jpg",
+      "effect": "underwater-bubbles",
+      "effectLabel": "Bong bóng dưới nước",
+      "accentColor": "#663300",
+      "palette": [
+        "#424153",
+        "#000000",
+        "#996633",
+        "#999999",
+        "#663300"
+      ],
+      "parallax": 0.9
+    },
+    {
+      "id": "anim-nature-landscape-06",
+      "name": "Lá phong rơi 06",
+      "style": "nature-landscape",
+      "styleLabel": "Thiên Nhiên & Núi Rừng",
+      "imageFile": "style-nature-landscape-06.jpg",
+      "thumbFile": "thumbs/nature-landscape/style-nature-landscape-06.jpg",
+      "effect": "maple-leaves",
+      "effectLabel": "Lá phong rơi",
+      "accentColor": "#996633",
+      "palette": [
+        "#424153",
+        "#000000",
+        "#999999",
+        "#e7d8b1",
+        "#996633"
+      ],
+      "parallax": 1
+    },
+    {
+      "id": "anim-nature-landscape-07",
+      "name": "Ánh sáng đại dương 07",
+      "style": "nature-landscape",
+      "styleLabel": "Thiên Nhiên & Núi Rừng",
+      "imageFile": "style-nature-landscape-07.jpg",
+      "thumbFile": "thumbs/nature-landscape/style-nature-landscape-07.jpg",
+      "effect": "caustics-glow",
+      "effectLabel": "Ánh sáng đại dương",
+      "accentColor": "#663300",
+      "palette": [
+        "#000000",
+        "#663300",
+        "#424153",
+        "#999999",
+        "#996633"
+      ],
+      "parallax": 0.5
+    },
+    {
+      "id": "anim-nature-landscape-08",
+      "name": "Rạn san hô sâu 08",
+      "style": "nature-landscape",
+      "styleLabel": "Thiên Nhiên & Núi Rừng",
+      "imageFile": "style-nature-landscape-08.jpg",
+      "thumbFile": "thumbs/nature-landscape/style-nature-landscape-08.jpg",
+      "effect": "deep-reef",
+      "effectLabel": "Rạn san hô sâu",
+      "accentColor": "#333399",
+      "palette": [
+        "#424153",
+        "#333399",
+        "#663399",
+        "#000000",
+        "#999999"
+      ],
+      "parallax": 0.6
+    },
+    {
+      "id": "anim-nature-landscape-09",
+      "name": "Tuyết nhẹ 09",
+      "style": "nature-landscape",
+      "styleLabel": "Thiên Nhiên & Núi Rừng",
+      "imageFile": "style-nature-landscape-09.jpg",
+      "thumbFile": "thumbs/nature-landscape/style-nature-landscape-09.jpg",
+      "effect": "gentle-snow",
+      "effectLabel": "Tuyết nhẹ",
+      "accentColor": "#663300",
+      "palette": [
+        "#424153",
+        "#000000",
+        "#663300",
+        "#333399",
+        "#cc6633"
+      ],
+      "parallax": 0.7
+    },
+    {
+      "id": "anim-nature-landscape-10",
+      "name": "Bong bóng dưới nước 10",
+      "style": "nature-landscape",
+      "styleLabel": "Thiên Nhiên & Núi Rừng",
+      "imageFile": "style-nature-landscape-10.jpg",
+      "thumbFile": "thumbs/nature-landscape/style-nature-landscape-10.jpg",
+      "effect": "underwater-bubbles",
+      "effectLabel": "Bong bóng dưới nước",
+      "accentColor": "#336600",
+      "palette": [
+        "#000000",
+        "#336600",
+        "#424153",
+        "#999999",
+        "#66cccc"
+      ],
+      "parallax": 0.8
+    },
+    {
+      "id": "anim-nature-landscape-11",
+      "name": "Bụi vàng trong gió 11",
+      "style": "nature-landscape",
+      "styleLabel": "Thiên Nhiên & Núi Rừng",
+      "imageFile": "style-nature-landscape-11.jpg",
+      "thumbFile": "thumbs/nature-landscape/style-nature-landscape-11.jpg",
+      "effect": "golden-motes",
+      "effectLabel": "Bụi vàng trong gió",
+      "accentColor": "#996633",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#999999",
+        "#996633",
+        "#663399"
+      ],
+      "parallax": 0.9
+    },
+    {
+      "id": "anim-nature-landscape-12",
+      "name": "Rạn san hô sâu 12",
+      "style": "nature-landscape",
+      "styleLabel": "Thiên Nhiên & Núi Rừng",
+      "imageFile": "style-nature-landscape-12.jpg",
+      "thumbFile": "thumbs/nature-landscape/style-nature-landscape-12.jpg",
+      "effect": "deep-reef",
+      "effectLabel": "Rạn san hô sâu",
+      "accentColor": "#663300",
+      "palette": [
+        "#424153",
+        "#000000",
+        "#663300",
+        "#336600",
+        "#996633"
+      ],
+      "parallax": 1
+    },
+    {
+      "id": "anim-nature-landscape-13",
+      "name": "Ánh sáng đại dương 13",
+      "style": "nature-landscape",
+      "styleLabel": "Thiên Nhiên & Núi Rừng",
+      "imageFile": "style-nature-landscape-13.jpg",
+      "thumbFile": "thumbs/nature-landscape/style-nature-landscape-13.jpg",
+      "effect": "caustics-glow",
+      "effectLabel": "Ánh sáng đại dương",
+      "accentColor": "#663300",
+      "palette": [
+        "#cccccc",
+        "#000000",
+        "#999999",
+        "#424153",
+        "#663300"
+      ],
+      "parallax": 0.5
+    },
+    {
+      "id": "anim-nature-landscape-14",
+      "name": "Dải cực quang 14",
+      "style": "nature-landscape",
+      "styleLabel": "Thiên Nhiên & Núi Rừng",
+      "imageFile": "style-nature-landscape-14.jpg",
+      "thumbFile": "thumbs/nature-landscape/style-nature-landscape-14.jpg",
+      "effect": "aurora-ribbon",
+      "effectLabel": "Dải cực quang",
+      "accentColor": "#663399",
+      "palette": [
+        "#424153",
+        "#999999",
+        "#000000",
+        "#663399",
+        "#abbcda"
+      ],
+      "parallax": 0.6
+    },
+    {
+      "id": "anim-nature-landscape-15",
+      "name": "Bong bóng dưới nước 15",
+      "style": "nature-landscape",
+      "styleLabel": "Thiên Nhiên & Núi Rừng",
+      "imageFile": "style-nature-landscape-15.jpg",
+      "thumbFile": "thumbs/nature-landscape/style-nature-landscape-15.jpg",
+      "effect": "underwater-bubbles",
+      "effectLabel": "Bong bóng dưới nước",
+      "accentColor": "#333399",
+      "palette": [
+        "#424153",
+        "#000000",
+        "#999999",
+        "#333399",
+        "#abbcda"
+      ],
+      "parallax": 0.7
+    },
+    {
+      "id": "anim-nature-landscape-16",
+      "name": "Đom đóm 16",
+      "style": "nature-landscape",
+      "styleLabel": "Thiên Nhiên & Núi Rừng",
+      "imageFile": "style-nature-landscape-16.jpg",
+      "thumbFile": "thumbs/nature-landscape/style-nature-landscape-16.jpg",
+      "effect": "fireflies",
+      "effectLabel": "Đom đóm",
+      "accentColor": "#fdadc7",
+      "palette": [
+        "#999999",
+        "#424153",
+        "#abbcda",
+        "#fdadc7",
+        "#cccccc"
+      ],
+      "parallax": 0.8
+    },
+    {
+      "id": "anim-nature-landscape-17",
+      "name": "Ánh sáng đại dương 17",
+      "style": "nature-landscape",
+      "styleLabel": "Thiên Nhiên & Núi Rừng",
+      "imageFile": "style-nature-landscape-17.jpg",
+      "thumbFile": "thumbs/nature-landscape/style-nature-landscape-17.jpg",
+      "effect": "caustics-glow",
+      "effectLabel": "Ánh sáng đại dương",
+      "accentColor": "#996633",
+      "palette": [
+        "#999999",
+        "#000000",
+        "#424153",
+        "#cccccc",
+        "#996633"
+      ],
+      "parallax": 0.9
+    },
+    {
+      "id": "anim-nature-landscape-18",
+      "name": "Rạn san hô sâu 18",
+      "style": "nature-landscape",
+      "styleLabel": "Thiên Nhiên & Núi Rừng",
+      "imageFile": "style-nature-landscape-18.jpg",
+      "thumbFile": "thumbs/nature-landscape/style-nature-landscape-18.jpg",
+      "effect": "deep-reef",
+      "effectLabel": "Rạn san hô sâu",
+      "accentColor": "#663300",
+      "palette": [
+        "#424153",
+        "#e7d8b1",
+        "#996633",
+        "#663300",
+        "#ffffff"
+      ],
+      "parallax": 1
+    },
+    {
+      "id": "anim-nature-landscape-19",
+      "name": "Bong bóng dưới nước 19",
+      "style": "nature-landscape",
+      "styleLabel": "Thiên Nhiên & Núi Rừng",
+      "imageFile": "style-nature-landscape-19.jpg",
+      "thumbFile": "thumbs/nature-landscape/style-nature-landscape-19.jpg",
+      "effect": "underwater-bubbles",
+      "effectLabel": "Bong bóng dưới nước",
+      "accentColor": "#fdadc7",
+      "palette": [
+        "#424153",
+        "#333399",
+        "#999999",
+        "#663399",
+        "#fdadc7"
+      ],
+      "parallax": 0.5
+    },
+    {
+      "id": "anim-nature-landscape-20",
+      "name": "Lá phong rơi 20",
+      "style": "nature-landscape",
+      "styleLabel": "Thiên Nhiên & Núi Rừng",
+      "imageFile": "style-nature-landscape-20.jpg",
+      "thumbFile": "thumbs/nature-landscape/style-nature-landscape-20.jpg",
+      "effect": "maple-leaves",
+      "effectLabel": "Lá phong rơi",
+      "accentColor": "#336600",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#999999",
+        "#336600",
+        "#996633"
+      ],
+      "parallax": 0.6
+    },
+    {
+      "id": "anim-minimal-abstract-01",
+      "name": "Sóng chrome lỏng 01",
+      "style": "minimal-abstract",
+      "styleLabel": "Tối Giản & Abstract 3D",
+      "imageFile": "style-minimal-abstract-01.jpg",
+      "thumbFile": "thumbs/minimal-abstract/style-minimal-abstract-01.jpg",
+      "effect": "liquid-chrome-wave",
+      "effectLabel": "Sóng chrome lỏng",
+      "accentColor": "#abbcda",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#abbcda",
+        "#ffffff",
+        "#999999"
+      ],
+      "parallax": 0.5
+    },
+    {
+      "id": "anim-minimal-abstract-02",
+      "name": "Quầng bokeh 02",
+      "style": "minimal-abstract",
+      "styleLabel": "Tối Giản & Abstract 3D",
+      "imageFile": "style-minimal-abstract-02.jpg",
+      "thumbFile": "thumbs/minimal-abstract/style-minimal-abstract-02.jpg",
+      "effect": "bokeh-orbs",
+      "effectLabel": "Quầng bokeh",
+      "accentColor": "#ffff00",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#999999",
+        "#660000",
+        "#ffff00"
+      ],
+      "parallax": 0.6
+    },
+    {
+      "id": "anim-minimal-abstract-03",
+      "name": "Quét hologram 03",
+      "style": "minimal-abstract",
+      "styleLabel": "Tối Giản & Abstract 3D",
+      "imageFile": "style-minimal-abstract-03.jpg",
+      "thumbFile": "thumbs/minimal-abstract/style-minimal-abstract-03.jpg",
+      "effect": "hologram-scan",
+      "effectLabel": "Quét hologram",
+      "accentColor": "#424153",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#cccccc",
+        "#999999",
+        "#ffffff"
+      ],
+      "parallax": 0.7
+    },
+    {
+      "id": "anim-minimal-abstract-04",
+      "name": "Dải cực quang 04",
+      "style": "minimal-abstract",
+      "styleLabel": "Tối Giản & Abstract 3D",
+      "imageFile": "style-minimal-abstract-04.jpg",
+      "thumbFile": "thumbs/minimal-abstract/style-minimal-abstract-04.jpg",
+      "effect": "aurora-ribbon",
+      "effectLabel": "Dải cực quang",
+      "accentColor": "#663399",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#999999",
+        "#663399",
+        "#abbcda"
+      ],
+      "parallax": 0.8
+    },
+    {
+      "id": "anim-minimal-abstract-05",
+      "name": "Xung glitch 05",
+      "style": "minimal-abstract",
+      "styleLabel": "Tối Giản & Abstract 3D",
+      "imageFile": "style-minimal-abstract-05.jpg",
+      "thumbFile": "thumbs/minimal-abstract/style-minimal-abstract-05.jpg",
+      "effect": "glitch-pulse",
+      "effectLabel": "Xung glitch",
+      "accentColor": "#66cccc",
+      "palette": [
+        "#000000",
+        "#66cccc",
+        "#abbcda",
+        "#cccccc",
+        "#424153"
+      ],
+      "parallax": 0.9
+    },
+    {
+      "id": "anim-minimal-abstract-06",
+      "name": "Sóng chrome lỏng 06",
+      "style": "minimal-abstract",
+      "styleLabel": "Tối Giản & Abstract 3D",
+      "imageFile": "style-minimal-abstract-06.jpg",
+      "thumbFile": "thumbs/minimal-abstract/style-minimal-abstract-06.jpg",
+      "effect": "liquid-chrome-wave",
+      "effectLabel": "Sóng chrome lỏng",
+      "accentColor": "#ffcc33",
+      "palette": [
+        "#000000",
+        "#ffcc33",
+        "#424153",
+        "#993399",
+        "#ea4c88"
+      ],
+      "parallax": 1
+    },
+    {
+      "id": "anim-minimal-abstract-07",
+      "name": "Quầng bokeh 07",
+      "style": "minimal-abstract",
+      "styleLabel": "Tối Giản & Abstract 3D",
+      "imageFile": "style-minimal-abstract-07.jpg",
+      "thumbFile": "thumbs/minimal-abstract/style-minimal-abstract-07.jpg",
+      "effect": "bokeh-orbs",
+      "effectLabel": "Quầng bokeh",
+      "accentColor": "#336600",
+      "palette": [
+        "#999999",
+        "#000000",
+        "#424153",
+        "#336600",
+        "#663399"
+      ],
+      "parallax": 0.5
+    },
+    {
+      "id": "anim-minimal-abstract-08",
+      "name": "Dải cực quang 08",
+      "style": "minimal-abstract",
+      "styleLabel": "Tối Giản & Abstract 3D",
+      "imageFile": "style-minimal-abstract-08.jpg",
+      "thumbFile": "thumbs/minimal-abstract/style-minimal-abstract-08.jpg",
+      "effect": "aurora-ribbon",
+      "effectLabel": "Dải cực quang",
+      "accentColor": "#993399",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#999999",
+        "#993399",
+        "#663399"
+      ],
+      "parallax": 0.6
+    },
+    {
+      "id": "anim-minimal-abstract-09",
+      "name": "Quét hologram 09",
+      "style": "minimal-abstract",
+      "styleLabel": "Tối Giản & Abstract 3D",
+      "imageFile": "style-minimal-abstract-09.jpg",
+      "thumbFile": "thumbs/minimal-abstract/style-minimal-abstract-09.jpg",
+      "effect": "hologram-scan",
+      "effectLabel": "Quét hologram",
+      "accentColor": "#333399",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#333399",
+        "#abbcda",
+        "#663399"
+      ],
+      "parallax": 0.7
+    },
+    {
+      "id": "anim-minimal-abstract-10",
+      "name": "Sóng chrome lỏng 10",
+      "style": "minimal-abstract",
+      "styleLabel": "Tối Giản & Abstract 3D",
+      "imageFile": "style-minimal-abstract-10.jpg",
+      "thumbFile": "thumbs/minimal-abstract/style-minimal-abstract-10.jpg",
+      "effect": "liquid-chrome-wave",
+      "effectLabel": "Sóng chrome lỏng",
+      "accentColor": "#cc0000",
+      "palette": [
+        "#000000",
+        "#990000",
+        "#660000",
+        "#cc0000",
+        "#cc3333"
+      ],
+      "parallax": 0.8
+    },
+    {
+      "id": "anim-minimal-abstract-11",
+      "name": "Xung glitch 11",
+      "style": "minimal-abstract",
+      "styleLabel": "Tối Giản & Abstract 3D",
+      "imageFile": "style-minimal-abstract-11.jpg",
+      "thumbFile": "thumbs/minimal-abstract/style-minimal-abstract-11.jpg",
+      "effect": "glitch-pulse",
+      "effectLabel": "Xung glitch",
+      "accentColor": "#336600",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#336600",
+        "#996633",
+        "#77cc33"
+      ],
+      "parallax": 0.9
+    },
+    {
+      "id": "anim-minimal-abstract-12",
+      "name": "Quầng bokeh 12",
+      "style": "minimal-abstract",
+      "styleLabel": "Tối Giản & Abstract 3D",
+      "imageFile": "style-minimal-abstract-12.jpg",
+      "thumbFile": "thumbs/minimal-abstract/style-minimal-abstract-12.jpg",
+      "effect": "bokeh-orbs",
+      "effectLabel": "Quầng bokeh",
+      "accentColor": "#abbcda",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#999999",
+        "#cccccc",
+        "#abbcda"
+      ],
+      "parallax": 1
+    },
+    {
+      "id": "anim-minimal-abstract-13",
+      "name": "Dải cực quang 13",
+      "style": "minimal-abstract",
+      "styleLabel": "Tối Giản & Abstract 3D",
+      "imageFile": "style-minimal-abstract-13.jpg",
+      "thumbFile": "thumbs/minimal-abstract/style-minimal-abstract-13.jpg",
+      "effect": "aurora-ribbon",
+      "effectLabel": "Dải cực quang",
+      "accentColor": "#663399",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#999999",
+        "#cccccc",
+        "#663399"
+      ],
+      "parallax": 0.5
+    },
+    {
+      "id": "anim-minimal-abstract-14",
+      "name": "Sóng chrome lỏng 14",
+      "style": "minimal-abstract",
+      "styleLabel": "Tối Giản & Abstract 3D",
+      "imageFile": "style-minimal-abstract-14.jpg",
+      "thumbFile": "thumbs/minimal-abstract/style-minimal-abstract-14.jpg",
+      "effect": "liquid-chrome-wave",
+      "effectLabel": "Sóng chrome lỏng",
+      "accentColor": "#abbcda",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#999999",
+        "#cccccc",
+        "#abbcda"
+      ],
+      "parallax": 0.6
+    },
+    {
+      "id": "anim-minimal-abstract-15",
+      "name": "Quét hologram 15",
+      "style": "minimal-abstract",
+      "styleLabel": "Tối Giản & Abstract 3D",
+      "imageFile": "style-minimal-abstract-15.jpg",
+      "thumbFile": "thumbs/minimal-abstract/style-minimal-abstract-15.jpg",
+      "effect": "hologram-scan",
+      "effectLabel": "Quét hologram",
+      "accentColor": "#996633",
+      "palette": [
+        "#000000",
+        "#999999",
+        "#424153",
+        "#996633",
+        "#cccccc"
+      ],
+      "parallax": 0.7
+    },
+    {
+      "id": "anim-minimal-abstract-16",
+      "name": "Quầng bokeh 16",
+      "style": "minimal-abstract",
+      "styleLabel": "Tối Giản & Abstract 3D",
+      "imageFile": "style-minimal-abstract-16.jpg",
+      "thumbFile": "thumbs/minimal-abstract/style-minimal-abstract-16.jpg",
+      "effect": "bokeh-orbs",
+      "effectLabel": "Quầng bokeh",
+      "accentColor": "#660000",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#660000",
+        "#663300",
+        "#663399"
+      ],
+      "parallax": 0.8
+    },
+    {
+      "id": "anim-minimal-abstract-17",
+      "name": "Xung glitch 17",
+      "style": "minimal-abstract",
+      "styleLabel": "Tối Giản & Abstract 3D",
+      "imageFile": "style-minimal-abstract-17.jpg",
+      "thumbFile": "thumbs/minimal-abstract/style-minimal-abstract-17.jpg",
+      "effect": "glitch-pulse",
+      "effectLabel": "Xung glitch",
+      "accentColor": "#660000",
+      "palette": [
+        "#000000",
+        "#cc3333",
+        "#ea4c88",
+        "#660000",
+        "#424153"
+      ],
+      "parallax": 0.9
+    },
+    {
+      "id": "anim-minimal-abstract-18",
+      "name": "Sóng chrome lỏng 18",
+      "style": "minimal-abstract",
+      "styleLabel": "Tối Giản & Abstract 3D",
+      "imageFile": "style-minimal-abstract-18.jpg",
+      "thumbFile": "thumbs/minimal-abstract/style-minimal-abstract-18.jpg",
+      "effect": "liquid-chrome-wave",
+      "effectLabel": "Sóng chrome lỏng",
+      "accentColor": "#333399",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#333399",
+        "#663399",
+        "#999999"
+      ],
+      "parallax": 1
+    },
+    {
+      "id": "anim-minimal-abstract-19",
+      "name": "Dải cực quang 19",
+      "style": "minimal-abstract",
+      "styleLabel": "Tối Giản & Abstract 3D",
+      "imageFile": "style-minimal-abstract-19.jpg",
+      "thumbFile": "thumbs/minimal-abstract/style-minimal-abstract-19.jpg",
+      "effect": "aurora-ribbon",
+      "effectLabel": "Dải cực quang",
+      "accentColor": "#660000",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#999999",
+        "#663399",
+        "#660000"
+      ],
+      "parallax": 0.5
+    },
+    {
+      "id": "anim-minimal-abstract-20",
+      "name": "Quầng bokeh 20",
+      "style": "minimal-abstract",
+      "styleLabel": "Tối Giản & Abstract 3D",
+      "imageFile": "style-minimal-abstract-20.jpg",
+      "thumbFile": "thumbs/minimal-abstract/style-minimal-abstract-20.jpg",
+      "effect": "bokeh-orbs",
+      "effectLabel": "Quầng bokeh",
+      "accentColor": "#996633",
+      "palette": [
+        "#000000",
+        "#424153",
+        "#999999",
+        "#996633",
+        "#cccccc"
+      ],
+      "parallax": 0.6
+    }
+  ]
+}

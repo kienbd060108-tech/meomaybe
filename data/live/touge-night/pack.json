@@ -1,0 +1,65 @@
+{
+ "id": "touge-night",
+ "name": "Đèo đêm",
+ "style": "cars-jdm",
+ "note": "Đường đèo nhìn từ đài quan sát: vệt đèn xe phơi sáng, cọc phản quang sáng lên khi xe tới gần.",
+ "palette": [
+  "#060a14",
+  "#13243f",
+  "#d8321f",
+  "#ffb258",
+  "#eaf2ff"
+ ],
+ "quiet": "top-left",
+ "thumb": "thumb.jpg",
+ "params": [
+  {
+   "id": "traffic",
+   "label": "Lượng xe",
+   "min": 0,
+   "max": 8,
+   "step": 1,
+   "value": 6
+  },
+  {
+   "id": "speed",
+   "label": "Tốc độ xe",
+   "min": 0.2,
+   "max": 2.5,
+   "step": 0.05,
+   "value": 1
+  },
+  {
+   "id": "trail",
+   "label": "Độ dài vệt đèn",
+   "min": 0.2,
+   "max": 2.5,
+   "step": 0.05,
+   "value": 1
+  },
+  {
+   "id": "city",
+   "label": "Đèn thành phố",
+   "min": 0,
+   "max": 2,
+   "step": 0.05,
+   "value": 1
+  },
+  {
+   "id": "fps",
+   "label": "Khung hình mỗi giây",
+   "min": 15,
+   "max": 60,
+   "step": 5,
+   "value": 30
+  },
+  {
+   "id": "res",
+   "label": "Độ nét",
+   "min": 0.5,
+   "max": 1,
+   "step": 0.05,
+   "value": 1
+  }
+ ]
+}

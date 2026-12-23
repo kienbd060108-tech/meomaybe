@@ -1,0 +1,11 @@
+/* Paper, shell and ball-pen are things, so they keep their own colours; stripes, stickers and lamps take the accent. */
+.ca { --paper: #f1e6cd; --pen: #2b3154; --mark: color-mix(in oklab, var(--accent) 58%, #4a1c10); --shell: #26211f; }
+.ca-hand { font-family: var(--font, 'Shantell Sans Variable'), 'Shantell Sans Variable'; font-weight: 640; font-variation-settings: 'BNCE' 14, 'INFM' 60; line-height: 1.24; margin: 0; }
+.ca-slab { font-family: 'Podkova Variable', serif; font-weight: 700; line-height: 1.16; margin: 0; }
+.ca-txt { font-family: 'Podkova Variable', serif; font-weight: 520; font-size: calc(20px * var(--t)); line-height: 1.32; margin: 0; }
+.ca-dim { color: var(--muted); }
+.ca-svg { display: block; overflow: visible; flex: none; }
+.ca-paper { color: var(--pen); background: radial-gradient(60% 40% at 82% 92%, #b98d4a1f, #0000), radial-gradient(40% 50% at 8% 4%, #b98d4a17, #0000), var(--paper); }
+/* Embossed label tape: white letters pushed out of glossy plastic. */
+.ca-dymo { font-family: 'Podkova Variable', serif; font-weight: 700; margin: 0; width: max-content; max-inline-size: 18em; color: #fffdf6; letter-spacing: .06em; line-height: 1.24; padding: .28em .8em .3em; border-radius: 2px; text-shadow: 0 1px 0 #0007, 0 0 2px #fff8;
+  background: linear-gradient(#fff4, #fff0 18% 82%, #0004), color-mix(in oklab, var(--accent) 62%, #3b1712); box-shadow: 0 calc(5px * var(--d)) calc(7px * var(--d)) calc(-2px * var(--d)) #0008; }

@@ -1,0 +1,57 @@
+{
+ "id": "summer-cumulus",
+ "name": "Mây tích mùa hạ",
+ "style": "anime",
+ "note": "Khối mây tích khổng lồ trên biển, vệt máy bay dài dần, dây điện và chim én.",
+ "palette": [
+  "#17335c",
+  "#2378cf",
+  "#58b7ea",
+  "#ffc48f",
+  "#fffdf6"
+ ],
+ "quiet": "top-left",
+ "thumb": "thumb.jpg",
+ "params": [
+  {
+   "id": "speed",
+   "label": "Tốc độ mây",
+   "min": 0,
+   "max": 4,
+   "step": 0.1,
+   "value": 1
+  },
+  {
+   "id": "jet",
+   "label": "Vệt máy bay",
+   "min": 0,
+   "max": 1,
+   "step": 1,
+   "value": 1
+  },
+  {
+   "id": "birds",
+   "label": "Chim én",
+   "min": 0,
+   "max": 9,
+   "step": 1,
+   "value": 6
+  },
+  {
+   "id": "fps",
+   "label": "Khung hình mỗi giây",
+   "min": 15,
+   "max": 60,
+   "step": 5,
+   "value": 30
+  },
+  {
+   "id": "res",
+   "label": "Độ nét",
+   "min": 0.5,
+   "max": 1,
+   "step": 0.05,
+   "value": 1
+  }
+ ]
+}

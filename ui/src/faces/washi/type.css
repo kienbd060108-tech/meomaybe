@@ -1,0 +1,11 @@
+/* Kanji are drawn signs here (kanji.py, 10 KB); whatever they say also stands beside them in Vietnamese.
+   The lining figures of Cormorant are the same small cut as in ephemeris (figures.py there). */
+@font-face { font-family: 'Washi Kanji'; font-weight: 700; font-display: swap; src: url('./shippori-700.woff2') format('woff2'); }
+@font-face { font-family: 'Washi Figures'; font-weight: 300 700; font-display: swap; src: url('./figures.woff2') format('woff2'); unicode-range: U+30-39; }
+.wa-num { font-family: var(--font, 'Washi Figures', 'Cormorant Variable'), 'Cormorant Variable', serif; font-weight: 600; line-height: .9; letter-spacing: -.02em; text-box: trim-both cap alphabetic; margin: 0; }
+.wa-ttl { font-family: var(--font, 'Charm'), 'Charm', cursive; font-weight: 700; line-height: 1.36; margin: 0; }
+.wa-txt { font-family: 'Washi Figures', 'Cormorant Variable', serif; font-weight: 680; font-size: calc(22px * var(--t)); line-height: 1.26; margin: 0; }
+.wa-kj { font-family: 'Washi Kanji', serif; font-weight: 700; line-height: 1.04; writing-mode: vertical-rl; text-orientation: upright; margin: 0; }
+.wa-dim { color: var(--muted); }
+.wa-hot { color: var(--accent); }
+.wa-svg { display: block; overflow: visible; flex: none; }

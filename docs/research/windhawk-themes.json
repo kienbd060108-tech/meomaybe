@@ -1,0 +1,1094 @@
+[
+ {
+  "id": "21996taskbar",
+  "name": "SunValley (Legacy)",
+  "author": "Tails",
+  "taskbarShape": "fullWidth",
+  "background": {
+   "type": "acrylic",
+   "color": "ThemeResource:SystemChromeMediumHighColor",
+   "tintOpacity": 0,
+   "blurAmount": null,
+   "luminosityOpacity": 0.8
+  },
+  "cornerRadius": null,
+  "border": null,
+  "margins": null,
+  "startCentered": null,
+  "hides": [
+   "Windows.UI.Xaml.Shapes.Rectangle#BackgroundStroke"
+  ],
+  "notes": "Displayed as 'SunValley (Legacy)'; superseded by SunValley. BackgroundFill Opacity 0.5, BackgroundStroke collapsed. Item corner radius 4.",
+  "sourcePath": "Themes/21996Taskbar/README.md"
+ },
+ {
+  "id": "aeris",
+  "name": "Aeris",
+  "author": "Giyuu12",
+  "taskbarShape": "fullWidth",
+  "background": {
+   "type": "acrylic",
+   "color": "ThemeResource:CardStrokeColorDefaultSolid",
+   "tintOpacity": 0,
+   "blurAmount": null,
+   "luminosityOpacity": 0.8
+  },
+  "cornerRadius": null,
+  "border": {
+   "color": "ThemeResource:TextFillColorPrimary @0.05",
+   "thickness": null
+  },
+  "margins": null,
+  "startCentered": null,
+  "hides": [
+   "Rectangle#BackgroundStroke",
+   "Border#MultiWindowElement",
+   "Rectangle#RunningIndicator",
+   "Rectangle#DefaultIcon",
+   "Grid#DynamicSearchBoxGleamContainer"
+  ],
+  "notes": "Acrylic is on Grid#RootGrid; the stock TaskbarBackground is made transparent. Follows light/dark.",
+  "sourcePath": "Themes/Aeris/README.md"
+ },
+ {
+  "id": "blob",
+  "name": "Blob",
+  "author": "Deen-0x",
+  "taskbarShape": null,
+  "background": null,
+  "cornerRadius": null,
+  "border": null,
+  "margins": null,
+  "startCentered": true,
+  "hides": [
+   "Border#MultiWindowElement"
+  ],
+  "notes": "Item-level theme: parametric tab-like 'blob' replaces the button highlight (AdaptiveBlob colour). Item highlight radius 8. Main background left at {{skip()}}.",
+  "sourcePath": "Themes/Blob/README.md"
+ },
+ {
+  "id": "borderless",
+  "name": "Borderless",
+  "author": "Ali Cool",
+  "taskbarShape": "floatingDock",
+  "background": null,
+  "cornerRadius": 6,
+  "border": null,
+  "margins": "max((containerWidth-800)/2,0)+2 horizontal, 2 vertical",
+  "startCentered": null,
+  "hides": [
+   "Windows.UI.Xaml.Shapes.Rectangle#BackgroundStroke",
+   "Windows.UI.Xaml.Shapes.Rectangle#LeftOverflowButtonDivider",
+   "Windows.UI.Xaml.Shapes.Rectangle#RightOverflowButtonDivider"
+  ],
+  "notes": "Dock layout capped at 800 wide, frame height 56; removes borders and shadows from flyouts.",
+  "sourcePath": "Themes/Borderless/README.md"
+ },
+ {
+  "id": "bottomdensy",
+  "name": "BottomDensy",
+  "author": "es",
+  "taskbarShape": "fullWidth",
+  "background": {
+   "type": "transparent",
+   "color": null,
+   "tintOpacity": null,
+   "blurAmount": null,
+   "luminosityOpacity": null
+  },
+  "cornerRadius": null,
+  "border": null,
+  "margins": null,
+  "startCentered": false,
+  "hides": [
+   "Taskbar.ExperienceToggleButton#LaunchListButton[AutomationProperties.AutomationId=StartButton]"
+  ],
+  "notes": "Dense layout; README asks for left alignment. BackgroundFill and Stroke transparent.",
+  "sourcePath": "Themes/BottomDensy/README.md"
+ },
+ {
+  "id": "bubbles",
+  "name": "Bubbles",
+  "author": "m417z",
+  "taskbarShape": null,
+  "background": {
+   "type": "solid",
+   "color": "ThemeResource:SystemChromeLowColor",
+   "tintOpacity": null,
+   "blurAmount": null,
+   "luminosityOpacity": null
+  },
+  "cornerRadius": 20,
+  "border": {
+   "color": "ThemeResource:SystemChromeHighColor @0.6; active uses SystemAccentColor @0.8",
+   "thickness": "2 / 3 (button states)"
+  },
+  "margins": "tray -5,5,8,5",
+  "startCentered": null,
+  "hides": [],
+  "notes": "cornerRadius and border apply to the button and tray bubbles (tray: fill @0.6, border 1.5 @0.9).",
+  "sourcePath": "Themes/Bubbles/README.md"
+ },
+ {
+  "id": "cleanslate",
+  "name": "CleanSlate",
+  "author": "Xerios",
+  "taskbarShape": "fullWidth",
+  "background": {
+   "type": "acrylic",
+   "color": "ThemeResource:SystemAccentColorDark2",
+   "tintOpacity": 0.4,
+   "blurAmount": null,
+   "luminosityOpacity": null
+  },
+  "cornerRadius": 5,
+  "border": null,
+  "margins": "tray 0,5,5,5",
+  "startCentered": false,
+  "hides": [],
+  "notes": "cornerRadius is the tray's. Tray acrylic TintOpacity 0.5. README: left alignment, widgets hidden.",
+  "sourcePath": "Themes/CleanSlate/README.md"
+ },
+ {
+  "id": "command-center",
+  "name": "Command Center",
+  "author": "PhantomNimbi",
+  "taskbarShape": "floatingWidgets",
+  "background": {
+   "type": "transparent",
+   "color": null,
+   "tintOpacity": null,
+   "blurAmount": null,
+   "luminosityOpacity": null
+  },
+  "cornerRadius": 6,
+  "border": null,
+  "margins": null,
+  "startCentered": null,
+  "hides": [
+   "Rectangle#BackgroundFill",
+   "Rectangle#BackgroundStroke",
+   "Border#BackgroundElement",
+   "TextBlock#DateInnerTextBlock",
+   "Grid#DynamicSearchBoxGleamContainer"
+  ],
+  "notes": "Fully transparent bar; each button is its own acrylic tile (radius 6, margin 2); hover uses blur 20 SystemChromeMediumColor 0.7.",
+  "sourcePath": "Themes/Command Center/README.md"
+ },
+ {
+  "id": "darkglassdock",
+  "name": "DarkGlassDock",
+  "author": "nkswalih",
+  "taskbarShape": "splitIslands",
+  "background": {
+   "type": "blur",
+   "color": "#30000000",
+   "tintOpacity": null,
+   "blurAmount": 24,
+   "luminosityOpacity": null
+  },
+  "cornerRadius": 14,
+  "border": {
+   "color": "linear-gradient #45878787 -> #251C1C1C ...",
+   "thickness": 1
+  },
+  "margins": "dock height 48; centred by computed margins",
+  "startCentered": true,
+  "hides": [
+   "Rectangle#BackgroundFill",
+   "Rectangle#BackgroundStroke"
+  ],
+  "notes": "Separate glass dock and tray; both share blur, radius and border.",
+  "sourcePath": "Themes/DarkGlassDock/README.md"
+ },
+ {
+  "id": "docklike",
+  "name": "DockLike",
+  "author": "Amber",
+  "taskbarShape": "dock",
+  "background": {
+   "type": "acrylic",
+   "color": "ThemeResource:SystemChromeAltHighColor",
+   "tintOpacity": 0.8,
+   "blurAmount": null,
+   "luminosityOpacity": null,
+   "fallback": "ThemeResource:SystemChromeLowColor"
+  },
+  "cornerRadius": "8,8,0,0 (0,8,0,0 when left aligned)",
+  "border": {
+   "color": "ThemeResource:SurfaceStrokeColorDefault",
+   "thickness": null
+  },
+  "margins": "frame 250 side margins when centred; tray -4,-8,-4,-8",
+  "startCentered": null,
+  "hides": [
+   "Rectangle#BackgroundFill",
+   "Rectangle#BackgroundStroke"
+  ],
+  "notes": "Follows the Windows alignment setting. Separate tray block radius 10. Floating variant is an optional tweak (DockTopGap/DockBottomGap).",
+  "sourcePath": "Themes/DockLike/README.md"
+ },
+ {
+  "id": "fluentglass",
+  "name": "FluentGlass",
+  "author": "heartovation",
+  "taskbarShape": "floatingDock",
+  "background": {
+   "type": "blur",
+   "color": "ThemeResource:SystemAltLowColor",
+   "tintOpacity": 0.15,
+   "blurAmount": 22,
+   "luminosityOpacity": null
+  },
+  "cornerRadius": 8,
+  "border": {
+   "color": "linear-gradient #50808080 -> #50404040",
+   "thickness": "0.5,1,0.5,1"
+  },
+  "margins": "bottom 12; frame width 1280, height 62",
+  "startCentered": true,
+  "hides": [
+   "Grid > Rectangle"
+  ],
+  "notes": "",
+  "sourcePath": "Themes/FluentGlass/README.md"
+ },
+ {
+  "id": "fluid",
+  "name": "Fluid",
+  "author": "PhantomNimbi",
+  "taskbarShape": null,
+  "background": null,
+  "cornerRadius": 4,
+  "border": {
+   "color": "ShellTaskbarItemGradientStrokeColorSecondaryBrush (items)",
+   "thickness": 1
+  },
+  "margins": "item highlight margin 1",
+  "startCentered": null,
+  "hides": [
+   "Rectangle#BackgroundStroke",
+   "Microsoft.UI.Xaml.Controls.AnimatedVisualPlayer#LottieIcon",
+   "Border#BackgroundBorder"
+  ],
+  "notes": "Restyles button highlights (ControlFillColor* states); cornerRadius/border are per button. Companion to the Fluid start menu theme.",
+  "sourcePath": "Themes/Fluid/README.md"
+ },
+ {
+  "id": "frostedacrylic",
+  "name": "FrostedAcrylic",
+  "author": "Evan",
+  "taskbarShape": "floatingFull",
+  "background": {
+   "type": "blur",
+   "color": "#20FFFFFF",
+   "tintOpacity": 0.3,
+   "blurAmount": 12,
+   "luminosityOpacity": null
+  },
+  "cornerRadius": 4,
+  "border": {
+   "color": "linear-gradient #50808080 -> #50404040",
+   "thickness": "0.5,1,0.5,1"
+  },
+  "margins": "40,2,40,3",
+  "startCentered": null,
+  "hides": [
+   "Windows.UI.Xaml.Shapes.Rectangle#BackgroundFill",
+   "Windows.UI.Xaml.Shapes.Rectangle#BackgroundStroke",
+   "SearchUx.SearchUI.SearchButtonRootGrid > TextBlock",
+   "Grid > TextBlock",
+   "ContentPresenter > TextBlock",
+   "StackPanel > TextBlock",
+   "Windows.UI.Xaml.Shapes.Rectangle#LeftOverflowButtonDivider",
+   "Windows.UI.Xaml.Shapes.Rectangle#RightOverflowButtonDivider"
+  ],
+  "notes": "Taskbar and tray share one frosted surface.",
+  "sourcePath": "Themes/FrostedAcrylic/README.md"
+ },
+ {
+  "id": "frostyglass",
+  "name": "FrostyGlass",
+  "author": "Guido Lamanna",
+  "taskbarShape": "splitIslands",
+  "background": {
+   "type": "blur",
+   "color": "ThemeResource:SystemChromeDarkColor",
+   "tintOpacity": 0.15,
+   "blurAmount": 20,
+   "luminosityOpacity": null
+  },
+  "cornerRadius": 10,
+  "border": {
+   "color": "linear-gradient #50808080 -> #50404040",
+   "thickness": 1
+  },
+  "margins": "dock bottom 4; tray 12,0,12,4",
+  "startCentered": true,
+  "hides": [
+   "SystemTray.Stack#ShowDesktopStack",
+   "TextBlock#DateInnerTextBlock",
+   "Grid > SystemTray.TextIconContent",
+   "Windows.UI.Xaml.Controls.Border#BorderHighlight",
+   "Windows.UI.Xaml.Shapes.Rectangle#BackgroundFill",
+   "Rectangle#BackgroundFill",
+   "Rectangle#BackgroundStroke"
+  ],
+  "notes": "README: centred layout only.",
+  "sourcePath": "Themes/FrostyGlass/README.md"
+ },
+ {
+  "id": "layermicaui",
+  "name": "LayerMicaUI",
+  "author": "Nimai-HK",
+  "taskbarShape": "splitIslands",
+  "background": {
+   "type": "acrylic",
+   "color": "ThemeResource:SystemChromeMediumColor",
+   "tintOpacity": "0.3 dark / 0.2 light",
+   "blurAmount": null,
+   "luminosityOpacity": "0.9 dark / 1 light",
+   "backgroundSource": "Backdrop"
+  },
+  "cornerRadius": 10,
+  "border": {
+   "color": null,
+   "thickness": 1
+  },
+  "margins": "dock 8 left, 3 vertical; tray 0,3,8,3",
+  "startCentered": false,
+  "hides": [
+   "Grid#ContainerGrid > Image",
+   "Rectangle#BackgroundFill",
+   "Rectangle#BackgroundStroke"
+  ],
+  "notes": "Left alignment only; needs widgets button; 25H2. Inner tray buttons radius 8.",
+  "sourcePath": "Themes/LayerMicaUI/README.md"
+ },
+ {
+  "id": "liquidglass",
+  "name": "LiquidGlass (Legacy)",
+  "author": "PhantomNimbi",
+  "taskbarShape": "splitIslands",
+  "background": {
+   "type": "blur",
+   "color": "ThemeResource:SystemAltLowColor",
+   "tintOpacity": 0.2,
+   "blurAmount": 15,
+   "luminosityOpacity": null
+  },
+  "cornerRadius": 8,
+  "border": {
+   "color": "linear-gradient #50808080 -> #50404040",
+   "thickness": "0.3,1,0.3,0.3"
+  },
+  "margins": "tray 6",
+  "startCentered": null,
+  "hides": [
+   "Rectangle#BackgroundFill",
+   "Rectangle#BackgroundStroke",
+   "TextBlock#DateInnerTextBlock",
+   "Grid > SystemTray.TextIconContent",
+   "Rectangle#ShowDesktopPipe",
+   "Rectangle#RightOverflowButtonDivider"
+  ],
+  "notes": "Displayed as 'LiquidGlass (Legacy)', being dropped. cornerRadius is the tray's; tray blur 20 opacity 0.4.",
+  "sourcePath": "Themes/LiquidGlass/README.md"
+ },
+ {
+  "id": "liquidglass2",
+  "name": "LiquidGlass",
+  "author": "mohsinhasanpc",
+  "taskbarShape": "splitIslands",
+  "background": {
+   "type": "blur",
+   "color": "#14090909",
+   "tintOpacity": null,
+   "blurAmount": 3,
+   "luminosityOpacity": null,
+   "saturation": 1.2
+  },
+  "cornerRadius": "((TaskHeight2-6)/4)*2",
+  "border": {
+   "color": "linear-gradient #69E0E0E0 -> #70707070 ...",
+   "thickness": 1
+  },
+  "margins": "bottom 6",
+  "startCentered": true,
+  "hides": [
+   "Border#MultiWindowElement",
+   "SystemTray.Stack#ShowDesktopStack",
+   "Microsoft.UI.Xaml.Controls.AnimatedVisualPlayer#LottieIcon",
+   "Grid > SystemTray.TextIconContent",
+   "Grid#RootPanel",
+   "Border#BackgroundElement",
+   "ContentPresenter > ComposerTaskbarUX.SystemComposerEntryButton",
+   "Border#SearchPillBackgroundElement"
+  ],
+  "notes": "Displayed as 'LiquidGlass'. Dark mode only. Tray: blur 5 #39101010 saturation 1.5, radius (TaskHeight/4)*1.78, border 1.2,1,1.2,1.",
+  "sourcePath": "Themes/LiquidGlass2/README.md"
+ },
+ {
+  "id": "liquidminimal",
+  "name": "LiquidMinimal",
+  "author": "nyaa666",
+  "taskbarShape": "dock",
+  "background": {
+   "type": "blur",
+   "color": "#800B0C10",
+   "tintOpacity": null,
+   "blurAmount": 22,
+   "luminosityOpacity": 0.65,
+   "saturation": 1.6,
+   "fallback": "#FF0D0E12"
+  },
+  "cornerRadius": 18,
+  "border": {
+   "color": "linear-gradient #FFFFFFFF -> SystemAccentColor..., brush opacity 0.52",
+   "thickness": 1
+  },
+  "margins": "0,2,0,4; tray 0,2,8,4",
+  "startCentered": null,
+  "hides": [
+   "Rectangle#BackgroundFill",
+   "Rectangle#BackgroundStroke"
+  ],
+  "notes": "Follows Windows alignment. Button highlight radius 12, hover #24FFFFFF, accent gradients.",
+  "sourcePath": "Themes/LiquidMinimal/README.md"
+ },
+ {
+  "id": "lucent",
+  "name": "Lucent",
+  "author": "twistthoseknobs",
+  "taskbarShape": "fullWidth",
+  "background": {
+   "type": "gradient",
+   "color": null,
+   "tintOpacity": null,
+   "blurAmount": null,
+   "luminosityOpacity": null
+  },
+  "cornerRadius": 0,
+  "border": null,
+  "margins": "tray 0",
+  "startCentered": null,
+  "hides": [
+   "Rectangle#BackgroundStroke"
+  ],
+  "notes": "Dark gradient with accent-colour glows. Left alignment only for the alternate light-bar style.",
+  "sourcePath": "Themes/Lucent/README.md"
+ },
+ {
+  "id": "lumipill",
+  "name": "LumiPill",
+  "author": "Eureka-o",
+  "taskbarShape": "floatingDock",
+  "background": {
+   "type": "blur",
+   "color": "ThemeResource:SystemChromeMediumColor",
+   "tintOpacity": 0.55,
+   "blurAmount": 30,
+   "luminosityOpacity": 0.4,
+   "noiseOpacity": 0.02
+  },
+  "cornerRadius": 15,
+  "border": {
+   "color": "linear-gradient LumiDockRimTop -> bottom rim (light/dark)",
+   "thickness": 1
+  },
+  "margins": "5 top and bottom",
+  "startCentered": null,
+  "hides": [
+   "Rectangle#BackgroundFill",
+   "Windows.UI.Xaml.Shapes.Rectangle#BackgroundStroke"
+  ],
+  "notes": "Single auto-width pill; clock-only pill on secondary monitors.",
+  "sourcePath": "Themes/LumiPill/README.md"
+ },
+ {
+  "id": "luminosity",
+  "name": "Luminosity",
+  "author": "mendes.image",
+  "taskbarShape": "floatingDock",
+  "background": {
+   "type": "blur",
+   "color": "ThemeResource:CardStrokeColorDefaultSolid",
+   "tintOpacity": 0.0,
+   "blurAmount": 30,
+   "luminosityOpacity": 1.0,
+   "saturation": 1.0
+  },
+  "cornerRadius": 15,
+  "border": {
+   "color": "#20FFFFFF",
+   "thickness": 1
+  },
+  "margins": "250 sides, 5 vertical",
+  "startCentered": true,
+  "hides": [
+   "Rectangle#BackgroundFill",
+   "Windows.UI.Xaml.Shapes.Rectangle#BackgroundStroke"
+  ],
+  "notes": "Left alignment needs a documented fix. Frame height 58.",
+  "sourcePath": "Themes/Luminosity/README.md"
+ },
+ {
+  "id": "matter",
+  "name": "Matter",
+  "author": "ZoraizLajwer",
+  "taskbarShape": "floatingWidgets",
+  "background": {
+   "type": "transparent",
+   "color": null,
+   "tintOpacity": null,
+   "blurAmount": null,
+   "luminosityOpacity": null
+  },
+  "cornerRadius": 8,
+  "border": null,
+  "margins": "tray 0,5,12,5",
+  "startCentered": null,
+  "hides": [
+   "Border#BackgroundElement"
+  ],
+  "notes": "Transparent bar; buttons and tray are acrylic tiles (SystemAltLowColor, TintOpacity 1, luminosity 0.7).",
+  "sourcePath": "Themes/Matter/README.md"
+ },
+ {
+  "id": "minecraft-hotbar",
+  "name": "Minecraft Hotbar",
+  "author": "WasiXGamer",
+  "taskbarShape": "splitIslands",
+  "background": {
+   "type": "blur",
+   "color": null,
+   "tintOpacity": null,
+   "blurAmount": 4,
+   "luminosityOpacity": null
+  },
+  "cornerRadius": 0,
+  "border": {
+   "color": "transparent",
+   "thickness": 0
+  },
+  "margins": "background 0,9,0,9; tray 0,-7,0,7",
+  "startCentered": true,
+  "hides": [
+   "Border#MultiWindowElement",
+   "SystemTray.Stack#ShowDesktopStack",
+   "Grid > Grid",
+   "Microsoft.UI.Xaml.Controls.ItemsRepeater#IconsRepeater > Windows.UI.Xaml.Controls.Image",
+   "Grid#ContainerGrid",
+   "TextBlock#LabelControl"
+  ],
+  "notes": "Image-textured slots 55x55 (59 on hover), frame height 70.",
+  "sourcePath": "Themes/Minecraft Hotbar/README.md"
+ },
+ {
+  "id": "notchdock",
+  "name": "NotchDock",
+  "author": "frozt",
+  "taskbarShape": "notch",
+  "background": {
+   "type": "solid",
+   "color": "#FF000000",
+   "tintOpacity": null,
+   "blurAmount": null,
+   "luminosityOpacity": null
+  },
+  "cornerRadius": null,
+  "border": {
+   "color": null,
+   "thickness": 0
+  },
+  "margins": "notch caps scale with dockH (dockH*2.5)",
+  "startCentered": true,
+  "hides": [
+   "Taskbar.AugmentedEntryPointButton#AugmentedEntryPointButton",
+   "TextBlock#DateInnerTextBlock"
+  ],
+  "notes": "S-curve notch ends drawn with images; separate tray notch.",
+  "sourcePath": "Themes/NotchDock/README.md"
+ },
+ {
+  "id": "os26-liquid-glass",
+  "name": "OS26 Liquid Glass",
+  "author": "WasiXGamer",
+  "taskbarShape": "splitIslands",
+  "background": {
+   "type": "blur",
+   "color": "#2D101010",
+   "tintOpacity": null,
+   "blurAmount": 8,
+   "luminosityOpacity": null
+  },
+  "cornerRadius": 20,
+  "border": {
+   "color": "#40FFFFFF",
+   "thickness": 1
+  },
+  "margins": "8 top, 2 bottom",
+  "startCentered": true,
+  "hides": [
+   "SystemTray.Stack#ShowDesktopStack",
+   "Grid#ContainerGrid",
+   "SystemTray.Stack#MainStack",
+   "Microsoft.UI.Xaml.Controls.ItemsRepeater#IconsRepeater > Windows.UI.Xaml.Controls.Image",
+   "Border#MultiWindowElement"
+  ],
+  "notes": "Dock radius 20,0,0,20 and tray 0,20,20,0 join visually; image-based button glass, radius 15.",
+  "sourcePath": "Themes/OS26 Liquid Glass/README.md"
+ },
+ {
+  "id": "one-ui-8-5",
+  "name": "One UI 8.5",
+  "author": "WasiXGamer",
+  "taskbarShape": "splitIslands",
+  "background": {
+   "type": "blur",
+   "color": "#2D101010",
+   "tintOpacity": null,
+   "blurAmount": 8,
+   "luminosityOpacity": null
+  },
+  "cornerRadius": 25,
+  "border": {
+   "color": "#40FFFFFF",
+   "thickness": 1
+  },
+  "margins": "8 top, 2 bottom",
+  "startCentered": true,
+  "hides": [
+   "Taskbar.TaskListLabeledButtonPanel#IconPanel > Border",
+   "ContentPresenter#IconElement",
+   "Border#MultiWindowElement",
+   "SystemTray.Stack#MainStack",
+   "SystemTray.Stack#ShowDesktopStack",
+   "Grid#ContainerGrid",
+   "Microsoft.UI.Xaml.Controls.ItemsRepeater#IconsRepeater > Windows.UI.Xaml.Controls.Image"
+  ],
+  "notes": "Dock radius 25,0,0,25 and tray 0,25,25,0; image-based button backgrounds.",
+  "sourcePath": "Themes/One UI 8.5/README.md"
+ },
+ {
+  "id": "oversimplified-accentuated",
+  "name": "Oversimplified&Accentuated",
+  "author": "OsamaJT",
+  "taskbarShape": "fullWidth",
+  "background": {
+   "type": "acrylic",
+   "color": "ThemeResource:SystemAltHighColor",
+   "tintOpacity": 0.6,
+   "blurAmount": null,
+   "luminosityOpacity": 0.6
+  },
+  "cornerRadius": null,
+  "border": null,
+  "margins": null,
+  "startCentered": null,
+  "hides": [
+   "Rectangle#BackgroundStroke"
+  ],
+  "notes": "Accent integration, removes extras; dark mode.",
+  "sourcePath": "Themes/Oversimplified&Accentuated/README.md"
+ },
+ {
+  "id": "pills",
+  "name": "Pills",
+  "author": "Deen-0x",
+  "taskbarShape": null,
+  "background": null,
+  "cornerRadius": 5,
+  "border": {
+   "color": null,
+   "thickness": 0
+  },
+  "margins": "0; button highlight margin 4",
+  "startCentered": null,
+  "hides": [
+   "Border#MultiWindowElement",
+   "Rectangle#DefaultIcon",
+   "ContentPresenter > ComposerTaskbarUX.SystemComposerEntryButton"
+  ],
+  "notes": "Buttons become labelled pills (radius 5); main fill left at {{skip()}}; tray segments blur 7, AdaptiveFill 0.2.",
+  "sourcePath": "Themes/Pills/README.md"
+ },
+ {
+  "id": "plasma",
+  "name": "Plasma",
+  "author": "Sand216",
+  "taskbarShape": "fullWidth",
+  "background": {
+   "type": "blur",
+   "color": "#cc2a2e32",
+   "tintOpacity": null,
+   "blurAmount": 30,
+   "luminosityOpacity": null
+  },
+  "cornerRadius": null,
+  "border": null,
+  "margins": null,
+  "startCentered": null,
+  "hides": [
+   "Rectangle#BackgroundStroke",
+   "Windows.UI.Xaml.Controls.Border#MultiWindowElement",
+   "Windows.UI.Xaml.Shapes.Rectangle#DefaultIcon",
+   "Microsoft.UI.Xaml.Controls.AnimatedVisualPlayer#Icon"
+  ],
+  "notes": "KDE Plasma panel imitation; downloads indicator images.",
+  "sourcePath": "Themes/Plasma/README.md"
+ },
+ {
+  "id": "rosepine",
+  "name": "RosePine",
+  "author": "asev",
+  "taskbarShape": "fullWidth",
+  "background": {
+   "type": "transparent",
+   "color": null,
+   "tintOpacity": null,
+   "blurAmount": null,
+   "luminosityOpacity": null
+  },
+  "cornerRadius": 6,
+  "border": null,
+  "margins": "tray 0,5,4,4",
+  "startCentered": null,
+  "hides": [
+   "Grid > Grid",
+   "Grid > SystemTray.TextIconContent",
+   "Taskbar.ExperienceToggleButton#LaunchListButton[AutomationProperties.AutomationId=StartButton]"
+  ],
+  "notes": "Transparent bar; tray block solid #302d47.",
+  "sourcePath": "Themes/RosePine/README.md"
+ },
+ {
+  "id": "simplytransparent",
+  "name": "SimplyTransparent",
+  "author": "Osprey00",
+  "taskbarShape": "fullWidth",
+  "background": {
+   "type": "transparent",
+   "color": null,
+   "tintOpacity": null,
+   "blurAmount": null,
+   "luminosityOpacity": null
+  },
+  "cornerRadius": null,
+  "border": null,
+  "margins": null,
+  "startCentered": null,
+  "hides": [],
+  "notes": "Only makes the background transparent.",
+  "sourcePath": "Themes/SimplyTransparent/README.md"
+ },
+ {
+  "id": "squircle",
+  "name": "Squircle",
+  "author": "AsvnDG",
+  "taskbarShape": "fullWidth",
+  "background": {
+   "type": "transparent",
+   "color": null,
+   "tintOpacity": null,
+   "blurAmount": null,
+   "luminosityOpacity": null
+  },
+  "cornerRadius": 5,
+  "border": null,
+  "margins": "tray 0,5,14,5",
+  "startCentered": null,
+  "hides": [],
+  "notes": "cornerRadius is the tray's; tray acrylic Black 0.8.",
+  "sourcePath": "Themes/Squircle/README.md"
+ },
+ {
+  "id": "sunvalley",
+  "name": "SunValley",
+  "author": "Tails",
+  "taskbarShape": "fullWidth",
+  "background": {
+   "type": "acrylic",
+   "color": "ThemeResource:SystemChromeAltHighColor",
+   "tintOpacity": 0.4,
+   "blurAmount": null,
+   "luminosityOpacity": 0.4
+  },
+  "cornerRadius": null,
+  "border": null,
+  "margins": null,
+  "startCentered": null,
+  "hides": [
+   "Microsoft.UI.Xaml.Controls.AnimatedVisualPlayer#Icon"
+  ],
+  "notes": "Windows 10 look in Windows 11 styling. BackgroundFill opacity 0.5; item radius 4 with 0,1,0,0 top accent line.",
+  "sourcePath": "Themes/SunValley/README.md"
+ },
+ {
+  "id": "surface",
+  "name": "Surface",
+  "author": "Jimmy",
+  "taskbarShape": "splitIslands",
+  "background": {
+   "type": "blur",
+   "color": "#12FFFFFF",
+   "tintOpacity": null,
+   "blurAmount": 5,
+   "luminosityOpacity": null
+  },
+  "cornerRadius": 20,
+  "border": {
+   "color": "#40FFFFFF",
+   "thickness": 1
+  },
+  "margins": "bottom 10; frame height 70",
+  "startCentered": true,
+  "hides": [],
+  "notes": "Tray: blur 5 SystemChromeAltHighColor 0.5, radius 20,0,0,20, border #66FFFFFF.",
+  "sourcePath": "Themes/Surface/README.md"
+ },
+ {
+  "id": "taskbartostatusbar",
+  "name": "TaskbarToStatusbar",
+  "author": "HTImen",
+  "taskbarShape": "statusbar",
+  "background": {
+   "type": "solid",
+   "color": "Black",
+   "tintOpacity": null,
+   "blurAmount": null,
+   "luminosityOpacity": null
+  },
+  "cornerRadius": null,
+  "border": null,
+  "margins": "tray 0,-4,0,-4",
+  "startCentered": false,
+  "hides": [
+   "Microsoft.UI.Xaml.Controls.AnimatedVisualPlayer#Icon",
+   "Border#BackgroundElement",
+   "Taskbar.SearchBoxButton#SearchBoxButton[AutomationProperties.AutomationId=SearchButton] > Taskbar.TaskListButtonPanel",
+   "ContentPresenter > ComposerTaskbarUX.SystemComposerEntryButton",
+   "Taskbar.AugmentedEntryPointButton#AugmentedEntryPointButton",
+   "Grid#IconPanel, Taskbar.TaskListLabeledButtonPanel#IconPanel",
+   "Taskbar.TaskListButtonPanel#OverflowToggleButtonRootPanel",
+   "TextBlock#DateInnerTextBlock",
+   "Rectangle#BackgroundStroke"
+  ],
+  "notes": "Single-line status bar; hides button panels and labels. Fill brush also TextFillColorInverse at opacity 1.",
+  "sourcePath": "Themes/TaskbarToStatusbar/README.md"
+ },
+ {
+  "id": "taskbarxii",
+  "name": "TaskbarXII",
+  "author": "ryokr",
+  "taskbarShape": "splitIslands",
+  "background": {
+   "type": null,
+   "color": null,
+   "tintOpacity": null,
+   "blurAmount": null,
+   "luminosityOpacity": null,
+   "elementOpacity": 0.7
+  },
+  "cornerRadius": 4,
+  "border": null,
+  "margins": "height 48, frame 56; centred by computed margins",
+  "startCentered": true,
+  "hides": [],
+  "notes": "Tray solid SystemChromeAltHighColor @0.6. Default centre alignment required; no vertical/small taskbar.",
+  "sourcePath": "Themes/TaskbarXII/README.md"
+ },
+ {
+  "id": "tintedglass",
+  "name": "TintedGlass",
+  "author": "TheRealCisWhiteMale",
+  "taskbarShape": "fullWidth",
+  "background": {
+   "type": "blur",
+   "color": "#80000000",
+   "tintOpacity": null,
+   "blurAmount": 18,
+   "luminosityOpacity": null
+  },
+  "cornerRadius": null,
+  "border": {
+   "color": "#1AFFFFFF (stroke, blur 18)",
+   "thickness": null
+  },
+  "margins": null,
+  "startCentered": null,
+  "hides": [],
+  "notes": "Dark mode.",
+  "sourcePath": "Themes/TintedGlass/README.md"
+ },
+ {
+  "id": "translucenttaskbar",
+  "name": "TranslucentTaskbar",
+  "author": "Undisputed00x",
+  "taskbarShape": "fullWidth",
+  "background": {
+   "type": "blur",
+   "color": "#25323232",
+   "tintOpacity": null,
+   "blurAmount": 18,
+   "luminosityOpacity": null
+  },
+  "cornerRadius": null,
+  "border": null,
+  "margins": null,
+  "startCentered": null,
+  "hides": [
+   "Rectangle#BackgroundStroke"
+  ],
+  "notes": "Flyouts reuse the brush with radius 14-15.",
+  "sourcePath": "Themes/TranslucentTaskbar/README.md"
+ },
+ {
+  "id": "ultrawidefriendly",
+  "name": "UltraWideFriendly",
+  "author": "CryptoProgenitor",
+  "taskbarShape": "splitIslands",
+  "background": {
+   "type": "solid",
+   "color": "ThemeResource:ControlFillColorDefault",
+   "tintOpacity": null,
+   "blurAmount": null,
+   "luminosityOpacity": null
+  },
+  "cornerRadius": 10,
+  "border": null,
+  "margins": "3 vertical; frame right 5",
+  "startCentered": null,
+  "hides": [
+   "Rectangle#BackgroundStroke"
+  ],
+  "notes": "Two rounded islands kept together at the right side of the frame.",
+  "sourcePath": "Themes/UltraWideFriendly/README.md"
+ },
+ {
+  "id": "winvista",
+  "name": "WinVista",
+  "author": "Haitch-1",
+  "taskbarShape": "fullWidth",
+  "background": {
+   "type": "gradient",
+   "color": "#B5B9BC (first stop)",
+   "tintOpacity": 0.7,
+   "blurAmount": null,
+   "luminosityOpacity": null
+  },
+  "cornerRadius": null,
+  "border": null,
+  "margins": null,
+  "startCentered": null,
+  "hides": [],
+  "notes": "Vista glass gradient over acrylic (luminosity 0.1); intended for a slim taskbar (height 32).",
+  "sourcePath": "Themes/WinVista/README.md"
+ },
+ {
+  "id": "winxp",
+  "name": "WinXP",
+  "author": "m417z",
+  "taskbarShape": "fullWidth",
+  "background": {
+   "type": "gradient",
+   "color": null,
+   "tintOpacity": null,
+   "blurAmount": null,
+   "luminosityOpacity": null
+  },
+  "cornerRadius": null,
+  "border": {
+   "color": "#095BC9 (tray)",
+   "thickness": "2,1,0,1 (tray)"
+  },
+  "margins": null,
+  "startCentered": null,
+  "hides": [
+   "Microsoft.UI.Xaml.Controls.AnimatedVisualPlayer#Icon",
+   "Rectangle#RunningIndicator"
+  ],
+  "notes": "XP gradients drawn on BackgroundStroke; image Start orb.",
+  "sourcePath": "Themes/WinXP/README.md"
+ },
+ {
+  "id": "windowglass",
+  "name": "WindowGlass",
+  "author": "Nathaniel4JC",
+  "taskbarShape": "splitIslands",
+  "background": {
+   "type": "blur",
+   "color": "ThemeResource:SystemChromeMediumColor",
+   "tintOpacity": 0.7,
+   "blurAmount": 5,
+   "luminosityOpacity": null
+  },
+  "cornerRadius": 25,
+  "border": {
+   "color": "linear-gradient #50808080 -> #50404040",
+   "thickness": "0.5,1,0.5,1"
+  },
+  "margins": "10,2,0,2; tray 0,2,0,2",
+  "startCentered": null,
+  "hides": [
+   "Windows.UI.Xaml.Shapes.Rectangle#BackgroundFill",
+   "Windows.UI.Xaml.Shapes.Rectangle#BackgroundStroke",
+   "TextBlock#DateInnerTextBlock",
+   "Grid > SystemTray.TextIconContent"
+  ],
+  "notes": "README offers Translucent/Glass/Frosted/Acrylic variants; this is the default rule set. Tray radius 0,25,25,0.",
+  "sourcePath": "Themes/WindowGlass/README.md"
+ },
+ {
+  "id": "windows7",
+  "name": "Windows7",
+  "author": "Sand216",
+  "taskbarShape": "fullWidth",
+  "background": {
+   "type": "blur",
+   "color": "ThemeResource:SystemAccentColor",
+   "tintOpacity": 0.3,
+   "blurAmount": 3,
+   "luminosityOpacity": null
+  },
+  "cornerRadius": null,
+  "border": null,
+  "margins": null,
+  "startCentered": null,
+  "hides": [
+   "Windows.UI.Xaml.Shapes.Rectangle#RunningIndicator",
+   "Microsoft.UI.Xaml.Controls.AnimatedVisualPlayer#Icon",
+   "Windows.UI.Xaml.Controls.Grid#ContainerGrid > Windows.UI.Xaml.Controls.ContentPresenter",
+   "Windows.UI.Xaml.Shapes.Rectangle#DefaultIcon",
+   "Taskbar.TaskListButtonPanel > Microsoft.UI.Xaml.Controls.AnimatedVisualPlayer",
+   "Taskbar.TaskListButtonPanel@CommonStates > Microsoft.UI.Xaml.Controls.AnimatedVisualPlayer",
+   "ContentPresenter#IconElement"
+  ],
+  "notes": "Image textures over accent blur (downloaded).",
+  "sourcePath": "Themes/Windows7/README.md"
+ },
+ {
+  "id": "xdark",
+  "name": "xdark",
+  "author": "xscriptor",
+  "taskbarShape": "fullWidth",
+  "background": {
+   "type": "transparent",
+   "color": null,
+   "tintOpacity": null,
+   "blurAmount": null,
+   "luminosityOpacity": null
+  },
+  "cornerRadius": 13,
+  "border": null,
+  "margins": "tray 0,5,4,5",
+  "startCentered": null,
+  "hides": [
+   "Grid > Grid",
+   "Grid > SystemTray.TextIconContent",
+   "SystemTray.Stack#ShowDesktopStack"
+  ],
+  "notes": "Transparent bar; tray block #000000. Intended with gold accent, dark mode.",
+  "sourcePath": "Themes/xdark/README.md"
+ }
+]

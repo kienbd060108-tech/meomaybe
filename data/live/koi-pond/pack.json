@@ -1,0 +1,57 @@
+{
+ "id": "koi-pond",
+ "name": "Hồ cá koi",
+ "style": "japanese-lofi",
+ "note": "Đàn koi bơi dưới lá sen, mặt nước gợn và khúc xạ thật; di chuột để chạm mặt nước.",
+ "palette": [
+  "#04120f",
+  "#0d3a34",
+  "#d8452a",
+  "#8fae5a",
+  "#f6ecd8"
+ ],
+ "quiet": "top-left",
+ "thumb": "thumb.jpg",
+ "params": [
+  {
+   "id": "ripple",
+   "label": "Độ gợn sóng",
+   "min": 0,
+   "max": 2,
+   "step": 0.05,
+   "value": 1
+  },
+  {
+   "id": "speed",
+   "label": "Tốc độ bơi",
+   "min": 0.3,
+   "max": 2,
+   "step": 0.05,
+   "value": 1
+  },
+  {
+   "id": "rain",
+   "label": "Mưa nhẹ",
+   "min": 0,
+   "max": 1,
+   "step": 0.05,
+   "value": 0.15
+  },
+  {
+   "id": "fps",
+   "label": "Khung hình mỗi giây",
+   "min": 15,
+   "max": 60,
+   "step": 5,
+   "value": 30
+  },
+  {
+   "id": "res",
+   "label": "Độ nét",
+   "min": 0.5,
+   "max": 1,
+   "step": 0.05,
+   "value": 1
+  }
+ ]
+}

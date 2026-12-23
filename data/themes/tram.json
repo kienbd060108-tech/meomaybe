@@ -1,0 +1,1547 @@
+[
+ {
+  "id": "mm-nui-nau-cu",
+  "name": "Núi nâu cũ",
+  "collection": "Trầm",
+  "author": "meomaybe",
+  "note": "Nửa dưới bức ảnh là mực, chữ khắc nằm trọn trong đó.",
+  "builtIn": true,
+  "look": {
+   "wallpaper": {
+    "item": "img:style-minimal-abstract-15",
+    "fit": "fill",
+    "weather": "",
+    "weatherAmount": 0.4,
+    "parallax": 0,
+    "params": {},
+    "perMonitor": {},
+    "filter": {
+     "blur": 0,
+     "brightness": 1,
+     "contrast": 1,
+     "saturation": 1,
+     "vignette": 0,
+     "tint": "#000000",
+     "tintAmount": 0
+    }
+   },
+   "taskbar": {
+    "enabled": true,
+    "edge": "bottom",
+    "align": "center",
+    "offset": 0,
+    "centerStart": true,
+    "shape": "full",
+    "height": 44,
+    "radius": 0,
+    "gap": 6,
+    "hug": true,
+    "monitors": "all",
+    "smallIcons": false,
+    "syncStartMenu": true,
+    "visualizer": 0,
+    "material": {
+     "kind": "clear",
+     "color": "#000000",
+     "color2": "#000000",
+     "opacity": 0,
+     "art": "",
+     "fit": "fill",
+     "posX": 0.5,
+     "posY": 0.5,
+     "zoom": 1,
+     "brightness": 1,
+     "gaze": true
+    },
+    "rim": {
+     "style": "none",
+     "color": "#ffffff",
+     "color2": "#ffffff",
+     "width": 1,
+     "opacity": 0.8,
+     "glow": 0
+    },
+    "ornament": {
+     "kind": "",
+     "color": "#ffffff",
+     "opacity": 0.8
+    },
+    "indicator": {
+     "style": "underline",
+     "color": "#c9a36a"
+    },
+    "hide": {
+     "start": false,
+     "search": true,
+     "taskView": true,
+     "weather": true,
+     "tray": false,
+     "clock": false,
+     "actionCenter": true,
+     "showDesktop": true
+    }
+   },
+   "widgets": {
+    "enabled": true,
+    "textScale": 1,
+    "layers": [
+     {
+      "id": "clock",
+      "kind": "clock",
+      "face": "gilded",
+      "cut": 2,
+      "anchor": "bottom",
+      "x": 0,
+      "y": 150,
+      "scale": 0.856,
+      "rot": 0,
+      "skew": 0,
+      "opacity": 1,
+      "blur": 0,
+      "orient": "horizontal",
+      "plate": "none",
+      "ink": "",
+      "accent": "",
+      "font": "",
+      "textScale": 1,
+      "effect": "",
+      "locked": false,
+      "hidden": false,
+      "props": {}
+     },
+     {
+      "id": "lunar",
+      "kind": "lunar",
+      "face": "gilded",
+      "cut": 0,
+      "anchor": "bottom-left",
+      "x": 116,
+      "y": 150,
+      "scale": 0.823,
+      "rot": 0,
+      "skew": 0,
+      "opacity": 1,
+      "blur": 0,
+      "orient": "horizontal",
+      "plate": "none",
+      "ink": "",
+      "accent": "",
+      "font": "",
+      "textScale": 1,
+      "effect": "",
+      "locked": false,
+      "hidden": false,
+      "props": {}
+     },
+     {
+      "id": "year",
+      "kind": "year",
+      "face": "gilded",
+      "cut": 0,
+      "anchor": "bottom-right",
+      "x": 116,
+      "y": 150,
+      "scale": 0.708,
+      "rot": 0,
+      "skew": 0,
+      "opacity": 1,
+      "blur": 0,
+      "orient": "horizontal",
+      "plate": "none",
+      "ink": "",
+      "accent": "",
+      "font": "",
+      "textScale": 1.13,
+      "effect": "",
+      "locked": false,
+      "hidden": false,
+      "props": {}
+     }
+    ]
+   },
+   "chibi": {
+    "enabled": false,
+    "cast": [],
+    "size": 64,
+    "speed": 1
+   },
+   "trail": {
+    "kind": "ink",
+    "scope": "desktop",
+    "amount": 0.5,
+    "color": ""
+   },
+   "glass": {
+    "enabled": false,
+    "focus": 0.96,
+    "idle": 0.88
+   },
+   "palette": {
+    "mode": "fixed",
+    "dark": true,
+    "ground": "#0b0a09",
+    "ink": "#ece3d2",
+    "muted": "#a69c8a",
+    "accent": "#c9a36a",
+    "accent2": "#8fa3a8"
+   }
+  }
+ },
+ {
+  "id": "mm-anh-mat-do",
+  "name": "Ánh mắt đỏ",
+  "collection": "Trầm",
+  "author": "meomaybe",
+  "note": "Đôi mắt trên thanh dưới nhìn theo con trỏ, gương mặt trong tranh thì không.",
+  "builtIn": true,
+  "look": {
+   "wallpaper": {
+    "item": "img:style-anime-23",
+    "fit": "fill",
+    "weather": "",
+    "weatherAmount": 0.4,
+    "parallax": 0,
+    "params": {},
+    "perMonitor": {},
+    "filter": {
+     "blur": 0,
+     "brightness": 1,
+     "contrast": 1,
+     "saturation": 1,
+     "vignette": 0,
+     "tint": "#000000",
+     "tintAmount": 0
+    }
+   },
+   "taskbar": {
+    "enabled": true,
+    "edge": "bottom",
+    "align": "center",
+    "offset": 0,
+    "centerStart": true,
+    "shape": "rounded",
+    "height": 54,
+    "radius": 8,
+    "gap": 6,
+    "hug": false,
+    "monitors": "all",
+    "smallIcons": false,
+    "syncStartMenu": true,
+    "visualizer": 0,
+    "material": {
+     "kind": "eyes",
+     "color": "#101216",
+     "color2": "#101216",
+     "opacity": 1,
+     "art": "eyes:crimson",
+     "fit": "fill",
+     "posX": 0.2,
+     "posY": 0.5,
+     "zoom": 1.15,
+     "brightness": 1,
+     "gaze": true
+    },
+    "rim": {
+     "style": "hairline",
+     "color": "#ff3b34",
+     "color2": "#ff3b34",
+     "width": 1,
+     "opacity": 0.6,
+     "glow": 0
+    },
+    "ornament": {
+     "kind": "",
+     "color": "#ffffff",
+     "opacity": 0.8
+    },
+    "indicator": {
+     "style": "bar",
+     "color": "#ff3b34"
+    },
+    "hide": {
+     "start": false,
+     "search": true,
+     "taskView": true,
+     "weather": true,
+     "tray": false,
+     "clock": false,
+     "actionCenter": true,
+     "showDesktop": true
+    }
+   },
+   "widgets": {
+    "enabled": true,
+    "textScale": 1,
+    "layers": [
+     {
+      "id": "clock",
+      "kind": "clock",
+      "face": "editorial",
+      "cut": 0,
+      "anchor": "left",
+      "x": 116,
+      "y": -20,
+      "scale": 0.966,
+      "rot": 0,
+      "skew": 0,
+      "opacity": 1,
+      "blur": 0,
+      "orient": "horizontal",
+      "plate": "none",
+      "ink": "",
+      "accent": "",
+      "font": "",
+      "textScale": 1,
+      "effect": "",
+      "locked": false,
+      "hidden": false,
+      "props": {}
+     },
+     {
+      "id": "lyrics",
+      "kind": "lyrics",
+      "face": "editorial",
+      "cut": 1,
+      "anchor": "right",
+      "x": 116,
+      "y": 0,
+      "scale": 1.142,
+      "rot": 0,
+      "skew": 0,
+      "opacity": 1,
+      "blur": 0,
+      "orient": "horizontal",
+      "plate": "none",
+      "ink": "",
+      "accent": "",
+      "font": "",
+      "textScale": 1,
+      "effect": "",
+      "locked": false,
+      "hidden": false,
+      "props": {}
+     },
+     {
+      "id": "date",
+      "kind": "date",
+      "face": "editorial",
+      "cut": 1,
+      "anchor": "top-left",
+      "x": 116,
+      "y": 92,
+      "scale": 1.127,
+      "rot": 0,
+      "skew": 0,
+      "opacity": 1,
+      "blur": 0,
+      "orient": "horizontal",
+      "plate": "none",
+      "ink": "",
+      "accent": "",
+      "font": "",
+      "textScale": 1,
+      "effect": "",
+      "locked": false,
+      "hidden": false,
+      "props": {}
+     }
+    ]
+   },
+   "chibi": {
+    "enabled": true,
+    "cast": [
+     "makima-suit"
+    ],
+    "size": 64,
+    "speed": 1
+   },
+   "trail": {
+    "kind": "embers",
+    "scope": "desktop",
+    "amount": 0.5,
+    "color": ""
+   },
+   "glass": {
+    "enabled": false,
+    "focus": 0.96,
+    "idle": 0.88
+   },
+   "palette": {
+    "mode": "fixed",
+    "dark": true,
+    "ground": "#0a0304",
+    "ink": "#ffeae6",
+    "muted": "#b99a96",
+    "accent": "#ff3b34",
+    "accent2": "#d9a08a"
+   }
+  }
+ },
+ {
+  "id": "mm-thanh-nu-lam",
+  "name": "Thánh nữ lam",
+  "collection": "Trầm",
+  "author": "meomaybe",
+  "note": "Bóng xanh ở mép phải, một câu và một ngọn nến ở phần tối.",
+  "builtIn": true,
+  "look": {
+   "wallpaper": {
+    "item": "img:style-gothic-21",
+    "fit": "fill",
+    "weather": "",
+    "weatherAmount": 0.4,
+    "parallax": 0,
+    "params": {},
+    "perMonitor": {},
+    "filter": {
+     "blur": 0,
+     "brightness": 1,
+     "contrast": 1,
+     "saturation": 1,
+     "vignette": 0,
+     "tint": "#000000",
+     "tintAmount": 0
+    }
+   },
+   "taskbar": {
+    "enabled": true,
+    "edge": "bottom",
+    "align": "center",
+    "offset": 0,
+    "centerStart": true,
+    "shape": "floating",
+    "height": 44,
+    "radius": 22,
+    "gap": 6,
+    "hug": true,
+    "monitors": "all",
+    "smallIcons": false,
+    "syncStartMenu": true,
+    "visualizer": 0,
+    "material": {
+     "kind": "tint",
+     "color": "#050a0a",
+     "color2": "#050a0a",
+     "opacity": 0.9,
+     "art": "",
+     "fit": "fill",
+     "posX": 0.5,
+     "posY": 0.5,
+     "zoom": 1,
+     "brightness": 1,
+     "gaze": true
+    },
+    "rim": {
+     "style": "glow",
+     "color": "#8fd6cf",
+     "color2": "#8fd6cf",
+     "width": 1,
+     "opacity": 0.7,
+     "glow": 0.4
+    },
+    "ornament": {
+     "kind": "",
+     "color": "#ffffff",
+     "opacity": 0.8
+    },
+    "indicator": {
+     "style": "glow",
+     "color": "#8fd6cf"
+    },
+    "hide": {
+     "start": false,
+     "search": true,
+     "taskView": true,
+     "weather": true,
+     "tray": false,
+     "clock": false,
+     "actionCenter": true,
+     "showDesktop": true
+    }
+   },
+   "widgets": {
+    "enabled": true,
+    "textScale": 1,
+    "layers": [
+     {
+      "id": "text",
+      "kind": "text",
+      "face": "gilded",
+      "cut": 0,
+      "anchor": "top-left",
+      "x": 120,
+      "y": 110,
+      "scale": 0.99,
+      "rot": 0,
+      "skew": 0,
+      "opacity": 1,
+      "blur": 0,
+      "orient": "horizontal",
+      "plate": "none",
+      "ink": "",
+      "accent": "",
+      "font": "",
+      "textScale": 1,
+      "effect": "",
+      "locked": false,
+      "hidden": false,
+      "props": {
+       "text": "Nói nhỏ thôi"
+      }
+     },
+     {
+      "id": "clock",
+      "kind": "clock",
+      "face": "gilded",
+      "cut": 1,
+      "anchor": "left",
+      "x": 120,
+      "y": 20,
+      "scale": 0.589,
+      "rot": 0,
+      "skew": 0,
+      "opacity": 1,
+      "blur": 0,
+      "orient": "horizontal",
+      "plate": "none",
+      "ink": "",
+      "accent": "",
+      "font": "",
+      "textScale": 1.28,
+      "effect": "",
+      "locked": false,
+      "hidden": false,
+      "props": {}
+     },
+     {
+      "id": "media",
+      "kind": "media",
+      "face": "gilded",
+      "cut": 0,
+      "anchor": "bottom-left",
+      "x": 110,
+      "y": 124,
+      "scale": 0.603,
+      "rot": 0,
+      "skew": 0,
+      "opacity": 1,
+      "blur": 0,
+      "orient": "horizontal",
+      "plate": "none",
+      "ink": "",
+      "accent": "",
+      "font": "",
+      "textScale": 1.26,
+      "effect": "",
+      "locked": false,
+      "hidden": false,
+      "props": {}
+     }
+    ]
+   },
+   "chibi": {
+    "enabled": true,
+    "cast": [
+     "gothic"
+    ],
+    "size": 64,
+    "speed": 1
+   },
+   "trail": {
+    "kind": "ink",
+    "scope": "desktop",
+    "amount": 0.5,
+    "color": ""
+   },
+   "glass": {
+    "enabled": false,
+    "focus": 0.96,
+    "idle": 0.88
+   },
+   "palette": {
+    "mode": "fixed",
+    "dark": true,
+    "ground": "#030707",
+    "ink": "#e6f3f1",
+    "muted": "#93abaa",
+    "accent": "#8fd6cf",
+    "accent2": "#cbb58a"
+   }
+  }
+ },
+ {
+  "id": "mm-thap-nguoi",
+  "name": "Tháp nguội",
+  "collection": "Trầm",
+  "author": "meomaybe",
+  "note": "Trời xám chiếm hai phần ba khung tranh và chỉ có một dòng nhật ký.",
+  "builtIn": true,
+  "look": {
+   "wallpaper": {
+    "item": "img:style-fantasy-09",
+    "fit": "fill",
+    "weather": "",
+    "weatherAmount": 0.4,
+    "parallax": 0,
+    "params": {},
+    "perMonitor": {},
+    "filter": {
+     "blur": 0,
+     "brightness": 1,
+     "contrast": 1,
+     "saturation": 1,
+     "vignette": 0,
+     "tint": "#000000",
+     "tintAmount": 0
+    }
+   },
+   "taskbar": {
+    "enabled": true,
+    "edge": "bottom",
+    "align": "center",
+    "offset": 0,
+    "centerStart": true,
+    "shape": "islands",
+    "height": 44,
+    "radius": 4,
+    "gap": 6,
+    "hug": true,
+    "monitors": "all",
+    "smallIcons": false,
+    "syncStartMenu": true,
+    "visualizer": 0,
+    "material": {
+     "kind": "tint",
+     "color": "#14150f",
+     "color2": "#14150f",
+     "opacity": 0.9,
+     "art": "",
+     "fit": "fill",
+     "posX": 0.5,
+     "posY": 0.5,
+     "zoom": 1,
+     "brightness": 1,
+     "gaze": true
+    },
+    "rim": {
+     "style": "brush",
+     "color": "#a9a894",
+     "color2": "#a9a894",
+     "width": 1,
+     "opacity": 0.7,
+     "glow": 0
+    },
+    "ornament": {
+     "kind": "",
+     "color": "#ffffff",
+     "opacity": 0.8
+    },
+    "indicator": {
+     "style": "underline",
+     "color": "#d9b36a"
+    },
+    "hide": {
+     "start": false,
+     "search": true,
+     "taskView": true,
+     "weather": true,
+     "tray": false,
+     "clock": false,
+     "actionCenter": false,
+     "showDesktop": true
+    }
+   },
+   "widgets": {
+    "enabled": true,
+    "textScale": 1,
+    "layers": [
+     {
+      "id": "clock",
+      "kind": "clock",
+      "face": "editorial",
+      "cut": 1,
+      "anchor": "top-left",
+      "x": 116,
+      "y": 96,
+      "scale": 1.132,
+      "rot": 0,
+      "skew": 0,
+      "opacity": 1,
+      "blur": 0,
+      "orient": "horizontal",
+      "plate": "none",
+      "ink": "",
+      "accent": "",
+      "font": "",
+      "textScale": 1,
+      "effect": "",
+      "locked": false,
+      "hidden": false,
+      "props": {}
+     },
+     {
+      "id": "forecast",
+      "kind": "forecast",
+      "face": "editorial",
+      "cut": 0,
+      "anchor": "top-right",
+      "x": 108,
+      "y": 104,
+      "scale": 1.02,
+      "rot": 0,
+      "skew": 0,
+      "opacity": 1,
+      "blur": 0,
+      "orient": "horizontal",
+      "plate": "none",
+      "ink": "",
+      "accent": "",
+      "font": "",
+      "textScale": 1,
+      "effect": "",
+      "locked": false,
+      "hidden": false,
+      "props": {}
+     },
+     {
+      "id": "note",
+      "kind": "note",
+      "face": "editorial",
+      "cut": 0,
+      "anchor": "bottom-left",
+      "x": 116,
+      "y": 124,
+      "scale": 1.29,
+      "rot": 0,
+      "skew": 0,
+      "opacity": 1,
+      "blur": 0,
+      "orient": "horizontal",
+      "plate": "none",
+      "ink": "",
+      "accent": "",
+      "font": "",
+      "textScale": 1.15,
+      "effect": "",
+      "locked": false,
+      "hidden": false,
+      "props": {
+       "text": "Ngày 4 012 kể từ khi tắt lò.\nVườn sau đã có táo."
+      }
+     }
+    ]
+   },
+   "chibi": {
+    "enabled": true,
+    "cast": [
+     "dark"
+    ],
+    "size": 64,
+    "speed": 1
+   },
+   "trail": {
+    "kind": "ink",
+    "scope": "desktop",
+    "amount": 0.5,
+    "color": ""
+   },
+   "glass": {
+    "enabled": false,
+    "focus": 0.96,
+    "idle": 0.88
+   },
+   "palette": {
+    "mode": "fixed",
+    "dark": true,
+    "ground": "#15160f",
+    "ink": "#ece9da",
+    "muted": "#a9a894",
+    "accent": "#d9b36a",
+    "accent2": "#8fae9a"
+   }
+  }
+ },
+ {
+  "id": "mm-con-mat-canh",
+  "name": "Con mắt canh",
+  "collection": "Trầm",
+  "author": "meomaybe",
+  "note": "Một ô đỏ, một con mắt, một con số mảnh thả dọc theo sợi chỉ.",
+  "builtIn": true,
+  "look": {
+   "wallpaper": {
+    "item": "img:style-dark-08",
+    "fit": "fill",
+    "weather": "",
+    "weatherAmount": 0.4,
+    "parallax": 0,
+    "params": {},
+    "perMonitor": {},
+    "filter": {
+     "blur": 0,
+     "brightness": 1,
+     "contrast": 1,
+     "saturation": 1,
+     "vignette": 0,
+     "tint": "#000000",
+     "tintAmount": 0
+    }
+   },
+   "taskbar": {
+    "enabled": true,
+    "edge": "bottom",
+    "align": "center",
+    "offset": 0,
+    "centerStart": true,
+    "shape": "floating",
+    "height": 48,
+    "radius": 24,
+    "gap": 6,
+    "hug": false,
+    "monitors": "all",
+    "smallIcons": false,
+    "syncStartMenu": true,
+    "visualizer": 0,
+    "material": {
+     "kind": "eyes",
+     "color": "#101216",
+     "color2": "#101216",
+     "opacity": 1,
+     "art": "eyes:wolf",
+     "fit": "fill",
+     "posX": 0.5,
+     "posY": 0.5,
+     "zoom": 1,
+     "brightness": 1,
+     "gaze": true
+    },
+    "rim": {
+     "style": "hairline",
+     "color": "#ff4a33",
+     "color2": "#ff4a33",
+     "width": 1,
+     "opacity": 0.6,
+     "glow": 0
+    },
+    "ornament": {
+     "kind": "",
+     "color": "#ffffff",
+     "opacity": 0.8
+    },
+    "indicator": {
+     "style": "dot",
+     "color": "#ff4a33"
+    },
+    "hide": {
+     "start": false,
+     "search": true,
+     "taskView": true,
+     "weather": true,
+     "tray": false,
+     "clock": false,
+     "actionCenter": true,
+     "showDesktop": true
+    }
+   },
+   "widgets": {
+    "enabled": true,
+    "textScale": 1,
+    "layers": [
+     {
+      "id": "clock",
+      "kind": "clock",
+      "face": "editorial",
+      "cut": 2,
+      "anchor": "bottom-left",
+      "x": 1112,
+      "y": 312,
+      "scale": 0.576,
+      "rot": 0,
+      "skew": 0,
+      "opacity": 1,
+      "blur": 0,
+      "orient": "horizontal",
+      "plate": "none",
+      "ink": "",
+      "accent": "",
+      "font": "",
+      "textScale": 1.3,
+      "effect": "",
+      "locked": false,
+      "hidden": false,
+      "props": {}
+     },
+     {
+      "id": "text",
+      "kind": "text",
+      "face": "editorial",
+      "cut": 1,
+      "anchor": "right",
+      "x": 1220,
+      "y": 0,
+      "scale": 1,
+      "rot": 0,
+      "skew": 0,
+      "opacity": 1,
+      "blur": 0,
+      "orient": "horizontal",
+      "plate": "none",
+      "ink": "",
+      "accent": "",
+      "font": "",
+      "textScale": 1.3,
+      "effect": "",
+      "locked": false,
+      "hidden": false,
+      "props": {
+       "text": "Nó chớp mắt lúc bạn\nkhông nhìn."
+      }
+     },
+     {
+      "id": "media",
+      "kind": "media",
+      "face": "editorial",
+      "cut": 0,
+      "anchor": "bottom-right",
+      "x": 110,
+      "y": 132,
+      "scale": 0.911,
+      "rot": 0,
+      "skew": 0,
+      "opacity": 1,
+      "blur": 0,
+      "orient": "horizontal",
+      "plate": "none",
+      "ink": "",
+      "accent": "",
+      "font": "",
+      "textScale": 1,
+      "effect": "",
+      "locked": false,
+      "hidden": false,
+      "props": {}
+     }
+    ]
+   },
+   "chibi": {
+    "enabled": false,
+    "cast": [],
+    "size": 64,
+    "speed": 1
+   },
+   "trail": {
+    "kind": "embers",
+    "scope": "desktop",
+    "amount": 0.5,
+    "color": ""
+   },
+   "glass": {
+    "enabled": false,
+    "focus": 0.96,
+    "idle": 0.88
+   },
+   "palette": {
+    "mode": "fixed",
+    "dark": true,
+    "ground": "#170708",
+    "ink": "#fbe6df",
+    "muted": "#b8968f",
+    "accent": "#ff4a33",
+    "accent2": "#d6b08a"
+   }
+  }
+ },
+ {
+  "id": "mm-dem-son-dau",
+  "name": "Đêm sơn dầu",
+  "collection": "Trầm",
+  "author": "meomaybe",
+  "note": "Trăng trong tranh cổ, ba vương quốc ba múi giờ.",
+  "builtIn": true,
+  "look": {
+   "wallpaper": {
+    "item": "img:style-fantasy-12",
+    "fit": "fill",
+    "weather": "",
+    "weatherAmount": 0.4,
+    "parallax": 0,
+    "params": {},
+    "perMonitor": {},
+    "filter": {
+     "blur": 0,
+     "brightness": 1,
+     "contrast": 1,
+     "saturation": 1,
+     "vignette": 0,
+     "tint": "#000000",
+     "tintAmount": 0
+    }
+   },
+   "taskbar": {
+    "enabled": true,
+    "edge": "bottom",
+    "align": "center",
+    "offset": 0,
+    "centerStart": true,
+    "shape": "floating",
+    "height": 46,
+    "radius": 6,
+    "gap": 6,
+    "hug": true,
+    "monitors": "all",
+    "smallIcons": false,
+    "syncStartMenu": true,
+    "visualizer": 0,
+    "material": {
+     "kind": "tint",
+     "color": "#120c08",
+     "color2": "#120c08",
+     "opacity": 0.92,
+     "art": "",
+     "fit": "fill",
+     "posX": 0.5,
+     "posY": 0.5,
+     "zoom": 1,
+     "brightness": 1,
+     "gaze": true
+    },
+    "rim": {
+     "style": "double",
+     "color": "#7a5a2c",
+     "color2": "#d0a054",
+     "width": 1.2,
+     "opacity": 0.9,
+     "glow": 0
+    },
+    "ornament": {
+     "kind": "filigree-vine",
+     "color": "#d0a054",
+     "opacity": 0.95
+    },
+    "indicator": {
+     "style": "underline",
+     "color": "#d0a054"
+    },
+    "hide": {
+     "start": false,
+     "search": true,
+     "taskView": true,
+     "weather": true,
+     "tray": false,
+     "clock": false,
+     "actionCenter": false,
+     "showDesktop": true
+    }
+   },
+   "widgets": {
+    "enabled": true,
+    "textScale": 1,
+    "layers": [
+     {
+      "id": "clock",
+      "kind": "clock",
+      "face": "gilded",
+      "cut": 1,
+      "anchor": "top-left",
+      "x": 104,
+      "y": 92,
+      "scale": 0.855,
+      "rot": 0,
+      "skew": 0,
+      "opacity": 1,
+      "blur": 0,
+      "orient": "horizontal",
+      "plate": "none",
+      "ink": "",
+      "accent": "",
+      "font": "",
+      "textScale": 1,
+      "effect": "",
+      "locked": false,
+      "hidden": false,
+      "props": {}
+     },
+     {
+      "id": "worldclock",
+      "kind": "worldclock",
+      "face": "gilded",
+      "cut": 0,
+      "anchor": "bottom-left",
+      "x": 104,
+      "y": 124,
+      "scale": 1.071,
+      "rot": 0,
+      "skew": 0,
+      "opacity": 1,
+      "blur": 0,
+      "orient": "horizontal",
+      "plate": "none",
+      "ink": "",
+      "accent": "",
+      "font": "",
+      "textScale": 1,
+      "effect": "",
+      "locked": false,
+      "hidden": false,
+      "props": {
+       "zones": [
+        {
+         "city": "Tokyo",
+         "tz": "Asia/Tokyo"
+        },
+        {
+         "city": "Paris",
+         "tz": "Europe/Paris"
+        },
+        {
+         "city": "New York",
+         "tz": "America/New_York"
+        }
+       ]
+      }
+     },
+     {
+      "id": "compass",
+      "kind": "compass",
+      "face": "gilded",
+      "cut": 0,
+      "anchor": "bottom-right",
+      "x": 100,
+      "y": 130,
+      "scale": 0.924,
+      "rot": 0,
+      "skew": 0,
+      "opacity": 1,
+      "blur": 0,
+      "orient": "horizontal",
+      "plate": "none",
+      "ink": "",
+      "accent": "",
+      "font": "",
+      "textScale": 1,
+      "effect": "",
+      "locked": false,
+      "hidden": false,
+      "props": {}
+     }
+    ]
+   },
+   "chibi": {
+    "enabled": true,
+    "cast": [
+     "fantasy"
+    ],
+    "size": 64,
+    "speed": 1
+   },
+   "trail": {
+    "kind": "fireflies",
+    "scope": "desktop",
+    "amount": 0.5,
+    "color": ""
+   },
+   "glass": {
+    "enabled": false,
+    "focus": 0.96,
+    "idle": 0.88
+   },
+   "palette": {
+    "mode": "fixed",
+    "dark": true,
+    "ground": "#120d09",
+    "ink": "#f0e2c4",
+    "muted": "#b09c7c",
+    "accent": "#d0a054",
+    "accent2": "#a85a3a"
+   }
+  }
+ },
+ {
+  "id": "mm-duoi-tan-den",
+  "name": "Dưới tàn đèn",
+  "collection": "Trầm",
+  "author": "meomaybe",
+  "note": "Sân ga bỏ hoang, bốn vạch đèn và một cuộn băng còn quay.",
+  "builtIn": true,
+  "look": {
+   "wallpaper": {
+    "item": "img:style-japanese-lofi-01",
+    "fit": "fill",
+    "weather": "rain",
+    "weatherAmount": 0.3,
+    "parallax": 0,
+    "params": {},
+    "perMonitor": {},
+    "filter": {
+     "blur": 0,
+     "brightness": 1,
+     "contrast": 1,
+     "saturation": 1,
+     "vignette": 0,
+     "tint": "#000000",
+     "tintAmount": 0
+    }
+   },
+   "taskbar": {
+    "enabled": true,
+    "edge": "bottom",
+    "align": "center",
+    "offset": 0,
+    "centerStart": true,
+    "shape": "full",
+    "height": 44,
+    "radius": 0,
+    "gap": 6,
+    "hug": true,
+    "monitors": "all",
+    "smallIcons": false,
+    "syncStartMenu": true,
+    "visualizer": 0,
+    "material": {
+     "kind": "tint",
+     "color": "#05080a",
+     "color2": "#05080a",
+     "opacity": 0.6,
+     "art": "",
+     "fit": "fill",
+     "posX": 0.5,
+     "posY": 0.5,
+     "zoom": 1,
+     "brightness": 1,
+     "gaze": true
+    },
+    "rim": {
+     "style": "hairline",
+     "color": "#ffffff",
+     "color2": "#ffffff",
+     "width": 1,
+     "opacity": 0.12,
+     "glow": 0
+    },
+    "ornament": {
+     "kind": "",
+     "color": "#ffffff",
+     "opacity": 0.8
+    },
+    "indicator": {
+     "style": "underline",
+     "color": "#d8b46a"
+    },
+    "hide": {
+     "start": false,
+     "search": true,
+     "taskView": true,
+     "weather": true,
+     "tray": false,
+     "clock": false,
+     "actionCenter": true,
+     "showDesktop": true
+    }
+   },
+   "widgets": {
+    "enabled": true,
+    "textScale": 1,
+    "layers": [
+     {
+      "id": "clock",
+      "kind": "clock",
+      "face": "cassette",
+      "cut": 1,
+      "anchor": "top-left",
+      "x": 96,
+      "y": 88,
+      "scale": 0.658,
+      "rot": 0,
+      "skew": 0,
+      "opacity": 1,
+      "blur": 0,
+      "orient": "horizontal",
+      "plate": "none",
+      "ink": "",
+      "accent": "",
+      "font": "",
+      "textScale": 1.19,
+      "effect": "",
+      "locked": false,
+      "hidden": false,
+      "props": {}
+     },
+     {
+      "id": "lyrics",
+      "kind": "lyrics",
+      "face": "cassette",
+      "cut": 1,
+      "anchor": "top-right",
+      "x": 96,
+      "y": 96,
+      "scale": 0.721,
+      "rot": 0,
+      "skew": 0,
+      "opacity": 1,
+      "blur": 0,
+      "orient": "horizontal",
+      "plate": "none",
+      "ink": "",
+      "accent": "",
+      "font": "",
+      "textScale": 1,
+      "effect": "",
+      "locked": false,
+      "hidden": false,
+      "props": {}
+     },
+     {
+      "id": "habit",
+      "kind": "habit",
+      "face": "cassette",
+      "cut": 0,
+      "anchor": "bottom-right",
+      "x": 96,
+      "y": 140,
+      "scale": 0.818,
+      "rot": 0,
+      "skew": 0,
+      "opacity": 1,
+      "blur": 0,
+      "orient": "horizontal",
+      "plate": "none",
+      "ink": "",
+      "accent": "",
+      "font": "",
+      "textScale": 1,
+      "effect": "",
+      "locked": false,
+      "hidden": false,
+      "props": {
+       "name": "Đi bộ đêm",
+       "days": []
+      }
+     }
+    ]
+   },
+   "chibi": {
+    "enabled": true,
+    "cast": [
+     "kaneki-mask"
+    ],
+    "size": 64,
+    "speed": 1
+   },
+   "trail": {
+    "kind": "fireflies",
+    "scope": "desktop",
+    "amount": 0.5,
+    "color": ""
+   },
+   "glass": {
+    "enabled": false,
+    "focus": 0.96,
+    "idle": 0.88
+   },
+   "palette": {
+    "mode": "fixed",
+    "dark": true,
+    "ground": "#06090c",
+    "ink": "#e8edf0",
+    "muted": "#93a0a8",
+    "accent": "#d8b46a",
+    "accent2": "#6fa8b8"
+   }
+  }
+ },
+ {
+  "id": "mm-dem-xanh-mot-nguoi",
+  "name": "Đêm xanh một người",
+  "collection": "Trầm",
+  "author": "meomaybe",
+  "note": "Bản đồ sao thật của đêm nay mở ra trước mặt người đứng xem.",
+  "builtIn": true,
+  "look": {
+   "wallpaper": {
+    "item": "img:style-fantasy-21",
+    "fit": "fill",
+    "weather": "",
+    "weatherAmount": 0.4,
+    "parallax": 0,
+    "params": {},
+    "perMonitor": {},
+    "filter": {
+     "blur": 0,
+     "brightness": 1,
+     "contrast": 1,
+     "saturation": 1,
+     "vignette": 0,
+     "tint": "#000000",
+     "tintAmount": 0
+    }
+   },
+   "taskbar": {
+    "enabled": true,
+    "edge": "bottom",
+    "align": "center",
+    "offset": 0,
+    "centerStart": true,
+    "shape": "full",
+    "height": 44,
+    "radius": 0,
+    "gap": 6,
+    "hug": true,
+    "monitors": "all",
+    "smallIcons": false,
+    "syncStartMenu": true,
+    "visualizer": 0,
+    "material": {
+     "kind": "clear",
+     "color": "#000000",
+     "color2": "#000000",
+     "opacity": 0,
+     "art": "",
+     "fit": "fill",
+     "posX": 0.5,
+     "posY": 0.5,
+     "zoom": 1,
+     "brightness": 1,
+     "gaze": true
+    },
+    "rim": {
+     "style": "none",
+     "color": "#ffffff",
+     "color2": "#ffffff",
+     "width": 1,
+     "opacity": 0.8,
+     "glow": 0
+    },
+    "ornament": {
+     "kind": "",
+     "color": "#ffffff",
+     "opacity": 0.8
+    },
+    "indicator": {
+     "style": "glow",
+     "color": "#8fc4ff"
+    },
+    "hide": {
+     "start": false,
+     "search": true,
+     "taskView": true,
+     "weather": true,
+     "tray": false,
+     "clock": false,
+     "actionCenter": true,
+     "showDesktop": true
+    }
+   },
+   "widgets": {
+    "enabled": true,
+    "textScale": 1,
+    "layers": [
+     {
+      "id": "clock",
+      "kind": "clock",
+      "face": "ephemeris",
+      "cut": 0,
+      "anchor": "top-left",
+      "x": 72,
+      "y": 64,
+      "scale": 0.734,
+      "rot": 0,
+      "skew": 0,
+      "opacity": 1,
+      "blur": 0,
+      "orient": "horizontal",
+      "plate": "none",
+      "ink": "",
+      "accent": "",
+      "font": "",
+      "textScale": 1.1,
+      "effect": "",
+      "locked": false,
+      "hidden": false,
+      "props": {}
+     },
+     {
+      "id": "quote",
+      "kind": "quote",
+      "face": "ephemeris",
+      "cut": 0,
+      "anchor": "top-right",
+      "x": 104,
+      "y": 104,
+      "scale": 0.799,
+      "rot": 0,
+      "skew": 0,
+      "opacity": 1,
+      "blur": 0,
+      "orient": "horizontal",
+      "plate": "none",
+      "ink": "",
+      "accent": "",
+      "font": "",
+      "textScale": 1,
+      "effect": "",
+      "locked": false,
+      "hidden": false,
+      "props": {
+       "text": "Nhìn lên đủ lâu,\nbầu trời sẽ nhìn lại.",
+       "by": "Người gác đài thiên văn"
+      }
+     },
+     {
+      "id": "status",
+      "kind": "status",
+      "face": "ephemeris",
+      "cut": 0,
+      "anchor": "bottom-left",
+      "x": 104,
+      "y": 132,
+      "scale": 1.019,
+      "rot": 0,
+      "skew": 0,
+      "opacity": 1,
+      "blur": 0,
+      "orient": "horizontal",
+      "plate": "none",
+      "ink": "",
+      "accent": "",
+      "font": "",
+      "textScale": 1,
+      "effect": "",
+      "locked": false,
+      "hidden": false,
+      "props": {
+       "text": "Đang canh bầu trời"
+      }
+     }
+    ]
+   },
+   "chibi": {
+    "enabled": true,
+    "cast": [
+     "rem-maid"
+    ],
+    "size": 64,
+    "speed": 1
+   },
+   "trail": {
+    "kind": "stardust",
+    "scope": "desktop",
+    "amount": 0.5,
+    "color": ""
+   },
+   "glass": {
+    "enabled": false,
+    "focus": 0.96,
+    "idle": 0.88
+   },
+   "palette": {
+    "mode": "fixed",
+    "dark": true,
+    "ground": "#05102c",
+    "ink": "#eef4ff",
+    "muted": "#9db1d8",
+    "accent": "#8fc4ff",
+    "accent2": "#ffd59a"
+   }
+  }
+ }
+]

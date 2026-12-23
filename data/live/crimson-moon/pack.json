@@ -1,0 +1,57 @@
+{
+ "id": "crimson-moon",
+ "name": "Trăng máu",
+ "style": "gothic",
+ "note": "Rừng cây chết ngập nước dưới trăng đỏ, đàn quạ bay qua, mặt hồ soi bóng.",
+ "palette": [
+  "#060407",
+  "#2a0c14",
+  "#8f1420",
+  "#e2442f",
+  "#ffd0a6"
+ ],
+ "quiet": "left",
+ "thumb": "thumb.jpg",
+ "params": [
+  {
+   "id": "crows",
+   "label": "Đàn quạ",
+   "min": 0,
+   "max": 22,
+   "step": 1,
+   "value": 16
+  },
+  {
+   "id": "mist",
+   "label": "Sương",
+   "min": 0,
+   "max": 2,
+   "step": 0.05,
+   "value": 1
+  },
+  {
+   "id": "ripple",
+   "label": "Gợn nước",
+   "min": 0,
+   "max": 2,
+   "step": 0.05,
+   "value": 1
+  },
+  {
+   "id": "fps",
+   "label": "Khung hình mỗi giây",
+   "min": 15,
+   "max": 60,
+   "step": 5,
+   "value": 30
+  },
+  {
+   "id": "res",
+   "label": "Độ nét",
+   "min": 0.5,
+   "max": 1,
+   "step": 0.05,
+   "value": 1
+  }
+ ]
+}

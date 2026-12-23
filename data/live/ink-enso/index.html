@@ -1,0 +1,54 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><title>Vòng mực</title><body><script src="../_kit/kit.js"></script><script>
+/* Sumi ink on wet paper. Dye: r = black ink, g = vermilion wash. A brush draws an enso, water carries it off. */
+const SEAL='M965 534Q966 540 966 544Q965 547 964 551Q962 556 962 559Q943 561 929 564Q915 568 900 571Q887 581 885 602Q883 624 882 644Q880 682 878 722Q876 763 874 793Q873 798 873 805Q873 812 873 819Q872 836 870 855Q869 874 865 887Q861 900 852 902Q839 904 828 902Q818 899 807 896Q800 893 794 892Q787 890 780 889Q764 887 744 888Q724 888 705 890Q651 894 592 900Q532 905 486 922Q462 914 448 896Q434 877 423 855Q429 812 429 772Q429 733 428 692Q427 671 426 648Q426 625 426 601Q410 584 397 565Q384 546 366 533Q371 532 376 530Q380 527 384 524Q392 519 400 516Q408 513 419 521Q425 521 425 518Q425 515 423 511Q421 504 425 503Q481 487 544 480Q608 473 672 470Q735 466 791 461Q795 452 800 450Q830 460 862 469Q893 478 916 495Q917 499 915 501Q913 503 911 504Q907 505 912 510Q924 517 940 520Q957 522 965 534ZM391 174Q369 199 341 218Q313 238 287 259Q298 286 316 304Q335 323 351 345Q342 354 342 368Q342 382 343 398Q345 414 345 431Q345 448 336 461Q337 487 338 511Q340 535 342 559Q346 609 348 662Q351 715 347 780Q346 790 344 804Q343 819 341 831Q333 868 324 894Q316 921 293 944Q244 947 203 925Q162 903 132 866Q103 828 88 784Q97 787 102 796Q108 804 115 809Q127 816 148 825Q169 834 190 838Q212 843 223 840Q236 836 246 814Q256 793 262 767Q269 741 271 723Q278 670 275 612Q272 553 268 510Q249 538 226 562Q204 587 184 616Q156 641 130 665Q104 689 87 719Q77 723 71 728Q65 733 55 741Q41 739 32 731Q23 723 9 720Q8 701 19 688Q30 675 44 663Q50 657 56 652Q62 646 67 640Q99 601 130 560Q160 520 192 475Q209 452 226 431Q242 410 248 383Q251 368 250 350Q248 333 239 311Q215 327 190 348Q166 368 140 384Q114 399 83 404Q74 399 64 393Q55 387 50 377Q85 348 126 321Q166 294 196 261Q185 241 168 223Q152 205 138 186Q123 167 119 146Q148 162 179 182Q210 203 235 228Q249 214 264 201Q280 188 289 169Q285 158 276 153Q267 148 260 141Q253 134 253 119Q300 110 336 124Q372 137 391 174ZM953 328Q935 337 912 338Q889 339 866 339Q845 338 824 338Q804 339 786 345Q773 362 768 389Q763 416 752 433Q746 443 737 448Q728 452 712 448Q710 435 711 424Q712 412 714 399Q715 389 716 378Q717 367 717 353Q692 349 666 352Q640 354 614 358Q598 360 582 362Q566 363 551 364Q542 372 539 390Q536 408 534 428Q533 447 527 460Q523 469 516 472Q509 476 496 469Q489 449 486 426Q484 404 482 379Q475 378 466 380Q457 382 448 385Q440 388 432 390Q424 392 417 391Q398 373 381 352Q364 331 344 313Q352 306 351 298Q350 291 363 287Q376 289 386 294Q396 299 406 304Q412 297 424 296Q436 296 449 296Q455 296 460 296Q466 296 471 296Q474 269 466 250Q457 232 447 214Q440 203 434 190Q427 178 423 163Q427 163 428 157Q430 151 433 152Q461 163 486 180Q512 197 527 223Q542 249 536 288Q583 283 635 278Q687 274 726 270Q723 258 724 246Q724 233 725 221Q726 211 726 200Q727 190 725 179Q723 171 720 163Q716 155 713 148Q706 134 702 122Q698 109 707 96Q736 107 760 126Q785 146 797 178Q809 210 801 258Q814 265 828 262Q843 260 853 253Q879 265 910 279Q941 293 952 313Q954 317 955 322Q956 326 953 328ZM793 838Q790 799 790 764Q790 728 790 693Q791 653 790 610Q790 568 785 519Q780 519 776 519Q771 519 766 519Q740 520 712 522Q685 523 664 532Q671 542 672 559Q672 576 672 594Q671 609 672 624Q672 638 676 648Q681 645 686 642Q690 639 695 636Q712 640 725 648Q738 656 751 664Q748 667 746 675Q743 683 754 679Q759 679 756 674Q754 672 753 670Q752 667 754 664Q765 670 772 681Q780 692 784 700Q757 701 724 706Q690 710 667 724Q670 743 670 760Q669 778 668 800Q667 808 666 817Q666 826 665 836Q677 836 688 835Q699 834 711 832Q733 830 754 829Q774 828 793 838ZM606 834Q607 817 606 801Q606 785 606 769Q606 758 606 746Q605 734 605 721Q580 717 550 722Q520 726 493 734Q494 744 494 756Q494 768 494 781Q493 800 494 818Q494 836 498 843Q506 845 525 844Q544 843 566 840Q589 837 606 834ZM600 660Q599 652 600 642Q600 632 601 622Q603 602 603 580Q603 559 596 540Q574 533 540 540Q506 548 481 560Q492 583 494 608Q496 633 496 665Q519 662 534 662Q549 662 564 662Q578 661 600 660Z';
+MM.run({sim:true,
+pack:{id:'ink-enso',name:'Vòng mực',style:'minimal-abstract',note:'Mô phỏng chất lỏng thật: nét bút mực vẽ vòng tròn rồi tan trong nước trên giấy dó.',palette:['#15171b','#3c4650','#b4372a','#d9cdb6','#f4ede0'],quiet:'left',
+ params:[{id:'flow',label:'Dòng nước',min:0,max:2,step:.05,value:1},{id:'stay',label:'Mực lưu lại',min:.3,max:2,step:.05,value:1},{id:'brush',label:'Độ dày nét',min:.5,max:1.6,step:.05,value:1}]},
+init(k){this.c=0;
+ this.paper=k.prog(`void main(){vec2 p=(uv-.5)*vec2(uAsp,1)*2.2;
+ float fib=0.;for(int i=0;i<4;i++){vec2 q=rot(float(i)*.83+.4)*p*(1.6+float(i)*.5)+float(i)*3.;q+=vec2(vn(q*2.)*.5,vn(q*2.+9.)*.12);float l=vn(q*vec2(5.,70.));fib+=pow(sat(l*1.5-.72),3.)*vn(q*4.+4.);}
+ float pulp=fbm(p*26.,4)-.5,cl=fbm(p*1.6+4.,4)-.5;
+ float dx=fbm(p*60.+vec2(.05,0),3)-fbm(p*60.-vec2(.05,0),3);
+ o=vec4(sat(.5+pulp*.38+cl*.55+dx*.5),fib,fbm(p*14.,5),1);}`);
+ /* the stroke lives in polar space: this frame lays the slice between two progress values, and slices add up exactly */
+ this.br=k.prog(`uniform vec4 uC;uniform vec2 uE;uniform float uWb,uB;void main(){vec2 p=uv*vec2(uAsp,1)-uC.xy;float th=atan(p.y,p.x),ph=mod(-1.9-uWb-th,TAU);if(ph>6.16)ph-=TAU;float e=ph/6.02,a=-1.9-uWb-ph;
+ float W=(.030+.030*sin(PI*min(1.,max(e,0.)*1.15+.10)))*uB,r=uC.z*(1.+.04*sin(a*2.+uC.w)+.05*(e-.5));float ac=(length(p)-r)/W;if(abs(ac)>1.3){o=vec4(0);return;}
+ float b=N(vec2(ac*.75+uC.w*.37,e*.09)).r*.5+N(vec2(ac*2.6,e*.2+uC.w*.2)).g*.55;
+ float q=e+(b-.5)*.05*(1.+2.*max(e,0.));float sl=ss(uE.x-.006,uE.x+.006,q)-ss(uE.y-.006,uE.y+.006,q);
+ float body=ss(1.02,.80,abs(ac)+.12*(N(vec2(e*2.3,ac*.1)).r-.5));float dry=ss(.42,1.,e)*.62+.10;
+ float ink=ss(dry-.10,dry+.12,b)*(.25+2.6*pow(b,2.2))*(1.15-.55*e)*(1.+.35*ss(.7,1.,abs(ac)));
+ o=vec4(body*sl*ink*.95,0,0,0);}`);
+ this.fin=k.prog(`uniform sampler2D uD,uPp;uniform vec2 uTx;uniform vec4 uBox;uniform sampler2D uSeal;
+void main(){vec4 pp=texture(uPp,uv);vec2 w=(pp.xy-.5)*uTx*1.6;
+ vec4 d=texture(uD,uv+w);float a=d.r,l=texture(uD,uv-vec2(uTx.x*2.,0)).r,r=texture(uD,uv+vec2(uTx.x*2.,0)).r,b=texture(uD,uv-vec2(0,uTx.y*2.)).r,t=texture(uD,uv+vec2(0,uTx.y*2.)).r;
+ /* pigment gathers at the wet edge: darker where the ink is a local ridge, granulated by the pulp */
+ float edge=max(0.,a*4.-l-r-b-t),gr=length(vec2(r-l,t-b));
+ float den=a*(.80+.55*(pp.z-.35))+edge*1.5+gr*.42*ss(.0,.25,a);
+ vec3 paper=mix(uPal[3],uPal[4],sat(.62+(pp.r-.5)*1.1));paper=mix(paper,uPal[3]*.72,sat(pp.g*.4));
+ vec2 q=(uv-vec2(.35,.75))*vec2(uAsp,1);paper*=1.03-.17*dot(q,q)*.55;
+ vec3 absI=-log(max(mix(uPal[0],uPal[1],exp(-den*1.7)),.004));
+ vec3 absR=-log(max(uPal[2],.006));
+ float red=d.g*(.8+.7*(pp.z-.3));
+ vec3 c=paper*exp(-absI*den*1.12-absR*red*.9);
+ vec2 s=(uv-uBox.xy)/uBox.zw;if(abs(s.x)<1.&&abs(s.y)<1.){float m=texture(uSeal,s*.5+.5).a;m*=ss(.18,.42,pp.z+.12);c=mix(c,uPal[2]*(.86+.3*pp.r),m*.92);}
+ vec3 o3=toS(c);o3+=grain(gl_FragCoord.xy,1.)*.008;o=vec4(dith(o3),1);}`);
+ this.seal=k.paint(192,192,(g,w)=>{g.fillStyle='#fff';g.beginPath();const r=16,a=12,b=w-12;
+  g.moveTo(a+r,a+3);g.lineTo(b-r,a);g.quadraticCurveTo(b,a,b,a+r);g.lineTo(b-3,b-r);g.quadraticCurveTo(b-2,b,b-r,b-2);g.lineTo(a+r,b);g.quadraticCurveTo(a,b,a+2,b-r);g.lineTo(a,a+r);g.quadraticCurveTo(a,a,a+r,a+3);g.fill();
+  g.globalCompositeOperation='destination-out';g.translate(w*.14,w*.13);g.scale(w*.00074,w*.00074);g.fill(new Path2D(SEAL));});},
+size(k){this.f=k.fluid({sim:144,dye:640,fmt:'rgba16f'});this.p=k.rt(k.w,k.h,'rgba8');k.use(this.paper).full(this.p);this.t=0;},
+/* one gesture every 26 s: enso, then two loose drops of red */
+step(k){const f=this.f,dt=Math.min(k.dt,.05),asp=k.asp,n0=Math.floor(this.t/26);this.t+=dt;
+ const cyc=this.t%26,n=Math.floor(this.t/26),cx=asp>1.2?.655:.5,cy=.53,R=asp>1?.285:.285*asp,wob=(n%3)*.7;
+ if(cyc<4.7){const ez=c=>{const u=Math.min(1,c/4.6);return u<.5?2*u*u*.86+u*.14:u*.14+.86*(1-2*(1-u)*(1-u));},e0=cyc-dt<=0?-.05:ez(cyc-dt),e1=cyc>=4.6?1.03:ez(cyc);
+  k.use(this.br).blend('add').f4('uC',cx*asp,cy,R,n).f2('uE',e0,e1).f1('uWb',wob).f1('uB',k.p.brush).full(f.dye.a).blend(null);
+  const a=-1.9-wob-e1*6.02,x=cx+Math.cos(a)*R/asp,y=cy+Math.sin(a)*R;f.push(x,y,Math.sin(a)*.3*k.p.flow,-Math.cos(a)*.3*k.p.flow,.06);}
+ if(cyc>6&&cyc-dt<=6){this.dx=cx+(.05+k.rnd()*.03);this.dy=cy-.05;for(let i=0;i<5;i++)f.pour(this.dx+(k.rnd()-.5)*.02,this.dy+(k.rnd()-.5)*.03,0,.32,0,0,.010+k.rnd()*.016);f.push(this.dx,this.dy,9,-13,.04);}
+ if(cyc>9&&cyc-dt<=9){const x=cx-.33,y=.2;f.pour(x,y,.55,0,0,0,.013);f.push(x,y,6,9,.04);}
+ /* slow breathing currents, and the pointer as a finger in the water */
+ const g=k.p.flow,lo=1+3.2*Math.min(1,Math.max(0,(cyc-7)/5));f.push(.5+.3*Math.sin(this.t*.11),.5+.3*Math.cos(this.t*.083),Math.sin(this.t*.21)*.10*g*lo,Math.cos(this.t*.17)*.10*g*lo,.16);
+ f.stir(.5,.035);if(k.m.down>.5)f.pour(k.m.x,k.m.y,.13,0,0,0,.016);
+ if(k.a.bass>.05)f.push(cx,cy,(k.rnd()-.5)*50*k.a.bass,(k.rnd()-.5)*50*k.a.bass,.1);
+ f.step(dt,{curl:(.4+.5*lo)*g,soft:(this.n=(this.n|0)+1)%4===0,drag:.35,fade:.075/k.p.stay,iter:18});},
+draw(k){const f=this.f,s=k.asp>1?.052:.045;k.use(this.fin).tex('uD',f.dye.a).tex('uPp',this.p).tex('uSeal',this.seal).f2('uTx',1/f.dye.w,1/f.dye.h).f4('uBox',(k.asp>1.2?.655:.5)+.235*(k.asp>1?1.7778/k.asp:1),.175,s/k.asp,s).full(null);}
+});
+</script></body></html>

@@ -1,0 +1,216 @@
+{
+"version": 1,
+"count": 10,
+"items": [
+{
+"id": "video-anime-01",
+"name": "Phim ngắn: Anime",
+"style": "anime",
+"styleLabel": "Anime & Manga",
+"file": "loop-anime.mp4",
+"thumbFile": "thumbs/anime/style-anime-01.jpg",
+"accentColor": "#66cccc",
+"palette": [
+"#000000",
+"#333399",
+"#424153",
+"#ffffff",
+"#66cccc"
+],
+"durationSec": 4,
+"width": 1280,
+"height": 720,
+"fps": 30,
+"sizeBytes": 187144
+},
+{
+"id": "video-cars-jdm-01",
+"name": "Phim ngắn: JDM",
+"style": "cars-jdm",
+"styleLabel": "Xe / JDM & Đua Đêm",
+"file": "loop-cars-jdm.mp4",
+"thumbFile": "thumbs/cars-jdm/style-cars-jdm-01.jpg",
+"accentColor": "#fdadc7",
+"palette": [
+"#424153",
+"#fdadc7",
+"#663399",
+"#993399",
+"#000000"
+],
+"durationSec": 4,
+"width": 1280,
+"height": 720,
+"fps": 30,
+"sizeBytes": 303788
+},
+{
+"id": "video-cyberpunk-01",
+"name": "Phim ngắn: Cyberpunk",
+"style": "cyberpunk",
+"styleLabel": "Cyberpunk & Sci-Fi",
+"file": "loop-cyberpunk.mp4",
+"thumbFile": "thumbs/cyberpunk/style-cyberpunk-01.jpg",
+"accentColor": "#e7d8b1",
+"palette": [
+"#424153",
+"#999999",
+"#cccccc",
+"#e7d8b1",
+"#000000"
+],
+"durationSec": 4,
+"width": 1280,
+"height": 720,
+"fps": 30,
+"sizeBytes": 434580
+},
+{
+"id": "video-dark-01",
+"name": "Phim ngắn: Trầm",
+"style": "dark",
+"styleLabel": "Dark & Moody",
+"file": "loop-dark.mp4",
+"thumbFile": "thumbs/dark/style-dark-01.jpg",
+"accentColor": "#990000",
+"palette": [
+"#000000",
+"#663300",
+"#660000",
+"#990000",
+"#996633"
+],
+"durationSec": 4,
+"width": 1280,
+"height": 720,
+"fps": 30,
+"sizeBytes": 436993
+},
+{
+"id": "video-fantasy-01",
+"name": "Phim ngắn: Phép thuật",
+"style": "fantasy",
+"styleLabel": "Fantasy & Thế Giới Phép Thuật",
+"file": "loop-fantasy.mp4",
+"thumbFile": "thumbs/fantasy/style-fantasy-01.jpg",
+"accentColor": "#ea4c88",
+"palette": [
+"#424153",
+"#000000",
+"#663399",
+"#ea4c88",
+"#993399"
+],
+"durationSec": 4,
+"width": 1280,
+"height": 720,
+"fps": 30,
+"sizeBytes": 496900
+},
+{
+"id": "video-gothic-01",
+"name": "Phim ngắn: Thánh đường",
+"style": "gothic",
+"styleLabel": "Gothic & Thánh Đường",
+"file": "loop-gothic.mp4",
+"thumbFile": "thumbs/gothic/style-gothic-01.jpg",
+"accentColor": "#663300",
+"palette": [
+"#000000",
+"#424153",
+"#663300",
+"#996633",
+"#666600"
+],
+"durationSec": 4,
+"width": 1280,
+"height": 720,
+"fps": 30,
+"sizeBytes": 247589
+},
+{
+"id": "video-japanese-lofi-01",
+"name": "Phim ngắn: Phố Nhật",
+"style": "japanese-lofi",
+"styleLabel": "Nhật Bản & Lofi",
+"file": "loop-japanese-lofi.mp4",
+"thumbFile": "thumbs/japanese-lofi/style-japanese-lofi-01.jpg",
+"accentColor": "#660000",
+"palette": [
+"#000000",
+"#424153",
+"#663399",
+"#999999",
+"#660000"
+],
+"durationSec": 4,
+"width": 1280,
+"height": 720,
+"fps": 30,
+"sizeBytes": 235864
+},
+{
+"id": "video-space-cosmic-01",
+"name": "Phim ngắn: Vũ trụ",
+"style": "space-cosmic",
+"styleLabel": "Vũ Trụ & Nebula",
+"file": "loop-space-cosmic.mp4",
+"thumbFile": "thumbs/space-cosmic/style-space-cosmic-01.jpg",
+"accentColor": "#663300",
+"palette": [
+"#000000",
+"#424153",
+"#cc6633",
+"#996633",
+"#663300"
+],
+"durationSec": 4,
+"width": 1280,
+"height": 720,
+"fps": 30,
+"sizeBytes": 348784
+},
+{
+"id": "video-nature-landscape-01",
+"name": "Phim ngắn: Thiên nhiên",
+"style": "nature-landscape",
+"styleLabel": "Thiên Nhiên & Núi Rừng",
+"file": "loop-nature-landscape.mp4",
+"thumbFile": "thumbs/nature-landscape/style-nature-landscape-01.jpg",
+"accentColor": "#663300",
+"palette": [
+"#000000",
+"#424153",
+"#996633",
+"#663300",
+"#cc6633"
+],
+"durationSec": 4,
+"width": 1280,
+"height": 720,
+"fps": 30,
+"sizeBytes": 444057
+},
+{
+"id": "video-minimal-abstract-01",
+"name": "Phim ngắn: Tối giản",
+"style": "minimal-abstract",
+"styleLabel": "Tối Giản & Abstract 3D",
+"file": "loop-minimal-abstract.mp4",
+"thumbFile": "thumbs/minimal-abstract/style-minimal-abstract-01.jpg",
+"accentColor": "#abbcda",
+"palette": [
+"#000000",
+"#424153",
+"#abbcda",
+"#ffffff",
+"#999999"
+],
+"durationSec": 4,
+"width": 1280,
+"height": 720,
+"fps": 30,
+"sizeBytes": 31616
+}
+]
+}

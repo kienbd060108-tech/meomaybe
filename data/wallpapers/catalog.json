@@ -1,0 +1,4857 @@
+{
+"generatedAt": "2026-12-22T21:44:39.1215055Z",
+"styles": [
+{
+"id": "anime",
+"label": "Anime & Manga",
+"count": 24
+},
+{
+"id": "gothic",
+"label": "Gothic & Thánh Đường",
+"count": 24
+},
+{
+"id": "dark",
+"label": "Dark & Moody",
+"count": 24
+},
+{
+"id": "fantasy",
+"label": "Fantasy & Thế Giới Phép Thuật",
+"count": 24
+},
+{
+"id": "cyberpunk",
+"label": "Cyberpunk & Sci-Fi",
+"count": 24
+},
+{
+"id": "japanese-lofi",
+"label": "Nhật Bản & Lofi",
+"count": 24
+},
+{
+"id": "space-cosmic",
+"label": "Vũ Trụ & Nebula",
+"count": 24
+},
+{
+"id": "nature-landscape",
+"label": "Thiên Nhiên & Núi Rừng",
+"count": 24
+},
+{
+"id": "cars-jdm",
+"label": "Xe / JDM & Đua Đêm",
+"count": 24
+},
+{
+"id": "minimal-abstract",
+"label": "Tối Giản & Abstract 3D",
+"count": 24
+}
+],
+"items": [
+{
+"id": "style-anime-01",
+"name": "Khung cảnh anime 1",
+"style": "anime",
+"styleLabel": "Anime & Manga",
+"file": "styles/anime/style-anime-01.jpg",
+"thumbFile": "thumbs/anime/style-anime-01.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#333399",
+"#424153",
+"#ffffff",
+"#66cccc"
+],
+"accentColor": "#66cccc",
+"sourceUrl": "https://wallhaven.cc/w/gwde5e",
+"wallhavenId": "gwde5e"
+},
+{
+"id": "style-anime-02",
+"name": "Khung cảnh anime 2",
+"style": "anime",
+"styleLabel": "Anime & Manga",
+"file": "styles/anime/style-anime-02.jpg",
+"thumbFile": "thumbs/anime/style-anime-02.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#424153",
+"#000000",
+"#999999",
+"#663399",
+"#996633"
+],
+"accentColor": "#663399",
+"sourceUrl": "https://wallhaven.cc/w/gw12kl",
+"wallhavenId": "gw12kl"
+},
+{
+"id": "style-anime-03",
+"name": "Khung cảnh anime 3",
+"style": "anime",
+"styleLabel": "Anime & Manga",
+"file": "styles/anime/style-anime-03.jpg",
+"thumbFile": "thumbs/anime/style-anime-03.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#424153",
+"#000000",
+"#660000",
+"#cc3333",
+"#996633"
+],
+"accentColor": "#660000",
+"sourceUrl": "https://wallhaven.cc/w/6ll6l6",
+"wallhavenId": "6ll6l6"
+},
+{
+"id": "style-anime-04",
+"name": "Khung cảnh anime 4",
+"style": "anime",
+"styleLabel": "Anime & Manga",
+"file": "styles/anime/style-anime-04.jpg",
+"thumbFile": "thumbs/anime/style-anime-04.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#424153",
+"#999999",
+"#000000",
+"#abbcda",
+"#cccccc"
+],
+"accentColor": "#abbcda",
+"sourceUrl": "https://wallhaven.cc/w/zp5pwy",
+"wallhavenId": "zp5pwy"
+},
+{
+"id": "style-anime-05",
+"name": "Khung cảnh anime 5",
+"style": "anime",
+"styleLabel": "Anime & Manga",
+"file": "styles/anime/style-anime-05.jpg",
+"thumbFile": "thumbs/anime/style-anime-05.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#333399",
+"#abbcda",
+"#663399",
+"#000000",
+"#66cccc"
+],
+"accentColor": "#66cccc",
+"sourceUrl": "https://wallhaven.cc/w/ml2pzm",
+"wallhavenId": "ml2pzm"
+},
+{
+"id": "style-anime-06",
+"name": "Khung cảnh anime 6",
+"style": "anime",
+"styleLabel": "Anime & Manga",
+"file": "styles/anime/style-anime-06.jpg",
+"thumbFile": "thumbs/anime/style-anime-06.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#424153",
+"#333399",
+"#0066cc",
+"#000000",
+"#66cccc"
+],
+"accentColor": "#0066cc",
+"sourceUrl": "https://wallhaven.cc/w/og71gl",
+"wallhavenId": "og71gl"
+},
+{
+"id": "style-anime-07",
+"name": "Khung cảnh anime 7",
+"style": "anime",
+"styleLabel": "Anime & Manga",
+"file": "styles/anime/style-anime-07.jpg",
+"thumbFile": "thumbs/anime/style-anime-07.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#424153",
+"#000000",
+"#999999",
+"#663399",
+"#993399"
+],
+"accentColor": "#663399",
+"sourceUrl": "https://wallhaven.cc/w/mlzoy1",
+"wallhavenId": "mlzoy1"
+},
+{
+"id": "style-anime-08",
+"name": "Khung cảnh anime 8",
+"style": "anime",
+"styleLabel": "Anime & Manga",
+"file": "styles/anime/style-anime-08.jpg",
+"thumbFile": "thumbs/anime/style-anime-08.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#cc3333",
+"#424153",
+"#000000",
+"#660000",
+"#663300"
+],
+"accentColor": "#660000",
+"sourceUrl": "https://wallhaven.cc/w/3q6m6y",
+"wallhavenId": "3q6m6y"
+},
+{
+"id": "style-anime-09",
+"name": "Khung cảnh anime 9",
+"style": "anime",
+"styleLabel": "Anime & Manga",
+"file": "styles/anime/style-anime-09.jpg",
+"thumbFile": "thumbs/anime/style-anime-09.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#663300",
+"#996633",
+"#e7d8b1"
+],
+"accentColor": "#663300",
+"sourceUrl": "https://wallhaven.cc/w/e83mxl",
+"wallhavenId": "e83mxl"
+},
+{
+"id": "style-anime-10",
+"name": "Khung cảnh anime 10",
+"style": "anime",
+"styleLabel": "Anime & Manga",
+"file": "styles/anime/style-anime-10.jpg",
+"thumbFile": "thumbs/anime/style-anime-10.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#424153",
+"#663399",
+"#999999",
+"#333399",
+"#fdadc7"
+],
+"accentColor": "#fdadc7",
+"sourceUrl": "https://wallhaven.cc/w/yqkl97",
+"wallhavenId": "yqkl97"
+},
+{
+"id": "style-anime-11",
+"name": "Khung cảnh anime 11",
+"style": "anime",
+"styleLabel": "Anime & Manga",
+"file": "styles/anime/style-anime-11.jpg",
+"thumbFile": "thumbs/anime/style-anime-11.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#abbcda",
+"#cc3333",
+"#999999",
+"#660000"
+],
+"accentColor": "#660000",
+"sourceUrl": "https://wallhaven.cc/w/3qwqld",
+"wallhavenId": "3qwqld"
+},
+{
+"id": "style-anime-12",
+"name": "Khung cảnh anime 12",
+"style": "anime",
+"styleLabel": "Anime & Manga",
+"file": "styles/anime/style-anime-12.jpg",
+"thumbFile": "thumbs/anime/style-anime-12.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#999999",
+"#ffffff",
+"#cccccc"
+],
+"accentColor": "#424153",
+"sourceUrl": "https://wallhaven.cc/w/qrow67",
+"wallhavenId": "qrow67"
+},
+{
+"id": "style-anime-13",
+"name": "Khung cảnh anime 13",
+"style": "anime",
+"styleLabel": "Anime & Manga",
+"file": "styles/anime/style-anime-13.jpg",
+"thumbFile": "thumbs/anime/style-anime-13.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#999999",
+"#ffffff",
+"#fdadc7"
+],
+"accentColor": "#fdadc7",
+"sourceUrl": "https://wallhaven.cc/w/3q5k8y",
+"wallhavenId": "3q5k8y"
+},
+{
+"id": "style-anime-14",
+"name": "Khung cảnh anime 14",
+"style": "anime",
+"styleLabel": "Anime & Manga",
+"file": "styles/anime/style-anime-14.jpg",
+"thumbFile": "thumbs/anime/style-anime-14.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#990000",
+"#000000",
+"#660000",
+"#663300",
+"#996633"
+],
+"accentColor": "#990000",
+"sourceUrl": "https://wallhaven.cc/w/rqo8km",
+"wallhavenId": "rqo8km"
+},
+{
+"id": "style-anime-15",
+"name": "Khung cảnh anime 15",
+"style": "anime",
+"styleLabel": "Anime & Manga",
+"file": "styles/anime/style-anime-15.jpg",
+"thumbFile": "thumbs/anime/style-anime-15.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#333399",
+"#424153",
+"#000000",
+"#fdadc7",
+"#ea4c88"
+],
+"accentColor": "#fdadc7",
+"sourceUrl": "https://wallhaven.cc/w/1qr6mg",
+"wallhavenId": "1qr6mg"
+},
+{
+"id": "style-anime-16",
+"name": "Khung cảnh anime 16",
+"style": "anime",
+"styleLabel": "Anime & Manga",
+"file": "styles/anime/style-anime-16.jpg",
+"thumbFile": "thumbs/anime/style-anime-16.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#663300",
+"#996633",
+"#666600",
+"#999900"
+],
+"accentColor": "#999900",
+"sourceUrl": "https://wallhaven.cc/w/lyjvl2",
+"wallhavenId": "lyjvl2"
+},
+{
+"id": "style-anime-17",
+"name": "Khung cảnh anime 17",
+"style": "anime",
+"styleLabel": "Anime & Manga",
+"file": "styles/anime/style-anime-17.jpg",
+"thumbFile": "thumbs/anime/style-anime-17.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#ffffff",
+"#cccccc",
+"#000000",
+"#999999",
+"#424153"
+],
+"accentColor": "#424153",
+"sourceUrl": "https://wallhaven.cc/w/8g9wyy",
+"wallhavenId": "8g9wyy"
+},
+{
+"id": "style-anime-18",
+"name": "Khung cảnh anime 18",
+"style": "anime",
+"styleLabel": "Anime & Manga",
+"file": "styles/anime/style-anime-18.jpg",
+"thumbFile": "thumbs/anime/style-anime-18.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#ffffff",
+"#999999",
+"#cccccc"
+],
+"accentColor": "#424153",
+"sourceUrl": "https://wallhaven.cc/w/5yp939",
+"wallhavenId": "5yp939"
+},
+{
+"id": "style-anime-19",
+"name": "Khung cảnh anime 19",
+"style": "anime",
+"styleLabel": "Anime & Manga",
+"file": "styles/anime/style-anime-19.jpg",
+"thumbFile": "thumbs/anime/style-anime-19.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#424153",
+"#999999",
+"#e7d8b1",
+"#996633",
+"#cccccc"
+],
+"accentColor": "#996633",
+"sourceUrl": "https://wallhaven.cc/w/5y57x8",
+"wallhavenId": "5y57x8"
+},
+{
+"id": "style-anime-20",
+"name": "Khung cảnh anime 20",
+"style": "anime",
+"styleLabel": "Anime & Manga",
+"file": "styles/anime/style-anime-20.jpg",
+"thumbFile": "thumbs/anime/style-anime-20.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#660000",
+"#424153",
+"#ea4c88",
+"#cc0000"
+],
+"accentColor": "#cc0000",
+"sourceUrl": "https://wallhaven.cc/w/lydzk2",
+"wallhavenId": "lydzk2"
+},
+{
+"id": "style-anime-21",
+"name": "Khung cảnh anime 21",
+"style": "anime",
+"styleLabel": "Anime & Manga",
+"file": "styles/anime/style-anime-21.jpg",
+"thumbFile": "thumbs/anime/style-anime-21.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#996633",
+"#999999",
+"#663300"
+],
+"accentColor": "#663300",
+"sourceUrl": "https://wallhaven.cc/w/po7m99",
+"wallhavenId": "po7m99"
+},
+{
+"id": "style-anime-22",
+"name": "Khung cảnh anime 22",
+"style": "anime",
+"styleLabel": "Anime & Manga",
+"file": "styles/anime/style-anime-22.jpg",
+"thumbFile": "thumbs/anime/style-anime-22.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#663300",
+"#996633",
+"#cc3333"
+],
+"accentColor": "#663300",
+"sourceUrl": "https://wallhaven.cc/w/e8e9y8",
+"wallhavenId": "e8e9y8"
+},
+{
+"id": "style-anime-23",
+"name": "Khung cảnh anime 23",
+"style": "anime",
+"styleLabel": "Anime & Manga",
+"file": "styles/anime/style-anime-23.jpg",
+"thumbFile": "thumbs/anime/style-anime-23.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#660000",
+"#990000",
+"#cc0000",
+"#abbcda"
+],
+"accentColor": "#cc0000",
+"sourceUrl": "https://wallhaven.cc/w/1ql1jw",
+"wallhavenId": "1ql1jw"
+},
+{
+"id": "style-anime-24",
+"name": "Khung cảnh anime 24",
+"style": "anime",
+"styleLabel": "Anime & Manga",
+"file": "styles/anime/style-anime-24.jpg",
+"thumbFile": "thumbs/anime/style-anime-24.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#999999",
+"#424153",
+"#abbcda",
+"#cccccc",
+"#663399"
+],
+"accentColor": "#663399",
+"sourceUrl": "https://wallhaven.cc/w/w5x2yq",
+"wallhavenId": "w5x2yq"
+},
+{
+"id": "style-gothic-01",
+"name": "Thánh đường 1",
+"style": "gothic",
+"styleLabel": "Gothic & Thánh Đường",
+"file": "styles/gothic/style-gothic-01.jpg",
+"thumbFile": "thumbs/gothic/style-gothic-01.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#663300",
+"#996633",
+"#666600"
+],
+"accentColor": "#663300",
+"sourceUrl": "https://wallhaven.cc/w/xew6xd",
+"wallhavenId": "xew6xd"
+},
+{
+"id": "style-gothic-02",
+"name": "Thánh đường 2",
+"style": "gothic",
+"styleLabel": "Gothic & Thánh Đường",
+"file": "styles/gothic/style-gothic-02.jpg",
+"thumbFile": "thumbs/gothic/style-gothic-02.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#999999",
+"#cccccc",
+"#ffffff"
+],
+"accentColor": "#424153",
+"sourceUrl": "https://wallhaven.cc/w/zpqr1w",
+"wallhavenId": "zpqr1w"
+},
+{
+"id": "style-gothic-03",
+"name": "Thánh đường 3",
+"style": "gothic",
+"styleLabel": "Gothic & Thánh Đường",
+"file": "styles/gothic/style-gothic-03.jpg",
+"thumbFile": "thumbs/gothic/style-gothic-03.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#999999",
+"#cccccc",
+"#abbcda"
+],
+"accentColor": "#abbcda",
+"sourceUrl": "https://wallhaven.cc/w/zpvqyj",
+"wallhavenId": "zpvqyj"
+},
+{
+"id": "style-gothic-04",
+"name": "Thánh đường 4",
+"style": "gothic",
+"styleLabel": "Gothic & Thánh Đường",
+"file": "styles/gothic/style-gothic-04.jpg",
+"thumbFile": "thumbs/gothic/style-gothic-04.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#999999",
+"#660000",
+"#ffff00"
+],
+"accentColor": "#ffff00",
+"sourceUrl": "https://wallhaven.cc/w/xewljv",
+"wallhavenId": "xewljv"
+},
+{
+"id": "style-gothic-05",
+"name": "Thánh đường 5",
+"style": "gothic",
+"styleLabel": "Gothic & Thánh Đường",
+"file": "styles/gothic/style-gothic-05.jpg",
+"thumbFile": "thumbs/gothic/style-gothic-05.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#663300",
+"#996633",
+"#660000"
+],
+"accentColor": "#663300",
+"sourceUrl": "https://wallhaven.cc/w/ml292m",
+"wallhavenId": "ml292m"
+},
+{
+"id": "style-gothic-06",
+"name": "Thánh đường 6",
+"style": "gothic",
+"styleLabel": "Gothic & Thánh Đường",
+"file": "styles/gothic/style-gothic-06.jpg",
+"thumbFile": "thumbs/gothic/style-gothic-06.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#999999",
+"#cccccc",
+"#abbcda"
+],
+"accentColor": "#abbcda",
+"sourceUrl": "https://wallhaven.cc/w/zp2zjy",
+"wallhavenId": "zp2zjy"
+},
+{
+"id": "style-gothic-07",
+"name": "Thánh đường 7",
+"style": "gothic",
+"styleLabel": "Gothic & Thánh Đường",
+"file": "styles/gothic/style-gothic-07.jpg",
+"thumbFile": "thumbs/gothic/style-gothic-07.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#999999",
+"#cccccc",
+"#ffffff"
+],
+"accentColor": "#424153",
+"sourceUrl": "https://wallhaven.cc/w/powxrp",
+"wallhavenId": "powxrp"
+},
+{
+"id": "style-gothic-08",
+"name": "Thánh đường 8",
+"style": "gothic",
+"styleLabel": "Gothic & Thánh Đường",
+"file": "styles/gothic/style-gothic-08.jpg",
+"thumbFile": "thumbs/gothic/style-gothic-08.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#424153",
+"#000000",
+"#999999",
+"#cccccc",
+"#abbcda"
+],
+"accentColor": "#abbcda",
+"sourceUrl": "https://wallhaven.cc/w/jeyo1m",
+"wallhavenId": "jeyo1m"
+},
+{
+"id": "style-gothic-09",
+"name": "Thánh đường 9",
+"style": "gothic",
+"styleLabel": "Gothic & Thánh Đường",
+"file": "styles/gothic/style-gothic-09.jpg",
+"thumbFile": "thumbs/gothic/style-gothic-09.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#999999",
+"#996633",
+"#cccccc"
+],
+"accentColor": "#996633",
+"sourceUrl": "https://wallhaven.cc/w/7jmx63",
+"wallhavenId": "7jmx63"
+},
+{
+"id": "style-gothic-10",
+"name": "Thánh đường 10",
+"style": "gothic",
+"styleLabel": "Gothic & Thánh Đường",
+"file": "styles/gothic/style-gothic-10.jpg",
+"thumbFile": "thumbs/gothic/style-gothic-10.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#999999",
+"#424153",
+"#000000",
+"#cccccc",
+"#996633"
+],
+"accentColor": "#996633",
+"sourceUrl": "https://wallhaven.cc/w/mloml9",
+"wallhavenId": "mloml9"
+},
+{
+"id": "style-gothic-11",
+"name": "Thánh đường 11",
+"style": "gothic",
+"styleLabel": "Gothic & Thánh Đường",
+"file": "styles/gothic/style-gothic-11.jpg",
+"thumbFile": "thumbs/gothic/style-gothic-11.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#999999",
+"#cccccc",
+"#abbcda"
+],
+"accentColor": "#abbcda",
+"sourceUrl": "https://wallhaven.cc/w/e8r3qo",
+"wallhavenId": "e8r3qo"
+},
+{
+"id": "style-gothic-12",
+"name": "Thánh đường 12",
+"style": "gothic",
+"styleLabel": "Gothic & Thánh Đường",
+"file": "styles/gothic/style-gothic-12.jpg",
+"thumbFile": "thumbs/gothic/style-gothic-12.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#cccccc",
+"#999999",
+"#424153",
+"#000000",
+"#abbcda"
+],
+"accentColor": "#abbcda",
+"sourceUrl": "https://wallhaven.cc/w/5y3pd8",
+"wallhavenId": "5y3pd8"
+},
+{
+"id": "style-gothic-13",
+"name": "Thánh đường 13",
+"style": "gothic",
+"styleLabel": "Gothic & Thánh Đường",
+"file": "styles/gothic/style-gothic-13.jpg",
+"thumbFile": "thumbs/gothic/style-gothic-13.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#ffffff",
+"#999999",
+"#424153",
+"#cccccc"
+],
+"accentColor": "#424153",
+"sourceUrl": "https://wallhaven.cc/w/mlrdwk",
+"wallhavenId": "mlrdwk"
+},
+{
+"id": "style-gothic-14",
+"name": "Thánh đường 14",
+"style": "gothic",
+"styleLabel": "Gothic & Thánh Đường",
+"file": "styles/gothic/style-gothic-14.jpg",
+"thumbFile": "thumbs/gothic/style-gothic-14.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#cccccc",
+"#999999",
+"#424153",
+"#000000",
+"#abbcda"
+],
+"accentColor": "#abbcda",
+"sourceUrl": "https://wallhaven.cc/w/d8vrom",
+"wallhavenId": "d8vrom"
+},
+{
+"id": "style-gothic-15",
+"name": "Thánh đường 15",
+"style": "gothic",
+"styleLabel": "Gothic & Thánh Đường",
+"file": "styles/gothic/style-gothic-15.jpg",
+"thumbFile": "thumbs/gothic/style-gothic-15.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#999999",
+"#cccccc",
+"#ffffff"
+],
+"accentColor": "#424153",
+"sourceUrl": "https://wallhaven.cc/w/zp2m5g",
+"wallhavenId": "zp2m5g"
+},
+{
+"id": "style-gothic-16",
+"name": "Thánh đường 16",
+"style": "gothic",
+"styleLabel": "Gothic & Thánh Đường",
+"file": "styles/gothic/style-gothic-16.jpg",
+"thumbFile": "thumbs/gothic/style-gothic-16.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#990000",
+"#660000",
+"#cc3333",
+"#cc0000"
+],
+"accentColor": "#cc0000",
+"sourceUrl": "https://wallhaven.cc/w/e82v1l",
+"wallhavenId": "e82v1l"
+},
+{
+"id": "style-gothic-17",
+"name": "Thánh đường 17",
+"style": "gothic",
+"styleLabel": "Gothic & Thánh Đường",
+"file": "styles/gothic/style-gothic-17.jpg",
+"thumbFile": "thumbs/gothic/style-gothic-17.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#663300",
+"#660000",
+"#996633"
+],
+"accentColor": "#663300",
+"sourceUrl": "https://wallhaven.cc/w/jedg2w",
+"wallhavenId": "jedg2w"
+},
+{
+"id": "style-gothic-18",
+"name": "Thánh đường 18",
+"style": "gothic",
+"styleLabel": "Gothic & Thánh Đường",
+"file": "styles/gothic/style-gothic-18.jpg",
+"thumbFile": "thumbs/gothic/style-gothic-18.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#999999",
+"#cccccc",
+"#ffffff"
+],
+"accentColor": "#424153",
+"sourceUrl": "https://wallhaven.cc/w/1ql3r3",
+"wallhavenId": "1ql3r3"
+},
+{
+"id": "style-gothic-19",
+"name": "Thánh đường 19",
+"style": "gothic",
+"styleLabel": "Gothic & Thánh Đường",
+"file": "styles/gothic/style-gothic-19.jpg",
+"thumbFile": "thumbs/gothic/style-gothic-19.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#999999",
+"#cccccc",
+"#ffffff"
+],
+"accentColor": "#424153",
+"sourceUrl": "https://wallhaven.cc/w/powvzm",
+"wallhavenId": "powvzm"
+},
+{
+"id": "style-gothic-20",
+"name": "Thánh đường 20",
+"style": "gothic",
+"styleLabel": "Gothic & Thánh Đường",
+"file": "styles/gothic/style-gothic-20.jpg",
+"thumbFile": "thumbs/gothic/style-gothic-20.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#999999",
+"#cccccc",
+"#ffffff"
+],
+"accentColor": "#424153",
+"sourceUrl": "https://wallhaven.cc/w/21dwvg",
+"wallhavenId": "21dwvg"
+},
+{
+"id": "style-gothic-21",
+"name": "Thánh đường 21",
+"style": "gothic",
+"styleLabel": "Gothic & Thánh Đường",
+"file": "styles/gothic/style-gothic-21.jpg",
+"thumbFile": "thumbs/gothic/style-gothic-21.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#999999",
+"#abbcda",
+"#cccccc"
+],
+"accentColor": "#abbcda",
+"sourceUrl": "https://wallhaven.cc/w/9o92yd",
+"wallhavenId": "9o92yd"
+},
+{
+"id": "style-gothic-22",
+"name": "Thánh đường 22",
+"style": "gothic",
+"styleLabel": "Gothic & Thánh Đường",
+"file": "styles/gothic/style-gothic-22.jpg",
+"thumbFile": "thumbs/gothic/style-gothic-22.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#424153",
+"#cccccc",
+"#ffffff",
+"#abbcda",
+"#996633"
+],
+"accentColor": "#996633",
+"sourceUrl": "https://wallhaven.cc/w/21ogeg",
+"wallhavenId": "21ogeg"
+},
+{
+"id": "style-gothic-23",
+"name": "Thánh đường 23",
+"style": "gothic",
+"styleLabel": "Gothic & Thánh Đường",
+"file": "styles/gothic/style-gothic-23.jpg",
+"thumbFile": "thumbs/gothic/style-gothic-23.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#999999",
+"#cccccc",
+"#663399"
+],
+"accentColor": "#663399",
+"sourceUrl": "https://wallhaven.cc/w/qr5mqd",
+"wallhavenId": "qr5mqd"
+},
+{
+"id": "style-gothic-24",
+"name": "Thánh đường 24",
+"style": "gothic",
+"styleLabel": "Gothic & Thánh Đường",
+"file": "styles/gothic/style-gothic-24.jpg",
+"thumbFile": "thumbs/gothic/style-gothic-24.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#999999",
+"#ffffff",
+"#cccccc"
+],
+"accentColor": "#424153",
+"sourceUrl": "https://wallhaven.cc/w/qrjgjl",
+"wallhavenId": "qrjgjl"
+},
+{
+"id": "style-dark-01",
+"name": "Tối trầm 1",
+"style": "dark",
+"styleLabel": "Dark & Moody",
+"file": "styles/dark/style-dark-01.jpg",
+"thumbFile": "thumbs/dark/style-dark-01.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#663300",
+"#660000",
+"#990000",
+"#996633"
+],
+"accentColor": "#990000",
+"sourceUrl": "https://wallhaven.cc/w/e8vmkl",
+"wallhavenId": "e8vmkl"
+},
+{
+"id": "style-dark-02",
+"name": "Tối trầm 2",
+"style": "dark",
+"styleLabel": "Dark & Moody",
+"file": "styles/dark/style-dark-02.jpg",
+"thumbFile": "thumbs/dark/style-dark-02.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#424153",
+"#000000",
+"#999999",
+"#cccccc",
+"#996633"
+],
+"accentColor": "#996633",
+"sourceUrl": "https://wallhaven.cc/w/zpzjlj",
+"wallhavenId": "zpzjlj"
+},
+{
+"id": "style-dark-03",
+"name": "Tối trầm 3",
+"style": "dark",
+"styleLabel": "Dark & Moody",
+"file": "styles/dark/style-dark-03.jpg",
+"thumbFile": "thumbs/dark/style-dark-03.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#660000",
+"#ffffff",
+"#663300",
+"#424153"
+],
+"accentColor": "#660000",
+"sourceUrl": "https://wallhaven.cc/w/e89l7k",
+"wallhavenId": "e89l7k"
+},
+{
+"id": "style-dark-04",
+"name": "Tối trầm 4",
+"style": "dark",
+"styleLabel": "Dark & Moody",
+"file": "styles/dark/style-dark-04.jpg",
+"thumbFile": "thumbs/dark/style-dark-04.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#cc3333",
+"#424153",
+"#660000",
+"#996633",
+"#000000"
+],
+"accentColor": "#660000",
+"sourceUrl": "https://wallhaven.cc/w/ly21gl",
+"wallhavenId": "ly21gl"
+},
+{
+"id": "style-dark-05",
+"name": "Tối trầm 5",
+"style": "dark",
+"styleLabel": "Dark & Moody",
+"file": "styles/dark/style-dark-05.jpg",
+"thumbFile": "thumbs/dark/style-dark-05.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#cc3333",
+"#424153",
+"#660000",
+"#996633",
+"#000000"
+],
+"accentColor": "#660000",
+"sourceUrl": "https://wallhaven.cc/w/gwd5ee",
+"wallhavenId": "gwd5ee"
+},
+{
+"id": "style-dark-06",
+"name": "Tối trầm 6",
+"style": "dark",
+"styleLabel": "Dark & Moody",
+"file": "styles/dark/style-dark-06.jpg",
+"thumbFile": "thumbs/dark/style-dark-06.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#999999",
+"#abbcda",
+"#424153",
+"#66cccc",
+"#000000"
+],
+"accentColor": "#66cccc",
+"sourceUrl": "https://wallhaven.cc/w/7jxgpo",
+"wallhavenId": "7jxgpo"
+},
+{
+"id": "style-dark-07",
+"name": "Tối trầm 7",
+"style": "dark",
+"styleLabel": "Dark & Moody",
+"file": "styles/dark/style-dark-07.jpg",
+"thumbFile": "thumbs/dark/style-dark-07.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#660000",
+"#990000",
+"#cc0000",
+"#cc3333"
+],
+"accentColor": "#cc0000",
+"sourceUrl": "https://wallhaven.cc/w/mlye38",
+"wallhavenId": "mlye38"
+},
+{
+"id": "style-dark-08",
+"name": "Tối trầm 8",
+"style": "dark",
+"styleLabel": "Dark & Moody",
+"file": "styles/dark/style-dark-08.jpg",
+"thumbFile": "thumbs/dark/style-dark-08.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#cc0000",
+"#660000",
+"#990000",
+"#999999"
+],
+"accentColor": "#cc0000",
+"sourceUrl": "https://wallhaven.cc/w/gwmxp3",
+"wallhavenId": "gwmxp3"
+},
+{
+"id": "style-dark-09",
+"name": "Tối trầm 9",
+"style": "dark",
+"styleLabel": "Dark & Moody",
+"file": "styles/dark/style-dark-09.jpg",
+"thumbFile": "thumbs/dark/style-dark-09.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#333399",
+"#cc0000",
+"#ffffff"
+],
+"accentColor": "#cc0000",
+"sourceUrl": "https://wallhaven.cc/w/vpyg25",
+"wallhavenId": "vpyg25"
+},
+{
+"id": "style-dark-10",
+"name": "Tối trầm 10",
+"style": "dark",
+"styleLabel": "Dark & Moody",
+"file": "styles/dark/style-dark-10.jpg",
+"thumbFile": "thumbs/dark/style-dark-10.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#660000",
+"#990000",
+"#cc0000",
+"#cc3333"
+],
+"accentColor": "#cc0000",
+"sourceUrl": "https://wallhaven.cc/w/3qw6m6",
+"wallhavenId": "3qw6m6"
+},
+{
+"id": "style-dark-11",
+"name": "Tối trầm 11",
+"style": "dark",
+"styleLabel": "Dark & Moody",
+"file": "styles/dark/style-dark-11.jpg",
+"thumbFile": "thumbs/dark/style-dark-11.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#ffffff",
+"#424153",
+"#999999",
+"#cccccc"
+],
+"accentColor": "#424153",
+"sourceUrl": "https://wallhaven.cc/w/xezlxz",
+"wallhavenId": "xezlxz"
+},
+{
+"id": "style-dark-12",
+"name": "Tối trầm 12",
+"style": "dark",
+"styleLabel": "Dark & Moody",
+"file": "styles/dark/style-dark-12.jpg",
+"thumbFile": "thumbs/dark/style-dark-12.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#660000",
+"#663300",
+"#cc6633",
+"#996633"
+],
+"accentColor": "#660000",
+"sourceUrl": "https://wallhaven.cc/w/w5djjp",
+"wallhavenId": "w5djjp"
+},
+{
+"id": "style-dark-13",
+"name": "Tối trầm 13",
+"style": "dark",
+"styleLabel": "Dark & Moody",
+"file": "styles/dark/style-dark-13.jpg",
+"thumbFile": "thumbs/dark/style-dark-13.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#663300",
+"#660000",
+"#cc3333",
+"#424153"
+],
+"accentColor": "#663300",
+"sourceUrl": "https://wallhaven.cc/w/zp552w",
+"wallhavenId": "zp552w"
+},
+{
+"id": "style-dark-14",
+"name": "Tối trầm 14",
+"style": "dark",
+"styleLabel": "Dark & Moody",
+"file": "styles/dark/style-dark-14.jpg",
+"thumbFile": "thumbs/dark/style-dark-14.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#660000",
+"#ffff00",
+"#abbcda",
+"#424153"
+],
+"accentColor": "#ffff00",
+"sourceUrl": "https://wallhaven.cc/w/xewekv",
+"wallhavenId": "xewekv"
+},
+{
+"id": "style-dark-15",
+"name": "Tối trầm 15",
+"style": "dark",
+"styleLabel": "Dark & Moody",
+"file": "styles/dark/style-dark-15.jpg",
+"thumbFile": "thumbs/dark/style-dark-15.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#999999",
+"#cccccc",
+"#663300"
+],
+"accentColor": "#663300",
+"sourceUrl": "https://wallhaven.cc/w/21d13g",
+"wallhavenId": "21d13g"
+},
+{
+"id": "style-dark-16",
+"name": "Tối trầm 16",
+"style": "dark",
+"styleLabel": "Dark & Moody",
+"file": "styles/dark/style-dark-16.jpg",
+"thumbFile": "thumbs/dark/style-dark-16.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#660000",
+"#ffff00",
+"#abbcda",
+"#424153"
+],
+"accentColor": "#ffff00",
+"sourceUrl": "https://wallhaven.cc/w/e8r8vk",
+"wallhavenId": "e8r8vk"
+},
+{
+"id": "style-dark-17",
+"name": "Tối trầm 17",
+"style": "dark",
+"styleLabel": "Dark & Moody",
+"file": "styles/dark/style-dark-17.jpg",
+"thumbFile": "thumbs/dark/style-dark-17.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#424153",
+"#999999",
+"#cccccc",
+"#000000",
+"#ffffff"
+],
+"accentColor": "#424153",
+"sourceUrl": "https://wallhaven.cc/w/5yzxo9",
+"wallhavenId": "5yzxo9"
+},
+{
+"id": "style-dark-18",
+"name": "Tối trầm 18",
+"style": "dark",
+"styleLabel": "Dark & Moody",
+"file": "styles/dark/style-dark-18.jpg",
+"thumbFile": "thumbs/dark/style-dark-18.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#660000",
+"#663399",
+"#333399"
+],
+"accentColor": "#660000",
+"sourceUrl": "https://wallhaven.cc/w/jew8gm",
+"wallhavenId": "jew8gm"
+},
+{
+"id": "style-dark-19",
+"name": "Tối trầm 19",
+"style": "dark",
+"styleLabel": "Dark & Moody",
+"file": "styles/dark/style-dark-19.jpg",
+"thumbFile": "thumbs/dark/style-dark-19.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#660000",
+"#990000",
+"#cc0000",
+"#cc3333"
+],
+"accentColor": "#cc0000",
+"sourceUrl": "https://wallhaven.cc/w/6lw8gq",
+"wallhavenId": "6lw8gq"
+},
+{
+"id": "style-dark-20",
+"name": "Tối trầm 20",
+"style": "dark",
+"styleLabel": "Dark & Moody",
+"file": "styles/dark/style-dark-20.jpg",
+"thumbFile": "thumbs/dark/style-dark-20.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#0099cc",
+"#66cccc",
+"#424153",
+"#ffffff",
+"#abbcda"
+],
+"accentColor": "#0099cc",
+"sourceUrl": "https://wallhaven.cc/w/1qx6k9",
+"wallhavenId": "1qx6k9"
+},
+{
+"id": "style-dark-21",
+"name": "Tối trầm 21",
+"style": "dark",
+"styleLabel": "Dark & Moody",
+"file": "styles/dark/style-dark-21.jpg",
+"thumbFile": "thumbs/dark/style-dark-21.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#663300",
+"#996633",
+"#424153",
+"#999999",
+"#000000"
+],
+"accentColor": "#663300",
+"sourceUrl": "https://wallhaven.cc/w/lyz3j2",
+"wallhavenId": "lyz3j2"
+},
+{
+"id": "style-dark-22",
+"name": "Tối trầm 22",
+"style": "dark",
+"styleLabel": "Dark & Moody",
+"file": "styles/dark/style-dark-22.jpg",
+"thumbFile": "thumbs/dark/style-dark-22.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#999999",
+"#660000",
+"#990000"
+],
+"accentColor": "#990000",
+"sourceUrl": "https://wallhaven.cc/w/w537lr",
+"wallhavenId": "w537lr"
+},
+{
+"id": "style-dark-23",
+"name": "Tối trầm 23",
+"style": "dark",
+"styleLabel": "Dark & Moody",
+"file": "styles/dark/style-dark-23.jpg",
+"thumbFile": "thumbs/dark/style-dark-23.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#ffffff",
+"#000000",
+"#424153",
+"#999999",
+"#cccccc"
+],
+"accentColor": "#424153",
+"sourceUrl": "https://wallhaven.cc/w/rqeyvw",
+"wallhavenId": "rqeyvw"
+},
+{
+"id": "style-dark-24",
+"name": "Tối trầm 24",
+"style": "dark",
+"styleLabel": "Dark & Moody",
+"file": "styles/dark/style-dark-24.jpg",
+"thumbFile": "thumbs/dark/style-dark-24.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#660000",
+"#990000",
+"#424153",
+"#cc3333"
+],
+"accentColor": "#990000",
+"sourceUrl": "https://wallhaven.cc/w/lyjwv2",
+"wallhavenId": "lyjwv2"
+},
+{
+"id": "style-fantasy-01",
+"name": "Xứ phép thuật 1",
+"style": "fantasy",
+"styleLabel": "Fantasy & Thế Giới Phép Thuật",
+"file": "styles/fantasy/style-fantasy-01.jpg",
+"thumbFile": "thumbs/fantasy/style-fantasy-01.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#424153",
+"#000000",
+"#663399",
+"#ea4c88",
+"#993399"
+],
+"accentColor": "#ea4c88",
+"sourceUrl": "https://wallhaven.cc/w/k81776",
+"wallhavenId": "k81776"
+},
+{
+"id": "style-fantasy-02",
+"name": "Xứ phép thuật 2",
+"style": "fantasy",
+"styleLabel": "Fantasy & Thế Giới Phép Thuật",
+"file": "styles/fantasy/style-fantasy-02.jpg",
+"thumbFile": "thumbs/fantasy/style-fantasy-02.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#424153",
+"#e7d8b1",
+"#333399",
+"#996633",
+"#cccccc"
+],
+"accentColor": "#333399",
+"sourceUrl": "https://wallhaven.cc/w/3q3j6y",
+"wallhavenId": "3q3j6y"
+},
+{
+"id": "style-fantasy-03",
+"name": "Xứ phép thuật 3",
+"style": "fantasy",
+"styleLabel": "Fantasy & Thế Giới Phép Thuật",
+"file": "styles/fantasy/style-fantasy-03.jpg",
+"thumbFile": "thumbs/fantasy/style-fantasy-03.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#333399",
+"#999999",
+"#cccccc",
+"#ffffff",
+"#424153"
+],
+"accentColor": "#333399",
+"sourceUrl": "https://wallhaven.cc/w/gwdyl7",
+"wallhavenId": "gwdyl7"
+},
+{
+"id": "style-fantasy-04",
+"name": "Xứ phép thuật 4",
+"style": "fantasy",
+"styleLabel": "Fantasy & Thế Giới Phép Thuật",
+"file": "styles/fantasy/style-fantasy-04.jpg",
+"thumbFile": "thumbs/fantasy/style-fantasy-04.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#424153",
+"#999999",
+"#000000",
+"#663399",
+"#996633"
+],
+"accentColor": "#663399",
+"sourceUrl": "https://wallhaven.cc/w/8gejoo",
+"wallhavenId": "8gejoo"
+},
+{
+"id": "style-fantasy-05",
+"name": "Xứ phép thuật 5",
+"style": "fantasy",
+"styleLabel": "Fantasy & Thế Giới Phép Thuật",
+"file": "styles/fantasy/style-fantasy-05.jpg",
+"thumbFile": "thumbs/fantasy/style-fantasy-05.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#424153",
+"#333399",
+"#0066cc",
+"#000000",
+"#cc6633"
+],
+"accentColor": "#0066cc",
+"sourceUrl": "https://wallhaven.cc/w/1qdmj3",
+"wallhavenId": "1qdmj3"
+},
+{
+"id": "style-fantasy-06",
+"name": "Xứ phép thuật 6",
+"style": "fantasy",
+"styleLabel": "Fantasy & Thế Giới Phép Thuật",
+"file": "styles/fantasy/style-fantasy-06.jpg",
+"thumbFile": "thumbs/fantasy/style-fantasy-06.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#424153",
+"#000000",
+"#999999",
+"#663300",
+"#996633"
+],
+"accentColor": "#663300",
+"sourceUrl": "https://wallhaven.cc/w/d8vrwm",
+"wallhavenId": "d8vrwm"
+},
+{
+"id": "style-fantasy-07",
+"name": "Xứ phép thuật 7",
+"style": "fantasy",
+"styleLabel": "Fantasy & Thế Giới Phép Thuật",
+"file": "styles/fantasy/style-fantasy-07.jpg",
+"thumbFile": "thumbs/fantasy/style-fantasy-07.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#424153",
+"#cccccc",
+"#66cccc",
+"#abbcda",
+"#999999"
+],
+"accentColor": "#66cccc",
+"sourceUrl": "https://wallhaven.cc/w/qrg83r",
+"wallhavenId": "qrg83r"
+},
+{
+"id": "style-fantasy-08",
+"name": "Xứ phép thuật 8",
+"style": "fantasy",
+"styleLabel": "Fantasy & Thế Giới Phép Thuật",
+"file": "styles/fantasy/style-fantasy-08.jpg",
+"thumbFile": "thumbs/fantasy/style-fantasy-08.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#424153",
+"#000000",
+"#333399",
+"#999999",
+"#996633"
+],
+"accentColor": "#333399",
+"sourceUrl": "https://wallhaven.cc/w/vpz2kp",
+"wallhavenId": "vpz2kp"
+},
+{
+"id": "style-fantasy-09",
+"name": "Xứ phép thuật 9",
+"style": "fantasy",
+"styleLabel": "Fantasy & Thế Giới Phép Thuật",
+"file": "styles/fantasy/style-fantasy-09.jpg",
+"thumbFile": "thumbs/fantasy/style-fantasy-09.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#424153",
+"#000000",
+"#336600",
+"#996633",
+"#663300"
+],
+"accentColor": "#336600",
+"sourceUrl": "https://wallhaven.cc/w/7jl58o",
+"wallhavenId": "7jl58o"
+},
+{
+"id": "style-fantasy-10",
+"name": "Xứ phép thuật 10",
+"style": "fantasy",
+"styleLabel": "Fantasy & Thế Giới Phép Thuật",
+"file": "styles/fantasy/style-fantasy-10.jpg",
+"thumbFile": "thumbs/fantasy/style-fantasy-10.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#663399",
+"#424153",
+"#999999",
+"#abbcda"
+],
+"accentColor": "#663399",
+"sourceUrl": "https://wallhaven.cc/w/jevegp",
+"wallhavenId": "jevegp"
+},
+{
+"id": "style-fantasy-11",
+"name": "Xứ phép thuật 11",
+"style": "fantasy",
+"styleLabel": "Fantasy & Thế Giới Phép Thuật",
+"file": "styles/fantasy/style-fantasy-11.jpg",
+"thumbFile": "thumbs/fantasy/style-fantasy-11.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#0099cc",
+"#996633",
+"#999999"
+],
+"accentColor": "#0099cc",
+"sourceUrl": "https://wallhaven.cc/w/jelye5",
+"wallhavenId": "jelye5"
+},
+{
+"id": "style-fantasy-12",
+"name": "Xứ phép thuật 12",
+"style": "fantasy",
+"styleLabel": "Fantasy & Thế Giới Phép Thuật",
+"file": "styles/fantasy/style-fantasy-12.jpg",
+"thumbFile": "thumbs/fantasy/style-fantasy-12.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#424153",
+"#000000",
+"#996633",
+"#999999",
+"#663300"
+],
+"accentColor": "#663300",
+"sourceUrl": "https://wallhaven.cc/w/jerrjy",
+"wallhavenId": "jerrjy"
+},
+{
+"id": "style-fantasy-13",
+"name": "Xứ phép thuật 13",
+"style": "fantasy",
+"styleLabel": "Fantasy & Thế Giới Phép Thuật",
+"file": "styles/fantasy/style-fantasy-13.jpg",
+"thumbFile": "thumbs/fantasy/style-fantasy-13.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#424153",
+"#000000",
+"#663300",
+"#996633",
+"#999999"
+],
+"accentColor": "#663300",
+"sourceUrl": "https://wallhaven.cc/w/mlykjm",
+"wallhavenId": "mlykjm"
+},
+{
+"id": "style-fantasy-14",
+"name": "Xứ phép thuật 14",
+"style": "fantasy",
+"styleLabel": "Fantasy & Thế Giới Phép Thuật",
+"file": "styles/fantasy/style-fantasy-14.jpg",
+"thumbFile": "thumbs/fantasy/style-fantasy-14.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#999999",
+"#996633",
+"#663300"
+],
+"accentColor": "#663300",
+"sourceUrl": "https://wallhaven.cc/w/gwm1d7",
+"wallhavenId": "gwm1d7"
+},
+{
+"id": "style-fantasy-15",
+"name": "Xứ phép thuật 15",
+"style": "fantasy",
+"styleLabel": "Fantasy & Thế Giới Phép Thuật",
+"file": "styles/fantasy/style-fantasy-15.jpg",
+"thumbFile": "thumbs/fantasy/style-fantasy-15.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#66cccc",
+"#424153",
+"#abbcda",
+"#333399"
+],
+"accentColor": "#66cccc",
+"sourceUrl": "https://wallhaven.cc/w/jedwzp",
+"wallhavenId": "jedwzp"
+},
+{
+"id": "style-fantasy-16",
+"name": "Xứ phép thuật 16",
+"style": "fantasy",
+"styleLabel": "Fantasy & Thế Giới Phép Thuật",
+"file": "styles/fantasy/style-fantasy-16.jpg",
+"thumbFile": "thumbs/fantasy/style-fantasy-16.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#424153",
+"#000000",
+"#333399",
+"#999999",
+"#663399"
+],
+"accentColor": "#333399",
+"sourceUrl": "https://wallhaven.cc/w/2166jg",
+"wallhavenId": "2166jg"
+},
+{
+"id": "style-fantasy-17",
+"name": "Xứ phép thuật 17",
+"style": "fantasy",
+"styleLabel": "Fantasy & Thế Giới Phép Thuật",
+"file": "styles/fantasy/style-fantasy-17.jpg",
+"thumbFile": "thumbs/fantasy/style-fantasy-17.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#ffffff",
+"#66cccc",
+"#abbcda",
+"#0099cc",
+"#424153"
+],
+"accentColor": "#0099cc",
+"sourceUrl": "https://wallhaven.cc/w/w5lr6x",
+"wallhavenId": "w5lr6x"
+},
+{
+"id": "style-fantasy-18",
+"name": "Xứ phép thuật 18",
+"style": "fantasy",
+"styleLabel": "Fantasy & Thế Giới Phép Thuật",
+"file": "styles/fantasy/style-fantasy-18.jpg",
+"thumbFile": "thumbs/fantasy/style-fantasy-18.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#424153",
+"#999999",
+"#abbcda",
+"#66cccc",
+"#333399"
+],
+"accentColor": "#66cccc",
+"sourceUrl": "https://wallhaven.cc/w/vpo5x3",
+"wallhavenId": "vpo5x3"
+},
+{
+"id": "style-fantasy-19",
+"name": "Xứ phép thuật 19",
+"style": "fantasy",
+"styleLabel": "Fantasy & Thế Giới Phép Thuật",
+"file": "styles/fantasy/style-fantasy-19.jpg",
+"thumbFile": "thumbs/fantasy/style-fantasy-19.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#996633",
+"#663300",
+"#e7d8b1",
+"#424153"
+],
+"accentColor": "#663300",
+"sourceUrl": "https://wallhaven.cc/w/6ly77w",
+"wallhavenId": "6ly77w"
+},
+{
+"id": "style-fantasy-20",
+"name": "Xứ phép thuật 20",
+"style": "fantasy",
+"styleLabel": "Fantasy & Thế Giới Phép Thuật",
+"file": "styles/fantasy/style-fantasy-20.jpg",
+"thumbFile": "thumbs/fantasy/style-fantasy-20.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#999999",
+"#e7d8b1",
+"#424153",
+"#cccccc",
+"#996633"
+],
+"accentColor": "#996633",
+"sourceUrl": "https://wallhaven.cc/w/1qdk61",
+"wallhavenId": "1qdk61"
+},
+{
+"id": "style-fantasy-21",
+"name": "Xứ phép thuật 21",
+"style": "fantasy",
+"styleLabel": "Fantasy & Thế Giới Phép Thuật",
+"file": "styles/fantasy/style-fantasy-21.jpg",
+"thumbFile": "thumbs/fantasy/style-fantasy-21.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#333399",
+"#424153",
+"#000000",
+"#0066cc",
+"#66cccc"
+],
+"accentColor": "#0066cc",
+"sourceUrl": "https://wallhaven.cc/w/8g9k62",
+"wallhavenId": "8g9k62"
+},
+{
+"id": "style-fantasy-22",
+"name": "Xứ phép thuật 22",
+"style": "fantasy",
+"styleLabel": "Fantasy & Thế Giới Phép Thuật",
+"file": "styles/fantasy/style-fantasy-22.jpg",
+"thumbFile": "thumbs/fantasy/style-fantasy-22.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#66cccc",
+"#424153",
+"#abbcda",
+"#000000",
+"#0099cc"
+],
+"accentColor": "#0099cc",
+"sourceUrl": "https://wallhaven.cc/w/w51vmr",
+"wallhavenId": "w51vmr"
+},
+{
+"id": "style-fantasy-23",
+"name": "Xứ phép thuật 23",
+"style": "fantasy",
+"styleLabel": "Fantasy & Thế Giới Phép Thuật",
+"file": "styles/fantasy/style-fantasy-23.jpg",
+"thumbFile": "thumbs/fantasy/style-fantasy-23.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#0099cc",
+"#999999",
+"#cccccc",
+"#e7d8b1",
+"#77cc33"
+],
+"accentColor": "#0099cc",
+"sourceUrl": "https://wallhaven.cc/w/6lepz6",
+"wallhavenId": "6lepz6"
+},
+{
+"id": "style-fantasy-24",
+"name": "Xứ phép thuật 24",
+"style": "fantasy",
+"styleLabel": "Fantasy & Thế Giới Phép Thuật",
+"file": "styles/fantasy/style-fantasy-24.jpg",
+"thumbFile": "thumbs/fantasy/style-fantasy-24.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#424153",
+"#999999",
+"#996633",
+"#663399",
+"#cccccc"
+],
+"accentColor": "#996633",
+"sourceUrl": "https://wallhaven.cc/w/qr58m5",
+"wallhavenId": "qr58m5"
+},
+{
+"id": "style-cyberpunk-01",
+"name": "Thành phố neon 1",
+"style": "cyberpunk",
+"styleLabel": "Cyberpunk & Sci-Fi",
+"file": "styles/cyberpunk/style-cyberpunk-01.jpg",
+"thumbFile": "thumbs/cyberpunk/style-cyberpunk-01.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#424153",
+"#999999",
+"#cccccc",
+"#e7d8b1",
+"#000000"
+],
+"accentColor": "#e7d8b1",
+"sourceUrl": "https://wallhaven.cc/w/zpv8ry",
+"wallhavenId": "zpv8ry"
+},
+{
+"id": "style-cyberpunk-02",
+"name": "Thành phố neon 2",
+"style": "cyberpunk",
+"styleLabel": "Cyberpunk & Sci-Fi",
+"file": "styles/cyberpunk/style-cyberpunk-02.jpg",
+"thumbFile": "thumbs/cyberpunk/style-cyberpunk-02.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#424153",
+"#000000",
+"#999999",
+"#996633",
+"#e7d8b1"
+],
+"accentColor": "#996633",
+"sourceUrl": "https://wallhaven.cc/w/w533px",
+"wallhavenId": "w533px"
+},
+{
+"id": "style-cyberpunk-03",
+"name": "Thành phố neon 3",
+"style": "cyberpunk",
+"styleLabel": "Cyberpunk & Sci-Fi",
+"file": "styles/cyberpunk/style-cyberpunk-03.jpg",
+"thumbFile": "thumbs/cyberpunk/style-cyberpunk-03.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#424153",
+"#000000",
+"#ffffff",
+"#999999",
+"#ffcc33"
+],
+"accentColor": "#ffcc33",
+"sourceUrl": "https://wallhaven.cc/w/ly21ly",
+"wallhavenId": "ly21ly"
+},
+{
+"id": "style-cyberpunk-04",
+"name": "Thành phố neon 4",
+"style": "cyberpunk",
+"styleLabel": "Cyberpunk & Sci-Fi",
+"file": "styles/cyberpunk/style-cyberpunk-04.jpg",
+"thumbFile": "thumbs/cyberpunk/style-cyberpunk-04.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#333399",
+"#ff9900",
+"#ff6600"
+],
+"accentColor": "#ff9900",
+"sourceUrl": "https://wallhaven.cc/w/w5w136",
+"wallhavenId": "w5w136"
+},
+{
+"id": "style-cyberpunk-05",
+"name": "Thành phố neon 5",
+"style": "cyberpunk",
+"styleLabel": "Cyberpunk & Sci-Fi",
+"file": "styles/cyberpunk/style-cyberpunk-05.jpg",
+"thumbFile": "thumbs/cyberpunk/style-cyberpunk-05.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#660000",
+"#663300",
+"#996633"
+],
+"accentColor": "#660000",
+"sourceUrl": "https://wallhaven.cc/w/1q176g",
+"wallhavenId": "1q176g"
+},
+{
+"id": "style-cyberpunk-06",
+"name": "Thành phố neon 6",
+"style": "cyberpunk",
+"styleLabel": "Cyberpunk & Sci-Fi",
+"file": "styles/cyberpunk/style-cyberpunk-06.jpg",
+"thumbFile": "thumbs/cyberpunk/style-cyberpunk-06.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#424153",
+"#999999",
+"#ffffff",
+"#cccccc",
+"#996633"
+],
+"accentColor": "#996633",
+"sourceUrl": "https://wallhaven.cc/w/jew1mp",
+"wallhavenId": "jew1mp"
+},
+{
+"id": "style-cyberpunk-07",
+"name": "Thành phố neon 7",
+"style": "cyberpunk",
+"styleLabel": "Cyberpunk & Sci-Fi",
+"file": "styles/cyberpunk/style-cyberpunk-07.jpg",
+"thumbFile": "thumbs/cyberpunk/style-cyberpunk-07.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#663399",
+"#424153",
+"#993399",
+"#999999",
+"#66cccc"
+],
+"accentColor": "#66cccc",
+"sourceUrl": "https://wallhaven.cc/w/21688g",
+"wallhavenId": "21688g"
+},
+{
+"id": "style-cyberpunk-08",
+"name": "Thành phố neon 8",
+"style": "cyberpunk",
+"styleLabel": "Cyberpunk & Sci-Fi",
+"file": "styles/cyberpunk/style-cyberpunk-08.jpg",
+"thumbFile": "thumbs/cyberpunk/style-cyberpunk-08.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#999999",
+"#663300",
+"#cccccc"
+],
+"accentColor": "#663300",
+"sourceUrl": "https://wallhaven.cc/w/gw5877",
+"wallhavenId": "gw5877"
+},
+{
+"id": "style-cyberpunk-09",
+"name": "Thành phố neon 9",
+"style": "cyberpunk",
+"styleLabel": "Cyberpunk & Sci-Fi",
+"file": "styles/cyberpunk/style-cyberpunk-09.jpg",
+"thumbFile": "thumbs/cyberpunk/style-cyberpunk-09.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#424153",
+"#000000",
+"#333399",
+"#663399",
+"#660000"
+],
+"accentColor": "#660000",
+"sourceUrl": "https://wallhaven.cc/w/ml1zz1",
+"wallhavenId": "ml1zz1"
+},
+{
+"id": "style-cyberpunk-10",
+"name": "Thành phố neon 10",
+"style": "cyberpunk",
+"styleLabel": "Cyberpunk & Sci-Fi",
+"file": "styles/cyberpunk/style-cyberpunk-10.jpg",
+"thumbFile": "thumbs/cyberpunk/style-cyberpunk-10.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#424153",
+"#000000",
+"#999999",
+"#ffcc33",
+"#abbcda"
+],
+"accentColor": "#ffcc33",
+"sourceUrl": "https://wallhaven.cc/w/yqvp1x",
+"wallhavenId": "yqvp1x"
+},
+{
+"id": "style-cyberpunk-11",
+"name": "Thành phố neon 11",
+"style": "cyberpunk",
+"styleLabel": "Cyberpunk & Sci-Fi",
+"file": "styles/cyberpunk/style-cyberpunk-11.jpg",
+"thumbFile": "thumbs/cyberpunk/style-cyberpunk-11.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#996633",
+"#999999",
+"#663300",
+"#424153",
+"#e7d8b1"
+],
+"accentColor": "#663300",
+"sourceUrl": "https://wallhaven.cc/w/mlgrvy",
+"wallhavenId": "mlgrvy"
+},
+{
+"id": "style-cyberpunk-12",
+"name": "Thành phố neon 12",
+"style": "cyberpunk",
+"styleLabel": "Cyberpunk & Sci-Fi",
+"file": "styles/cyberpunk/style-cyberpunk-12.jpg",
+"thumbFile": "thumbs/cyberpunk/style-cyberpunk-12.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#424153",
+"#0099cc",
+"#000000",
+"#999999",
+"#e7d8b1"
+],
+"accentColor": "#0099cc",
+"sourceUrl": "https://wallhaven.cc/w/lyjgo2",
+"wallhavenId": "lyjgo2"
+},
+{
+"id": "style-cyberpunk-13",
+"name": "Thành phố neon 13",
+"style": "cyberpunk",
+"styleLabel": "Cyberpunk & Sci-Fi",
+"file": "styles/cyberpunk/style-cyberpunk-13.jpg",
+"thumbFile": "thumbs/cyberpunk/style-cyberpunk-13.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#cccccc",
+"#663300",
+"#424153",
+"#999999",
+"#000000"
+],
+"accentColor": "#663300",
+"sourceUrl": "https://wallhaven.cc/w/7jxw9e",
+"wallhavenId": "7jxw9e"
+},
+{
+"id": "style-cyberpunk-14",
+"name": "Thành phố neon 14",
+"style": "cyberpunk",
+"styleLabel": "Cyberpunk & Sci-Fi",
+"file": "styles/cyberpunk/style-cyberpunk-14.jpg",
+"thumbFile": "thumbs/cyberpunk/style-cyberpunk-14.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#424153",
+"#999999",
+"#000000",
+"#cccccc",
+"#663399"
+],
+"accentColor": "#663399",
+"sourceUrl": "https://wallhaven.cc/w/e8933w",
+"wallhavenId": "e8933w"
+},
+{
+"id": "style-cyberpunk-15",
+"name": "Thành phố neon 15",
+"style": "cyberpunk",
+"styleLabel": "Cyberpunk & Sci-Fi",
+"file": "styles/cyberpunk/style-cyberpunk-15.jpg",
+"thumbFile": "thumbs/cyberpunk/style-cyberpunk-15.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#424153",
+"#000000",
+"#333399",
+"#663399",
+"#66cccc"
+],
+"accentColor": "#66cccc",
+"sourceUrl": "https://wallhaven.cc/w/xe7zzd",
+"wallhavenId": "xe7zzd"
+},
+{
+"id": "style-cyberpunk-16",
+"name": "Thành phố neon 16",
+"style": "cyberpunk",
+"styleLabel": "Cyberpunk & Sci-Fi",
+"file": "styles/cyberpunk/style-cyberpunk-16.jpg",
+"thumbFile": "thumbs/cyberpunk/style-cyberpunk-16.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#424153",
+"#999999",
+"#663399",
+"#000000",
+"#996633"
+],
+"accentColor": "#663399",
+"sourceUrl": "https://wallhaven.cc/w/2166p6",
+"wallhavenId": "2166p6"
+},
+{
+"id": "style-cyberpunk-17",
+"name": "Thành phố neon 17",
+"style": "cyberpunk",
+"styleLabel": "Cyberpunk & Sci-Fi",
+"file": "styles/cyberpunk/style-cyberpunk-17.jpg",
+"thumbFile": "thumbs/cyberpunk/style-cyberpunk-17.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#663300",
+"#996633",
+"#999999"
+],
+"accentColor": "#663300",
+"sourceUrl": "https://wallhaven.cc/w/9orjqw",
+"wallhavenId": "9orjqw"
+},
+{
+"id": "style-cyberpunk-18",
+"name": "Thành phố neon 18",
+"style": "cyberpunk",
+"styleLabel": "Cyberpunk & Sci-Fi",
+"file": "styles/cyberpunk/style-cyberpunk-18.jpg",
+"thumbFile": "thumbs/cyberpunk/style-cyberpunk-18.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#999999",
+"#333399",
+"#abbcda"
+],
+"accentColor": "#333399",
+"sourceUrl": "https://wallhaven.cc/w/8g8o31",
+"wallhavenId": "8g8o31"
+},
+{
+"id": "style-cyberpunk-19",
+"name": "Thành phố neon 19",
+"style": "cyberpunk",
+"styleLabel": "Cyberpunk & Sci-Fi",
+"file": "styles/cyberpunk/style-cyberpunk-19.jpg",
+"thumbFile": "thumbs/cyberpunk/style-cyberpunk-19.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#333399",
+"#424153",
+"#663399",
+"#66cccc",
+"#999999"
+],
+"accentColor": "#66cccc",
+"sourceUrl": "https://wallhaven.cc/w/6lyrzl",
+"wallhavenId": "6lyrzl"
+},
+{
+"id": "style-cyberpunk-20",
+"name": "Thành phố neon 20",
+"style": "cyberpunk",
+"styleLabel": "Cyberpunk & Sci-Fi",
+"file": "styles/cyberpunk/style-cyberpunk-20.jpg",
+"thumbFile": "thumbs/cyberpunk/style-cyberpunk-20.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#660000",
+"#424153",
+"#663300",
+"#999999"
+],
+"accentColor": "#660000",
+"sourceUrl": "https://wallhaven.cc/w/ly2lgp",
+"wallhavenId": "ly2lgp"
+},
+{
+"id": "style-cyberpunk-21",
+"name": "Thành phố neon 21",
+"style": "cyberpunk",
+"styleLabel": "Cyberpunk & Sci-Fi",
+"file": "styles/cyberpunk/style-cyberpunk-21.jpg",
+"thumbFile": "thumbs/cyberpunk/style-cyberpunk-21.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#663300",
+"#ffffff",
+"#336600"
+],
+"accentColor": "#663300",
+"sourceUrl": "https://wallhaven.cc/w/8gjle2",
+"wallhavenId": "8gjle2"
+},
+{
+"id": "style-cyberpunk-22",
+"name": "Thành phố neon 22",
+"style": "cyberpunk",
+"styleLabel": "Cyberpunk & Sci-Fi",
+"file": "styles/cyberpunk/style-cyberpunk-22.jpg",
+"thumbFile": "thumbs/cyberpunk/style-cyberpunk-22.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#663300",
+"#999999",
+"#996633"
+],
+"accentColor": "#663300",
+"sourceUrl": "https://wallhaven.cc/w/zp5lkv",
+"wallhavenId": "zp5lkv"
+},
+{
+"id": "style-cyberpunk-23",
+"name": "Thành phố neon 23",
+"style": "cyberpunk",
+"styleLabel": "Cyberpunk & Sci-Fi",
+"file": "styles/cyberpunk/style-cyberpunk-23.jpg",
+"thumbFile": "thumbs/cyberpunk/style-cyberpunk-23.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#999999",
+"#424153",
+"#abbcda",
+"#663399",
+"#000000"
+],
+"accentColor": "#663399",
+"sourceUrl": "https://wallhaven.cc/w/9o8dl8",
+"wallhavenId": "9o8dl8"
+},
+{
+"id": "style-cyberpunk-24",
+"name": "Thành phố neon 24",
+"style": "cyberpunk",
+"styleLabel": "Cyberpunk & Sci-Fi",
+"file": "styles/cyberpunk/style-cyberpunk-24.jpg",
+"thumbFile": "thumbs/cyberpunk/style-cyberpunk-24.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#663300",
+"#e7d8b1",
+"#996633"
+],
+"accentColor": "#663300",
+"sourceUrl": "https://wallhaven.cc/w/zp9lqg",
+"wallhavenId": "zp9lqg"
+},
+{
+"id": "style-japanese-lofi-01",
+"name": "Góc phố Nhật 1",
+"style": "japanese-lofi",
+"styleLabel": "Nhật Bản & Lofi",
+"file": "styles/japanese-lofi/style-japanese-lofi-01.jpg",
+"thumbFile": "thumbs/japanese-lofi/style-japanese-lofi-01.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#663399",
+"#999999",
+"#660000"
+],
+"accentColor": "#660000",
+"sourceUrl": "https://wallhaven.cc/w/pow8q9",
+"wallhavenId": "pow8q9"
+},
+{
+"id": "style-japanese-lofi-02",
+"name": "Góc phố Nhật 2",
+"style": "japanese-lofi",
+"styleLabel": "Nhật Bản & Lofi",
+"file": "styles/japanese-lofi/style-japanese-lofi-02.jpg",
+"thumbFile": "thumbs/japanese-lofi/style-japanese-lofi-02.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#424153",
+"#000000",
+"#663300",
+"#333399",
+"#996633"
+],
+"accentColor": "#663300",
+"sourceUrl": "https://wallhaven.cc/w/6l5eel",
+"wallhavenId": "6l5eel"
+},
+{
+"id": "style-japanese-lofi-03",
+"name": "Góc phố Nhật 3",
+"style": "japanese-lofi",
+"styleLabel": "Nhật Bản & Lofi",
+"file": "styles/japanese-lofi/style-japanese-lofi-03.jpg",
+"thumbFile": "thumbs/japanese-lofi/style-japanese-lofi-03.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#424153",
+"#000000",
+"#996633",
+"#663300",
+"#cc6633"
+],
+"accentColor": "#663300",
+"sourceUrl": "https://wallhaven.cc/w/k8dooq",
+"wallhavenId": "k8dooq"
+},
+{
+"id": "style-japanese-lofi-04",
+"name": "Góc phố Nhật 4",
+"style": "japanese-lofi",
+"styleLabel": "Nhật Bản & Lofi",
+"file": "styles/japanese-lofi/style-japanese-lofi-04.jpg",
+"thumbFile": "thumbs/japanese-lofi/style-japanese-lofi-04.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#424153",
+"#000000",
+"#996633",
+"#663300",
+"#999999"
+],
+"accentColor": "#663300",
+"sourceUrl": "https://wallhaven.cc/w/lygmdr",
+"wallhavenId": "lygmdr"
+},
+{
+"id": "style-japanese-lofi-05",
+"name": "Góc phố Nhật 5",
+"style": "japanese-lofi",
+"styleLabel": "Nhật Bản & Lofi",
+"file": "styles/japanese-lofi/style-japanese-lofi-05.jpg",
+"thumbFile": "thumbs/japanese-lofi/style-japanese-lofi-05.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#424153",
+"#996633",
+"#663300",
+"#000000",
+"#cc6633"
+],
+"accentColor": "#663300",
+"sourceUrl": "https://wallhaven.cc/w/d8v56g",
+"wallhavenId": "d8v56g"
+},
+{
+"id": "style-japanese-lofi-06",
+"name": "Góc phố Nhật 6",
+"style": "japanese-lofi",
+"styleLabel": "Nhật Bản & Lofi",
+"file": "styles/japanese-lofi/style-japanese-lofi-06.jpg",
+"thumbFile": "thumbs/japanese-lofi/style-japanese-lofi-06.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#424153",
+"#000000",
+"#333399",
+"#999999",
+"#663399"
+],
+"accentColor": "#333399",
+"sourceUrl": "https://wallhaven.cc/w/3qw86v",
+"wallhavenId": "3qw86v"
+},
+{
+"id": "style-japanese-lofi-07",
+"name": "Góc phố Nhật 7",
+"style": "japanese-lofi",
+"styleLabel": "Nhật Bản & Lofi",
+"file": "styles/japanese-lofi/style-japanese-lofi-07.jpg",
+"thumbFile": "thumbs/japanese-lofi/style-japanese-lofi-07.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#999999",
+"#cccccc",
+"#663399"
+],
+"accentColor": "#663399",
+"sourceUrl": "https://wallhaven.cc/w/d8w3z3",
+"wallhavenId": "d8w3z3"
+},
+{
+"id": "style-japanese-lofi-08",
+"name": "Góc phố Nhật 8",
+"style": "japanese-lofi",
+"styleLabel": "Nhật Bản & Lofi",
+"file": "styles/japanese-lofi/style-japanese-lofi-08.jpg",
+"thumbFile": "thumbs/japanese-lofi/style-japanese-lofi-08.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#663300",
+"#996633",
+"#999999"
+],
+"accentColor": "#663300",
+"sourceUrl": "https://wallhaven.cc/w/mlogp9",
+"wallhavenId": "mlogp9"
+},
+{
+"id": "style-japanese-lofi-09",
+"name": "Góc phố Nhật 9",
+"style": "japanese-lofi",
+"styleLabel": "Nhật Bản & Lofi",
+"file": "styles/japanese-lofi/style-japanese-lofi-09.jpg",
+"thumbFile": "thumbs/japanese-lofi/style-japanese-lofi-09.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#660000",
+"#996633",
+"#663300"
+],
+"accentColor": "#660000",
+"sourceUrl": "https://wallhaven.cc/w/gw263d",
+"wallhavenId": "gw263d"
+},
+{
+"id": "style-japanese-lofi-10",
+"name": "Góc phố Nhật 10",
+"style": "japanese-lofi",
+"styleLabel": "Nhật Bản & Lofi",
+"file": "styles/japanese-lofi/style-japanese-lofi-10.jpg",
+"thumbFile": "thumbs/japanese-lofi/style-japanese-lofi-10.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#999999",
+"#663300",
+"#996633"
+],
+"accentColor": "#663300",
+"sourceUrl": "https://wallhaven.cc/w/ly2lgl",
+"wallhavenId": "ly2lgl"
+},
+{
+"id": "style-japanese-lofi-11",
+"name": "Góc phố Nhật 11",
+"style": "japanese-lofi",
+"styleLabel": "Nhật Bản & Lofi",
+"file": "styles/japanese-lofi/style-japanese-lofi-11.jpg",
+"thumbFile": "thumbs/japanese-lofi/style-japanese-lofi-11.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#999999",
+"#996633",
+"#e7d8b1"
+],
+"accentColor": "#996633",
+"sourceUrl": "https://wallhaven.cc/w/6lyjyx",
+"wallhavenId": "6lyjyx"
+},
+{
+"id": "style-japanese-lofi-12",
+"name": "Góc phố Nhật 12",
+"style": "japanese-lofi",
+"styleLabel": "Nhật Bản & Lofi",
+"file": "styles/japanese-lofi/style-japanese-lofi-12.jpg",
+"thumbFile": "thumbs/japanese-lofi/style-japanese-lofi-12.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#424153",
+"#000000",
+"#996633",
+"#663300",
+"#660000"
+],
+"accentColor": "#663300",
+"sourceUrl": "https://wallhaven.cc/w/6legpl",
+"wallhavenId": "6legpl"
+},
+{
+"id": "style-japanese-lofi-13",
+"name": "Góc phố Nhật 13",
+"style": "japanese-lofi",
+"styleLabel": "Nhật Bản & Lofi",
+"file": "styles/japanese-lofi/style-japanese-lofi-13.jpg",
+"thumbFile": "thumbs/japanese-lofi/style-japanese-lofi-13.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#424153",
+"#000000",
+"#999999",
+"#663399",
+"#996633"
+],
+"accentColor": "#663399",
+"sourceUrl": "https://wallhaven.cc/w/1ql533",
+"wallhavenId": "1ql533"
+},
+{
+"id": "style-japanese-lofi-14",
+"name": "Góc phố Nhật 14",
+"style": "japanese-lofi",
+"styleLabel": "Nhật Bản & Lofi",
+"file": "styles/japanese-lofi/style-japanese-lofi-14.jpg",
+"thumbFile": "thumbs/japanese-lofi/style-japanese-lofi-14.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#663300",
+"#660000",
+"#996633"
+],
+"accentColor": "#663300",
+"sourceUrl": "https://wallhaven.cc/w/gw1xm7",
+"wallhavenId": "gw1xm7"
+},
+{
+"id": "style-japanese-lofi-15",
+"name": "Góc phố Nhật 15",
+"style": "japanese-lofi",
+"styleLabel": "Nhật Bản & Lofi",
+"file": "styles/japanese-lofi/style-japanese-lofi-15.jpg",
+"thumbFile": "thumbs/japanese-lofi/style-japanese-lofi-15.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#999999",
+"#333399",
+"#abbcda"
+],
+"accentColor": "#333399",
+"sourceUrl": "https://wallhaven.cc/w/5ypg21",
+"wallhavenId": "5ypg21"
+},
+{
+"id": "style-japanese-lofi-16",
+"name": "Góc phố Nhật 16",
+"style": "japanese-lofi",
+"styleLabel": "Nhật Bản & Lofi",
+"file": "styles/japanese-lofi/style-japanese-lofi-16.jpg",
+"thumbFile": "thumbs/japanese-lofi/style-japanese-lofi-16.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#999999",
+"#996633",
+"#663300"
+],
+"accentColor": "#663300",
+"sourceUrl": "https://wallhaven.cc/w/yqkxz7",
+"wallhavenId": "yqkxz7"
+},
+{
+"id": "style-japanese-lofi-17",
+"name": "Góc phố Nhật 17",
+"style": "japanese-lofi",
+"styleLabel": "Nhật Bản & Lofi",
+"file": "styles/japanese-lofi/style-japanese-lofi-17.jpg",
+"thumbFile": "thumbs/japanese-lofi/style-japanese-lofi-17.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#663300",
+"#999999",
+"#336600"
+],
+"accentColor": "#663300",
+"sourceUrl": "https://wallhaven.cc/w/ex136k",
+"wallhavenId": "ex136k"
+},
+{
+"id": "style-japanese-lofi-18",
+"name": "Góc phố Nhật 18",
+"style": "japanese-lofi",
+"styleLabel": "Nhật Bản & Lofi",
+"file": "styles/japanese-lofi/style-japanese-lofi-18.jpg",
+"thumbFile": "thumbs/japanese-lofi/style-japanese-lofi-18.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#424153",
+"#999999",
+"#cccccc",
+"#e7d8b1",
+"#0066cc"
+],
+"accentColor": "#0066cc",
+"sourceUrl": "https://wallhaven.cc/w/mprye8",
+"wallhavenId": "mprye8"
+},
+{
+"id": "style-japanese-lofi-19",
+"name": "Góc phố Nhật 19",
+"style": "japanese-lofi",
+"styleLabel": "Nhật Bản & Lofi",
+"file": "styles/japanese-lofi/style-japanese-lofi-19.jpg",
+"thumbFile": "thumbs/japanese-lofi/style-japanese-lofi-19.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#424153",
+"#66cccc",
+"#cccccc",
+"#333399",
+"#999999"
+],
+"accentColor": "#66cccc",
+"sourceUrl": "https://wallhaven.cc/w/dpzww3",
+"wallhavenId": "dpzww3"
+},
+{
+"id": "style-japanese-lofi-20",
+"name": "Góc phố Nhật 20",
+"style": "japanese-lofi",
+"styleLabel": "Nhật Bản & Lofi",
+"file": "styles/japanese-lofi/style-japanese-lofi-20.jpg",
+"thumbFile": "thumbs/japanese-lofi/style-japanese-lofi-20.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#999999",
+"#996633",
+"#cccccc"
+],
+"accentColor": "#996633",
+"sourceUrl": "https://wallhaven.cc/w/n6qje6",
+"wallhavenId": "n6qje6"
+},
+{
+"id": "style-japanese-lofi-21",
+"name": "Góc phố Nhật 21",
+"style": "japanese-lofi",
+"styleLabel": "Nhật Bản & Lofi",
+"file": "styles/japanese-lofi/style-japanese-lofi-21.jpg",
+"thumbFile": "thumbs/japanese-lofi/style-japanese-lofi-21.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#333399",
+"#424153",
+"#663399",
+"#999999",
+"#66cccc"
+],
+"accentColor": "#66cccc",
+"sourceUrl": "https://wallhaven.cc/w/vq898p",
+"wallhavenId": "vq898p"
+},
+{
+"id": "style-japanese-lofi-22",
+"name": "Góc phố Nhật 22",
+"style": "japanese-lofi",
+"styleLabel": "Nhật Bản & Lofi",
+"file": "styles/japanese-lofi/style-japanese-lofi-22.jpg",
+"thumbFile": "thumbs/japanese-lofi/style-japanese-lofi-22.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#e7d8b1",
+"#999999",
+"#996633",
+"#cc6633",
+"#424153"
+],
+"accentColor": "#cc6633",
+"sourceUrl": "https://wallhaven.cc/w/76ml7y",
+"wallhavenId": "76ml7y"
+},
+{
+"id": "style-japanese-lofi-23",
+"name": "Góc phố Nhật 23",
+"style": "japanese-lofi",
+"styleLabel": "Nhật Bản & Lofi",
+"file": "styles/japanese-lofi/style-japanese-lofi-23.jpg",
+"thumbFile": "thumbs/japanese-lofi/style-japanese-lofi-23.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#424153",
+"#999999",
+"#cccccc",
+"#0066cc",
+"#000000"
+],
+"accentColor": "#0066cc",
+"sourceUrl": "https://wallhaven.cc/w/e778vr",
+"wallhavenId": "e778vr"
+},
+{
+"id": "style-japanese-lofi-24",
+"name": "Góc phố Nhật 24",
+"style": "japanese-lofi",
+"styleLabel": "Nhật Bản & Lofi",
+"file": "styles/japanese-lofi/style-japanese-lofi-24.jpg",
+"thumbFile": "thumbs/japanese-lofi/style-japanese-lofi-24.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#0066cc",
+"#333399",
+"#424153",
+"#999999",
+"#abbcda"
+],
+"accentColor": "#0066cc",
+"sourceUrl": "https://wallhaven.cc/w/ogjjx9",
+"wallhavenId": "ogjjx9"
+},
+{
+"id": "style-space-cosmic-01",
+"name": "Vũ trụ 1",
+"style": "space-cosmic",
+"styleLabel": "Vũ Trụ & Nebula",
+"file": "styles/space-cosmic/style-space-cosmic-01.jpg",
+"thumbFile": "thumbs/space-cosmic/style-space-cosmic-01.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#cc6633",
+"#996633",
+"#663300"
+],
+"accentColor": "#663300",
+"sourceUrl": "https://wallhaven.cc/w/6l5vyx",
+"wallhavenId": "6l5vyx"
+},
+{
+"id": "style-space-cosmic-02",
+"name": "Vũ trụ 2",
+"style": "space-cosmic",
+"styleLabel": "Vũ Trụ & Nebula",
+"file": "styles/space-cosmic/style-space-cosmic-02.jpg",
+"thumbFile": "thumbs/space-cosmic/style-space-cosmic-02.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#663399",
+"#424153",
+"#999999",
+"#cccccc",
+"#abbcda"
+],
+"accentColor": "#663399",
+"sourceUrl": "https://wallhaven.cc/w/qrgvll",
+"wallhavenId": "qrgvll"
+},
+{
+"id": "style-space-cosmic-03",
+"name": "Vũ trụ 3",
+"style": "space-cosmic",
+"styleLabel": "Vũ Trụ & Nebula",
+"file": "styles/space-cosmic/style-space-cosmic-03.jpg",
+"thumbFile": "thumbs/space-cosmic/style-space-cosmic-03.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#424153",
+"#999999",
+"#e7d8b1",
+"#660000",
+"#cc6633"
+],
+"accentColor": "#660000",
+"sourceUrl": "https://wallhaven.cc/w/8gkq8o",
+"wallhavenId": "8gkq8o"
+},
+{
+"id": "style-space-cosmic-04",
+"name": "Vũ trụ 4",
+"style": "space-cosmic",
+"styleLabel": "Vũ Trụ & Nebula",
+"file": "styles/space-cosmic/style-space-cosmic-04.jpg",
+"thumbFile": "thumbs/space-cosmic/style-space-cosmic-04.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#333399",
+"#0066cc",
+"#993399"
+],
+"accentColor": "#0066cc",
+"sourceUrl": "https://wallhaven.cc/w/e89vrw",
+"wallhavenId": "e89vrw"
+},
+{
+"id": "style-space-cosmic-05",
+"name": "Vũ trụ 5",
+"style": "space-cosmic",
+"styleLabel": "Vũ Trụ & Nebula",
+"file": "styles/space-cosmic/style-space-cosmic-05.jpg",
+"thumbFile": "thumbs/space-cosmic/style-space-cosmic-05.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#cccc33",
+"#e7d8b1",
+"#ffcc33",
+"#336600"
+],
+"accentColor": "#ffcc33",
+"sourceUrl": "https://wallhaven.cc/w/xejx8o",
+"wallhavenId": "xejx8o"
+},
+{
+"id": "style-space-cosmic-06",
+"name": "Vũ trụ 6",
+"style": "space-cosmic",
+"styleLabel": "Vũ Trụ & Nebula",
+"file": "styles/space-cosmic/style-space-cosmic-06.jpg",
+"thumbFile": "thumbs/space-cosmic/style-space-cosmic-06.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#66cccc",
+"#abbcda",
+"#333399",
+"#0099cc",
+"#cccccc"
+],
+"accentColor": "#0099cc",
+"sourceUrl": "https://wallhaven.cc/w/k8zpwq",
+"wallhavenId": "k8zpwq"
+},
+{
+"id": "style-space-cosmic-07",
+"name": "Vũ trụ 7",
+"style": "space-cosmic",
+"styleLabel": "Vũ Trụ & Nebula",
+"file": "styles/space-cosmic/style-space-cosmic-07.jpg",
+"thumbFile": "thumbs/space-cosmic/style-space-cosmic-07.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#660000",
+"#996633",
+"#cc3333"
+],
+"accentColor": "#660000",
+"sourceUrl": "https://wallhaven.cc/w/4vev8n",
+"wallhavenId": "4vev8n"
+},
+{
+"id": "style-space-cosmic-08",
+"name": "Vũ trụ 8",
+"style": "space-cosmic",
+"styleLabel": "Vũ Trụ & Nebula",
+"file": "styles/space-cosmic/style-space-cosmic-08.jpg",
+"thumbFile": "thumbs/space-cosmic/style-space-cosmic-08.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#424153",
+"#0099cc",
+"#000000",
+"#66cccc",
+"#333399"
+],
+"accentColor": "#0099cc",
+"sourceUrl": "https://wallhaven.cc/w/4dz9ln",
+"wallhavenId": "4dz9ln"
+},
+{
+"id": "style-space-cosmic-09",
+"name": "Vũ trụ 9",
+"style": "space-cosmic",
+"styleLabel": "Vũ Trụ & Nebula",
+"file": "styles/space-cosmic/style-space-cosmic-09.jpg",
+"thumbFile": "thumbs/space-cosmic/style-space-cosmic-09.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#333399",
+"#663399",
+"#999999"
+],
+"accentColor": "#333399",
+"sourceUrl": "https://wallhaven.cc/w/573kd1",
+"wallhavenId": "573kd1"
+},
+{
+"id": "style-space-cosmic-10",
+"name": "Vũ trụ 10",
+"style": "space-cosmic",
+"styleLabel": "Vũ Trụ & Nebula",
+"file": "styles/space-cosmic/style-space-cosmic-10.jpg",
+"thumbFile": "thumbs/space-cosmic/style-space-cosmic-10.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#424153",
+"#000000",
+"#996633",
+"#663300",
+"#ea4c88"
+],
+"accentColor": "#663300",
+"sourceUrl": "https://wallhaven.cc/w/9m7vvx",
+"wallhavenId": "9m7vvx"
+},
+{
+"id": "style-space-cosmic-11",
+"name": "Vũ trụ 11",
+"style": "space-cosmic",
+"styleLabel": "Vũ Trụ & Nebula",
+"file": "styles/space-cosmic/style-space-cosmic-11.jpg",
+"thumbFile": "thumbs/space-cosmic/style-space-cosmic-11.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#cc3333",
+"#663300",
+"#996633"
+],
+"accentColor": "#663300",
+"sourceUrl": "https://wallhaven.cc/w/eoj9qr",
+"wallhavenId": "eoj9qr"
+},
+{
+"id": "style-space-cosmic-12",
+"name": "Vũ trụ 12",
+"style": "space-cosmic",
+"styleLabel": "Vũ Trụ & Nebula",
+"file": "styles/space-cosmic/style-space-cosmic-12.jpg",
+"thumbFile": "thumbs/space-cosmic/style-space-cosmic-12.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#996633",
+"#663300",
+"#ffcc33"
+],
+"accentColor": "#ffcc33",
+"sourceUrl": "https://wallhaven.cc/w/949v8n",
+"wallhavenId": "949v8n"
+},
+{
+"id": "style-space-cosmic-13",
+"name": "Vũ trụ 13",
+"style": "space-cosmic",
+"styleLabel": "Vũ Trụ & Nebula",
+"file": "styles/space-cosmic/style-space-cosmic-13.jpg",
+"thumbFile": "thumbs/space-cosmic/style-space-cosmic-13.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#999999",
+"#333399",
+"#663399"
+],
+"accentColor": "#333399",
+"sourceUrl": "https://wallhaven.cc/w/k7orj7",
+"wallhavenId": "k7orj7"
+},
+{
+"id": "style-space-cosmic-14",
+"name": "Vũ trụ 14",
+"style": "space-cosmic",
+"styleLabel": "Vũ Trụ & Nebula",
+"file": "styles/space-cosmic/style-space-cosmic-14.jpg",
+"thumbFile": "thumbs/space-cosmic/style-space-cosmic-14.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#333399",
+"#66cccc",
+"#0099cc"
+],
+"accentColor": "#0099cc",
+"sourceUrl": "https://wallhaven.cc/w/4ddk8g",
+"wallhavenId": "4ddk8g"
+},
+{
+"id": "style-space-cosmic-15",
+"name": "Vũ trụ 15",
+"style": "space-cosmic",
+"styleLabel": "Vũ Trụ & Nebula",
+"file": "styles/space-cosmic/style-space-cosmic-15.jpg",
+"thumbFile": "thumbs/space-cosmic/style-space-cosmic-15.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#333399",
+"#0066cc",
+"#0099cc"
+],
+"accentColor": "#0066cc",
+"sourceUrl": "https://wallhaven.cc/w/4256l6",
+"wallhavenId": "4256l6"
+},
+{
+"id": "style-space-cosmic-16",
+"name": "Vũ trụ 16",
+"style": "space-cosmic",
+"styleLabel": "Vũ Trụ & Nebula",
+"file": "styles/space-cosmic/style-space-cosmic-16.jpg",
+"thumbFile": "thumbs/space-cosmic/style-space-cosmic-16.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#999999",
+"#cccccc",
+"#abbcda",
+"#000000",
+"#424153"
+],
+"accentColor": "#abbcda",
+"sourceUrl": "https://wallhaven.cc/w/nzwwvn",
+"wallhavenId": "nzwwvn"
+},
+{
+"id": "style-space-cosmic-17",
+"name": "Vũ trụ 17",
+"style": "space-cosmic",
+"styleLabel": "Vũ Trụ & Nebula",
+"file": "styles/space-cosmic/style-space-cosmic-17.jpg",
+"thumbFile": "thumbs/space-cosmic/style-space-cosmic-17.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#999999",
+"#996633",
+"#e7d8b1"
+],
+"accentColor": "#996633",
+"sourceUrl": "https://wallhaven.cc/w/e78z9l",
+"wallhavenId": "e78z9l"
+},
+{
+"id": "style-space-cosmic-18",
+"name": "Vũ trụ 18",
+"style": "space-cosmic",
+"styleLabel": "Vũ Trụ & Nebula",
+"file": "styles/space-cosmic/style-space-cosmic-18.jpg",
+"thumbFile": "thumbs/space-cosmic/style-space-cosmic-18.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#993399",
+"#ea4c88",
+"#fdadc7"
+],
+"accentColor": "#fdadc7",
+"sourceUrl": "https://wallhaven.cc/w/lq5z8p",
+"wallhavenId": "lq5z8p"
+},
+{
+"id": "style-space-cosmic-19",
+"name": "Vũ trụ 19",
+"style": "space-cosmic",
+"styleLabel": "Vũ Trụ & Nebula",
+"file": "styles/space-cosmic/style-space-cosmic-19.jpg",
+"thumbFile": "thumbs/space-cosmic/style-space-cosmic-19.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#333399",
+"#663399",
+"#993399"
+],
+"accentColor": "#333399",
+"sourceUrl": "https://wallhaven.cc/w/2emx69",
+"wallhavenId": "2emx69"
+},
+{
+"id": "style-space-cosmic-20",
+"name": "Vũ trụ 20",
+"style": "space-cosmic",
+"styleLabel": "Vũ Trụ & Nebula",
+"file": "styles/space-cosmic/style-space-cosmic-20.jpg",
+"thumbFile": "thumbs/space-cosmic/style-space-cosmic-20.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#660000",
+"#993399",
+"#333399"
+],
+"accentColor": "#660000",
+"sourceUrl": "https://wallhaven.cc/w/zm6g9v",
+"wallhavenId": "zm6g9v"
+},
+{
+"id": "style-space-cosmic-21",
+"name": "Vũ trụ 21",
+"style": "space-cosmic",
+"styleLabel": "Vũ Trụ & Nebula",
+"file": "styles/space-cosmic/style-space-cosmic-21.jpg",
+"thumbFile": "thumbs/space-cosmic/style-space-cosmic-21.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#663300",
+"#cc6633",
+"#cc3333"
+],
+"accentColor": "#663300",
+"sourceUrl": "https://wallhaven.cc/w/j86lwq",
+"wallhavenId": "j86lwq"
+},
+{
+"id": "style-space-cosmic-22",
+"name": "Vũ trụ 22",
+"style": "space-cosmic",
+"styleLabel": "Vũ Trụ & Nebula",
+"file": "styles/space-cosmic/style-space-cosmic-22.jpg",
+"thumbFile": "thumbs/space-cosmic/style-space-cosmic-22.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#424153",
+"#000000",
+"#333399",
+"#0066cc",
+"#0099cc"
+],
+"accentColor": "#0066cc",
+"sourceUrl": "https://wallhaven.cc/w/exvvqk",
+"wallhavenId": "exvvqk"
+},
+{
+"id": "style-space-cosmic-23",
+"name": "Vũ trụ 23",
+"style": "space-cosmic",
+"styleLabel": "Vũ Trụ & Nebula",
+"file": "styles/space-cosmic/style-space-cosmic-23.jpg",
+"thumbFile": "thumbs/space-cosmic/style-space-cosmic-23.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#424153",
+"#000000",
+"#999999",
+"#333399",
+"#663399"
+],
+"accentColor": "#333399",
+"sourceUrl": "https://wallhaven.cc/w/nr22zq",
+"wallhavenId": "nr22zq"
+},
+{
+"id": "style-space-cosmic-24",
+"name": "Vũ trụ 24",
+"style": "space-cosmic",
+"styleLabel": "Vũ Trụ & Nebula",
+"file": "styles/space-cosmic/style-space-cosmic-24.jpg",
+"thumbFile": "thumbs/space-cosmic/style-space-cosmic-24.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#663300",
+"#660000",
+"#333399"
+],
+"accentColor": "#663300",
+"sourceUrl": "https://wallhaven.cc/w/83jlx2",
+"wallhavenId": "83jlx2"
+},
+{
+"id": "style-nature-landscape-01",
+"name": "Thiên nhiên 1",
+"style": "nature-landscape",
+"styleLabel": "Thiên Nhiên & Núi Rừng",
+"file": "styles/nature-landscape/style-nature-landscape-01.jpg",
+"thumbFile": "thumbs/nature-landscape/style-nature-landscape-01.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#996633",
+"#663300",
+"#cc6633"
+],
+"accentColor": "#663300",
+"sourceUrl": "https://wallhaven.cc/w/yqvj5g",
+"wallhavenId": "yqvj5g"
+},
+{
+"id": "style-nature-landscape-02",
+"name": "Thiên nhiên 2",
+"style": "nature-landscape",
+"styleLabel": "Thiên Nhiên & Núi Rừng",
+"file": "styles/nature-landscape/style-nature-landscape-02.jpg",
+"thumbFile": "thumbs/nature-landscape/style-nature-landscape-02.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#999999",
+"#424153",
+"#e7d8b1",
+"#996633",
+"#66cccc"
+],
+"accentColor": "#66cccc",
+"sourceUrl": "https://wallhaven.cc/w/5ymyz7",
+"wallhavenId": "5ymyz7"
+},
+{
+"id": "style-nature-landscape-03",
+"name": "Thiên nhiên 3",
+"style": "nature-landscape",
+"styleLabel": "Thiên Nhiên & Núi Rừng",
+"file": "styles/nature-landscape/style-nature-landscape-03.jpg",
+"thumbFile": "thumbs/nature-landscape/style-nature-landscape-03.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#424153",
+"#e7d8b1",
+"#000000",
+"#999999",
+"#996633"
+],
+"accentColor": "#996633",
+"sourceUrl": "https://wallhaven.cc/w/e82xxr",
+"wallhavenId": "e82xxr"
+},
+{
+"id": "style-nature-landscape-04",
+"name": "Thiên nhiên 4",
+"style": "nature-landscape",
+"styleLabel": "Thiên Nhiên & Núi Rừng",
+"file": "styles/nature-landscape/style-nature-landscape-04.jpg",
+"thumbFile": "thumbs/nature-landscape/style-nature-landscape-04.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#333399",
+"#424153",
+"#999999",
+"#663399",
+"#993399"
+],
+"accentColor": "#333399",
+"sourceUrl": "https://wallhaven.cc/w/8ge2x1",
+"wallhavenId": "8ge2x1"
+},
+{
+"id": "style-nature-landscape-05",
+"name": "Thiên nhiên 5",
+"style": "nature-landscape",
+"styleLabel": "Thiên Nhiên & Núi Rừng",
+"file": "styles/nature-landscape/style-nature-landscape-05.jpg",
+"thumbFile": "thumbs/nature-landscape/style-nature-landscape-05.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#424153",
+"#000000",
+"#996633",
+"#999999",
+"#663300"
+],
+"accentColor": "#663300",
+"sourceUrl": "https://wallhaven.cc/w/9ogmjw",
+"wallhavenId": "9ogmjw"
+},
+{
+"id": "style-nature-landscape-06",
+"name": "Thiên nhiên 6",
+"style": "nature-landscape",
+"styleLabel": "Thiên Nhiên & Núi Rừng",
+"file": "styles/nature-landscape/style-nature-landscape-06.jpg",
+"thumbFile": "thumbs/nature-landscape/style-nature-landscape-06.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#424153",
+"#000000",
+"#999999",
+"#e7d8b1",
+"#996633"
+],
+"accentColor": "#996633",
+"sourceUrl": "https://wallhaven.cc/w/mlz28k",
+"wallhavenId": "mlz28k"
+},
+{
+"id": "style-nature-landscape-07",
+"name": "Thiên nhiên 7",
+"style": "nature-landscape",
+"styleLabel": "Thiên Nhiên & Núi Rừng",
+"file": "styles/nature-landscape/style-nature-landscape-07.jpg",
+"thumbFile": "thumbs/nature-landscape/style-nature-landscape-07.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#663300",
+"#424153",
+"#999999",
+"#996633"
+],
+"accentColor": "#663300",
+"sourceUrl": "https://wallhaven.cc/w/yqk2q7",
+"wallhavenId": "yqk2q7"
+},
+{
+"id": "style-nature-landscape-08",
+"name": "Thiên nhiên 8",
+"style": "nature-landscape",
+"styleLabel": "Thiên Nhiên & Núi Rừng",
+"file": "styles/nature-landscape/style-nature-landscape-08.jpg",
+"thumbFile": "thumbs/nature-landscape/style-nature-landscape-08.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#424153",
+"#333399",
+"#663399",
+"#000000",
+"#999999"
+],
+"accentColor": "#333399",
+"sourceUrl": "https://wallhaven.cc/w/gw91rd",
+"wallhavenId": "gw91rd"
+},
+{
+"id": "style-nature-landscape-09",
+"name": "Thiên nhiên 9",
+"style": "nature-landscape",
+"styleLabel": "Thiên Nhiên & Núi Rừng",
+"file": "styles/nature-landscape/style-nature-landscape-09.jpg",
+"thumbFile": "thumbs/nature-landscape/style-nature-landscape-09.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#424153",
+"#000000",
+"#663300",
+"#333399",
+"#cc6633"
+],
+"accentColor": "#663300",
+"sourceUrl": "https://wallhaven.cc/w/5y5w71",
+"wallhavenId": "5y5w71"
+},
+{
+"id": "style-nature-landscape-10",
+"name": "Thiên nhiên 10",
+"style": "nature-landscape",
+"styleLabel": "Thiên Nhiên & Núi Rừng",
+"file": "styles/nature-landscape/style-nature-landscape-10.jpg",
+"thumbFile": "thumbs/nature-landscape/style-nature-landscape-10.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#336600",
+"#424153",
+"#999999",
+"#66cccc"
+],
+"accentColor": "#336600",
+"sourceUrl": "https://wallhaven.cc/w/9o239d",
+"wallhavenId": "9o239d"
+},
+{
+"id": "style-nature-landscape-11",
+"name": "Thiên nhiên 11",
+"style": "nature-landscape",
+"styleLabel": "Thiên Nhiên & Núi Rừng",
+"file": "styles/nature-landscape/style-nature-landscape-11.jpg",
+"thumbFile": "thumbs/nature-landscape/style-nature-landscape-11.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#999999",
+"#996633",
+"#663399"
+],
+"accentColor": "#996633",
+"sourceUrl": "https://wallhaven.cc/w/ogy2km",
+"wallhavenId": "ogy2km"
+},
+{
+"id": "style-nature-landscape-12",
+"name": "Thiên nhiên 12",
+"style": "nature-landscape",
+"styleLabel": "Thiên Nhiên & Núi Rừng",
+"file": "styles/nature-landscape/style-nature-landscape-12.jpg",
+"thumbFile": "thumbs/nature-landscape/style-nature-landscape-12.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#424153",
+"#000000",
+"#663300",
+"#336600",
+"#996633"
+],
+"accentColor": "#663300",
+"sourceUrl": "https://wallhaven.cc/w/2197pg",
+"wallhavenId": "2197pg"
+},
+{
+"id": "style-nature-landscape-13",
+"name": "Thiên nhiên 13",
+"style": "nature-landscape",
+"styleLabel": "Thiên Nhiên & Núi Rừng",
+"file": "styles/nature-landscape/style-nature-landscape-13.jpg",
+"thumbFile": "thumbs/nature-landscape/style-nature-landscape-13.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#cccccc",
+"#000000",
+"#999999",
+"#424153",
+"#663300"
+],
+"accentColor": "#663300",
+"sourceUrl": "https://wallhaven.cc/w/21ooly",
+"wallhavenId": "21ooly"
+},
+{
+"id": "style-nature-landscape-14",
+"name": "Thiên nhiên 14",
+"style": "nature-landscape",
+"styleLabel": "Thiên Nhiên & Núi Rừng",
+"file": "styles/nature-landscape/style-nature-landscape-14.jpg",
+"thumbFile": "thumbs/nature-landscape/style-nature-landscape-14.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#424153",
+"#999999",
+"#000000",
+"#663399",
+"#abbcda"
+],
+"accentColor": "#663399",
+"sourceUrl": "https://wallhaven.cc/w/lywv8p",
+"wallhavenId": "lywv8p"
+},
+{
+"id": "style-nature-landscape-15",
+"name": "Thiên nhiên 15",
+"style": "nature-landscape",
+"styleLabel": "Thiên Nhiên & Núi Rừng",
+"file": "styles/nature-landscape/style-nature-landscape-15.jpg",
+"thumbFile": "thumbs/nature-landscape/style-nature-landscape-15.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#424153",
+"#000000",
+"#999999",
+"#333399",
+"#abbcda"
+],
+"accentColor": "#333399",
+"sourceUrl": "https://wallhaven.cc/w/rq6dk1",
+"wallhavenId": "rq6dk1"
+},
+{
+"id": "style-nature-landscape-16",
+"name": "Thiên nhiên 16",
+"style": "nature-landscape",
+"styleLabel": "Thiên Nhiên & Núi Rừng",
+"file": "styles/nature-landscape/style-nature-landscape-16.jpg",
+"thumbFile": "thumbs/nature-landscape/style-nature-landscape-16.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#999999",
+"#424153",
+"#abbcda",
+"#fdadc7",
+"#cccccc"
+],
+"accentColor": "#fdadc7",
+"sourceUrl": "https://wallhaven.cc/w/je1vzq",
+"wallhavenId": "je1vzq"
+},
+{
+"id": "style-nature-landscape-17",
+"name": "Thiên nhiên 17",
+"style": "nature-landscape",
+"styleLabel": "Thiên Nhiên & Núi Rừng",
+"file": "styles/nature-landscape/style-nature-landscape-17.jpg",
+"thumbFile": "thumbs/nature-landscape/style-nature-landscape-17.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#999999",
+"#000000",
+"#424153",
+"#cccccc",
+"#996633"
+],
+"accentColor": "#996633",
+"sourceUrl": "https://wallhaven.cc/w/5yz6d3",
+"wallhavenId": "5yz6d3"
+},
+{
+"id": "style-nature-landscape-18",
+"name": "Thiên nhiên 18",
+"style": "nature-landscape",
+"styleLabel": "Thiên Nhiên & Núi Rừng",
+"file": "styles/nature-landscape/style-nature-landscape-18.jpg",
+"thumbFile": "thumbs/nature-landscape/style-nature-landscape-18.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#424153",
+"#e7d8b1",
+"#996633",
+"#663300",
+"#ffffff"
+],
+"accentColor": "#663300",
+"sourceUrl": "https://wallhaven.cc/w/3qw9zd",
+"wallhavenId": "3qw9zd"
+},
+{
+"id": "style-nature-landscape-19",
+"name": "Thiên nhiên 19",
+"style": "nature-landscape",
+"styleLabel": "Thiên Nhiên & Núi Rừng",
+"file": "styles/nature-landscape/style-nature-landscape-19.jpg",
+"thumbFile": "thumbs/nature-landscape/style-nature-landscape-19.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#424153",
+"#333399",
+"#999999",
+"#663399",
+"#fdadc7"
+],
+"accentColor": "#fdadc7",
+"sourceUrl": "https://wallhaven.cc/w/og6zw9",
+"wallhavenId": "og6zw9"
+},
+{
+"id": "style-nature-landscape-20",
+"name": "Thiên nhiên 20",
+"style": "nature-landscape",
+"styleLabel": "Thiên Nhiên & Núi Rừng",
+"file": "styles/nature-landscape/style-nature-landscape-20.jpg",
+"thumbFile": "thumbs/nature-landscape/style-nature-landscape-20.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#999999",
+"#336600",
+"#996633"
+],
+"accentColor": "#336600",
+"sourceUrl": "https://wallhaven.cc/w/yq98z7",
+"wallhavenId": "yq98z7"
+},
+{
+"id": "style-nature-landscape-21",
+"name": "Thiên nhiên 21",
+"style": "nature-landscape",
+"styleLabel": "Thiên Nhiên & Núi Rừng",
+"file": "styles/nature-landscape/style-nature-landscape-21.jpg",
+"thumbFile": "thumbs/nature-landscape/style-nature-landscape-21.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#424153",
+"#abbcda",
+"#e7d8b1",
+"#cccccc",
+"#999999"
+],
+"accentColor": "#e7d8b1",
+"sourceUrl": "https://wallhaven.cc/w/1q2pkv",
+"wallhavenId": "1q2pkv"
+},
+{
+"id": "style-nature-landscape-22",
+"name": "Thiên nhiên 22",
+"style": "nature-landscape",
+"styleLabel": "Thiên Nhiên & Núi Rừng",
+"file": "styles/nature-landscape/style-nature-landscape-22.jpg",
+"thumbFile": "thumbs/nature-landscape/style-nature-landscape-22.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#663300",
+"#996633",
+"#999999"
+],
+"accentColor": "#663300",
+"sourceUrl": "https://wallhaven.cc/w/ogydgl",
+"wallhavenId": "ogydgl"
+},
+{
+"id": "style-nature-landscape-23",
+"name": "Thiên nhiên 23",
+"style": "nature-landscape",
+"styleLabel": "Thiên Nhiên & Núi Rừng",
+"file": "styles/nature-landscape/style-nature-landscape-23.jpg",
+"thumbFile": "thumbs/nature-landscape/style-nature-landscape-23.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#999999",
+"#663300",
+"#000000",
+"#424153",
+"#e7d8b1"
+],
+"accentColor": "#663300",
+"sourceUrl": "https://wallhaven.cc/w/6lmzxw",
+"wallhavenId": "6lmzxw"
+},
+{
+"id": "style-nature-landscape-24",
+"name": "Thiên nhiên 24",
+"style": "nature-landscape",
+"styleLabel": "Thiên Nhiên & Núi Rừng",
+"file": "styles/nature-landscape/style-nature-landscape-24.jpg",
+"thumbFile": "thumbs/nature-landscape/style-nature-landscape-24.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#424153",
+"#996633",
+"#999999",
+"#ea4c88",
+"#663399"
+],
+"accentColor": "#ea4c88",
+"sourceUrl": "https://wallhaven.cc/w/k8k3km",
+"wallhavenId": "k8k3km"
+},
+{
+"id": "style-cars-jdm-01",
+"name": "Đêm JDM 1",
+"style": "cars-jdm",
+"styleLabel": "Xe / JDM & Đua Đêm",
+"file": "styles/cars-jdm/style-cars-jdm-01.jpg",
+"thumbFile": "thumbs/cars-jdm/style-cars-jdm-01.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#424153",
+"#fdadc7",
+"#663399",
+"#993399",
+"#000000"
+],
+"accentColor": "#fdadc7",
+"sourceUrl": "https://wallhaven.cc/w/rqpjr1",
+"wallhavenId": "rqpjr1"
+},
+{
+"id": "style-cars-jdm-02",
+"name": "Đêm JDM 2",
+"style": "cars-jdm",
+"styleLabel": "Xe / JDM & Đua Đêm",
+"file": "styles/cars-jdm/style-cars-jdm-02.jpg",
+"thumbFile": "thumbs/cars-jdm/style-cars-jdm-02.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#663300",
+"#999999",
+"#660000"
+],
+"accentColor": "#663300",
+"sourceUrl": "https://wallhaven.cc/w/8g8de1",
+"wallhavenId": "8g8de1"
+},
+{
+"id": "style-cars-jdm-03",
+"name": "Đêm JDM 3",
+"style": "cars-jdm",
+"styleLabel": "Xe / JDM & Đua Đêm",
+"file": "styles/cars-jdm/style-cars-jdm-03.jpg",
+"thumbFile": "thumbs/cars-jdm/style-cars-jdm-03.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#999999",
+"#66cccc",
+"#e7d8b1",
+"#ffcc33",
+"#424153"
+],
+"accentColor": "#ffcc33",
+"sourceUrl": "https://wallhaven.cc/w/qrz9wl",
+"wallhavenId": "qrz9wl"
+},
+{
+"id": "style-cars-jdm-04",
+"name": "Đêm JDM 4",
+"style": "cars-jdm",
+"styleLabel": "Xe / JDM & Đua Đêm",
+"file": "styles/cars-jdm/style-cars-jdm-04.jpg",
+"thumbFile": "thumbs/cars-jdm/style-cars-jdm-04.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#660000",
+"#990000",
+"#333399"
+],
+"accentColor": "#990000",
+"sourceUrl": "https://wallhaven.cc/w/yxk33g",
+"wallhavenId": "yxk33g"
+},
+{
+"id": "style-cars-jdm-05",
+"name": "Đêm JDM 5",
+"style": "cars-jdm",
+"styleLabel": "Xe / JDM & Đua Đêm",
+"file": "styles/cars-jdm/style-cars-jdm-05.jpg",
+"thumbFile": "thumbs/cars-jdm/style-cars-jdm-05.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#999999",
+"#660000",
+"#663300"
+],
+"accentColor": "#660000",
+"sourceUrl": "https://wallhaven.cc/w/zmmdqo",
+"wallhavenId": "zmmdqo"
+},
+{
+"id": "style-cars-jdm-06",
+"name": "Đêm JDM 6",
+"style": "cars-jdm",
+"styleLabel": "Xe / JDM & Đua Đêm",
+"file": "styles/cars-jdm/style-cars-jdm-06.jpg",
+"thumbFile": "thumbs/cars-jdm/style-cars-jdm-06.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#663300",
+"#cc3333",
+"#660000"
+],
+"accentColor": "#663300",
+"sourceUrl": "https://wallhaven.cc/w/wqrq9p",
+"wallhavenId": "wqrq9p"
+},
+{
+"id": "style-cars-jdm-07",
+"name": "Đêm JDM 7",
+"style": "cars-jdm",
+"styleLabel": "Xe / JDM & Đua Đêm",
+"file": "styles/cars-jdm/style-cars-jdm-07.jpg",
+"thumbFile": "thumbs/cars-jdm/style-cars-jdm-07.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#0066cc",
+"#333399",
+"#0099cc"
+],
+"accentColor": "#0066cc",
+"sourceUrl": "https://wallhaven.cc/w/5gp8l8",
+"wallhavenId": "5gp8l8"
+},
+{
+"id": "style-cars-jdm-08",
+"name": "Đêm JDM 8",
+"style": "cars-jdm",
+"styleLabel": "Xe / JDM & Đua Đêm",
+"file": "styles/cars-jdm/style-cars-jdm-08.jpg",
+"thumbFile": "thumbs/cars-jdm/style-cars-jdm-08.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#663300",
+"#660000",
+"#cc0000"
+],
+"accentColor": "#cc0000",
+"sourceUrl": "https://wallhaven.cc/w/y86ldl",
+"wallhavenId": "y86ldl"
+},
+{
+"id": "style-cars-jdm-09",
+"name": "Đêm JDM 9",
+"style": "cars-jdm",
+"styleLabel": "Xe / JDM & Đua Đêm",
+"file": "styles/cars-jdm/style-cars-jdm-09.jpg",
+"thumbFile": "thumbs/cars-jdm/style-cars-jdm-09.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#663300",
+"#cccccc",
+"#999999"
+],
+"accentColor": "#663300",
+"sourceUrl": "https://wallhaven.cc/w/lmkgry",
+"wallhavenId": "lmkgry"
+},
+{
+"id": "style-cars-jdm-10",
+"name": "Đêm JDM 10",
+"style": "cars-jdm",
+"styleLabel": "Xe / JDM & Đua Đêm",
+"file": "styles/cars-jdm/style-cars-jdm-10.jpg",
+"thumbFile": "thumbs/cars-jdm/style-cars-jdm-10.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#cccccc",
+"#424153",
+"#999999",
+"#000000",
+"#abbcda"
+],
+"accentColor": "#abbcda",
+"sourceUrl": "https://wallhaven.cc/w/pkzpoj",
+"wallhavenId": "pkzpoj"
+},
+{
+"id": "style-cars-jdm-11",
+"name": "Đêm JDM 11",
+"style": "cars-jdm",
+"styleLabel": "Xe / JDM & Đua Đêm",
+"file": "styles/cars-jdm/style-cars-jdm-11.jpg",
+"thumbFile": "thumbs/cars-jdm/style-cars-jdm-11.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#663300",
+"#996633",
+"#999999"
+],
+"accentColor": "#663300",
+"sourceUrl": "https://wallhaven.cc/w/13jwd1",
+"wallhavenId": "13jwd1"
+},
+{
+"id": "style-cars-jdm-12",
+"name": "Đêm JDM 12",
+"style": "cars-jdm",
+"styleLabel": "Xe / JDM & Đua Đêm",
+"file": "styles/cars-jdm/style-cars-jdm-12.jpg",
+"thumbFile": "thumbs/cars-jdm/style-cars-jdm-12.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#cc3333",
+"#660000",
+"#cc0000"
+],
+"accentColor": "#cc0000",
+"sourceUrl": "https://wallhaven.cc/w/73rrlo",
+"wallhavenId": "73rrlo"
+},
+{
+"id": "style-cars-jdm-13",
+"name": "Đêm JDM 13",
+"style": "cars-jdm",
+"styleLabel": "Xe / JDM & Đua Đêm",
+"file": "styles/cars-jdm/style-cars-jdm-13.jpg",
+"thumbFile": "thumbs/cars-jdm/style-cars-jdm-13.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#999999",
+"#424153",
+"#cccccc",
+"#000000",
+"#333399"
+],
+"accentColor": "#333399",
+"sourceUrl": "https://wallhaven.cc/w/01jvd3",
+"wallhavenId": "01jvd3"
+},
+{
+"id": "style-cars-jdm-14",
+"name": "Đêm JDM 14",
+"style": "cars-jdm",
+"styleLabel": "Xe / JDM & Đua Đêm",
+"file": "styles/cars-jdm/style-cars-jdm-14.jpg",
+"thumbFile": "thumbs/cars-jdm/style-cars-jdm-14.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#424153",
+"#000000",
+"#999999",
+"#cccccc",
+"#996633"
+],
+"accentColor": "#996633",
+"sourceUrl": "https://wallhaven.cc/w/p8l9gp",
+"wallhavenId": "p8l9gp"
+},
+{
+"id": "style-cars-jdm-15",
+"name": "Đêm JDM 15",
+"style": "cars-jdm",
+"styleLabel": "Xe / JDM & Đua Đêm",
+"file": "styles/cars-jdm/style-cars-jdm-15.jpg",
+"thumbFile": "thumbs/cars-jdm/style-cars-jdm-15.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#424153",
+"#000000",
+"#663399",
+"#ea4c88",
+"#993399"
+],
+"accentColor": "#ea4c88",
+"sourceUrl": "https://wallhaven.cc/w/2yxo29",
+"wallhavenId": "2yxo29"
+},
+{
+"id": "style-cars-jdm-16",
+"name": "Đêm JDM 16",
+"style": "cars-jdm",
+"styleLabel": "Xe / JDM & Đua Đêm",
+"file": "styles/cars-jdm/style-cars-jdm-16.jpg",
+"thumbFile": "thumbs/cars-jdm/style-cars-jdm-16.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#424153",
+"#000000",
+"#663300",
+"#666600",
+"#996633"
+],
+"accentColor": "#663300",
+"sourceUrl": "https://wallhaven.cc/w/kwpzeq",
+"wallhavenId": "kwpzeq"
+},
+{
+"id": "style-cars-jdm-17",
+"name": "Đêm JDM 17",
+"style": "cars-jdm",
+"styleLabel": "Xe / JDM & Đua Đêm",
+"file": "styles/cars-jdm/style-cars-jdm-17.jpg",
+"thumbFile": "thumbs/cars-jdm/style-cars-jdm-17.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#ff6600",
+"#cc6633",
+"#996633"
+],
+"accentColor": "#ff6600",
+"sourceUrl": "https://wallhaven.cc/w/q68kyd",
+"wallhavenId": "q68kyd"
+},
+{
+"id": "style-cars-jdm-18",
+"name": "Đêm JDM 18",
+"style": "cars-jdm",
+"styleLabel": "Xe / JDM & Đua Đêm",
+"file": "styles/cars-jdm/style-cars-jdm-18.jpg",
+"thumbFile": "thumbs/cars-jdm/style-cars-jdm-18.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#424153",
+"#999999",
+"#000000",
+"#cccccc",
+"#996633"
+],
+"accentColor": "#996633",
+"sourceUrl": "https://wallhaven.cc/w/4vmj53",
+"wallhavenId": "4vmj53"
+},
+{
+"id": "style-cars-jdm-19",
+"name": "Đêm JDM 19",
+"style": "cars-jdm",
+"styleLabel": "Xe / JDM & Đua Đêm",
+"file": "styles/cars-jdm/style-cars-jdm-19.jpg",
+"thumbFile": "thumbs/cars-jdm/style-cars-jdm-19.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#424153",
+"#ffffff",
+"#999999",
+"#000000",
+"#cccccc"
+],
+"accentColor": "#424153",
+"sourceUrl": "https://wallhaven.cc/w/nzyxyj",
+"wallhavenId": "nzyxyj"
+},
+{
+"id": "style-cars-jdm-20",
+"name": "Đêm JDM 20",
+"style": "cars-jdm",
+"styleLabel": "Xe / JDM & Đua Đêm",
+"file": "styles/cars-jdm/style-cars-jdm-20.jpg",
+"thumbFile": "thumbs/cars-jdm/style-cars-jdm-20.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#424153",
+"#996633",
+"#000000",
+"#cccccc",
+"#663300"
+],
+"accentColor": "#663300",
+"sourceUrl": "https://wallhaven.cc/w/5ydp75",
+"wallhavenId": "5ydp75"
+},
+{
+"id": "style-cars-jdm-21",
+"name": "Đêm JDM 21",
+"style": "cars-jdm",
+"styleLabel": "Xe / JDM & Đua Đêm",
+"file": "styles/cars-jdm/style-cars-jdm-21.jpg",
+"thumbFile": "thumbs/cars-jdm/style-cars-jdm-21.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#424153",
+"#000000",
+"#999999",
+"#996633",
+"#663300"
+],
+"accentColor": "#663300",
+"sourceUrl": "https://wallhaven.cc/w/9d3ved",
+"wallhavenId": "9d3ved"
+},
+{
+"id": "style-cars-jdm-22",
+"name": "Đêm JDM 22",
+"style": "cars-jdm",
+"styleLabel": "Xe / JDM & Đua Đêm",
+"file": "styles/cars-jdm/style-cars-jdm-22.jpg",
+"thumbFile": "thumbs/cars-jdm/style-cars-jdm-22.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#424153",
+"#000000",
+"#333399",
+"#663399",
+"#999999"
+],
+"accentColor": "#333399",
+"sourceUrl": "https://wallhaven.cc/w/p91x2j",
+"wallhavenId": "p91x2j"
+},
+{
+"id": "style-cars-jdm-23",
+"name": "Đêm JDM 23",
+"style": "cars-jdm",
+"styleLabel": "Xe / JDM & Đua Đêm",
+"file": "styles/cars-jdm/style-cars-jdm-23.jpg",
+"thumbFile": "thumbs/cars-jdm/style-cars-jdm-23.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#999999",
+"#424153",
+"#333399",
+"#66cccc",
+"#000000"
+],
+"accentColor": "#66cccc",
+"sourceUrl": "https://wallhaven.cc/w/x8vg1d",
+"wallhavenId": "x8vg1d"
+},
+{
+"id": "style-cars-jdm-24",
+"name": "Đêm JDM 24",
+"style": "cars-jdm",
+"styleLabel": "Xe / JDM & Đua Đêm",
+"file": "styles/cars-jdm/style-cars-jdm-24.jpg",
+"thumbFile": "thumbs/cars-jdm/style-cars-jdm-24.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#ea4c88",
+"#fdadc7",
+"#000000",
+"#e7d8b1",
+"#424153"
+],
+"accentColor": "#fdadc7",
+"sourceUrl": "https://wallhaven.cc/w/1j6prw",
+"wallhavenId": "1j6prw"
+},
+{
+"id": "style-minimal-abstract-01",
+"name": "Tối giản 1",
+"style": "minimal-abstract",
+"styleLabel": "Tối Giản & Abstract 3D",
+"file": "styles/minimal-abstract/style-minimal-abstract-01.jpg",
+"thumbFile": "thumbs/minimal-abstract/style-minimal-abstract-01.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#abbcda",
+"#ffffff",
+"#999999"
+],
+"accentColor": "#abbcda",
+"sourceUrl": "https://wallhaven.cc/w/zpvqmv",
+"wallhavenId": "zpvqmv"
+},
+{
+"id": "style-minimal-abstract-02",
+"name": "Tối giản 2",
+"style": "minimal-abstract",
+"styleLabel": "Tối Giản & Abstract 3D",
+"file": "styles/minimal-abstract/style-minimal-abstract-02.jpg",
+"thumbFile": "thumbs/minimal-abstract/style-minimal-abstract-02.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#999999",
+"#660000",
+"#ffff00"
+],
+"accentColor": "#ffff00",
+"sourceUrl": "https://wallhaven.cc/w/5y55p7",
+"wallhavenId": "5y55p7"
+},
+{
+"id": "style-minimal-abstract-03",
+"name": "Tối giản 3",
+"style": "minimal-abstract",
+"styleLabel": "Tối Giản & Abstract 3D",
+"file": "styles/minimal-abstract/style-minimal-abstract-03.jpg",
+"thumbFile": "thumbs/minimal-abstract/style-minimal-abstract-03.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#cccccc",
+"#999999",
+"#ffffff"
+],
+"accentColor": "#424153",
+"sourceUrl": "https://wallhaven.cc/w/1qod3w",
+"wallhavenId": "1qod3w"
+},
+{
+"id": "style-minimal-abstract-04",
+"name": "Tối giản 4",
+"style": "minimal-abstract",
+"styleLabel": "Tối Giản & Abstract 3D",
+"file": "styles/minimal-abstract/style-minimal-abstract-04.jpg",
+"thumbFile": "thumbs/minimal-abstract/style-minimal-abstract-04.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#999999",
+"#663399",
+"#abbcda"
+],
+"accentColor": "#663399",
+"sourceUrl": "https://wallhaven.cc/w/polllj",
+"wallhavenId": "polllj"
+},
+{
+"id": "style-minimal-abstract-05",
+"name": "Tối giản 5",
+"style": "minimal-abstract",
+"styleLabel": "Tối Giản & Abstract 3D",
+"file": "styles/minimal-abstract/style-minimal-abstract-05.jpg",
+"thumbFile": "thumbs/minimal-abstract/style-minimal-abstract-05.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#66cccc",
+"#abbcda",
+"#cccccc",
+"#424153"
+],
+"accentColor": "#66cccc",
+"sourceUrl": "https://wallhaven.cc/w/powk13",
+"wallhavenId": "powk13"
+},
+{
+"id": "style-minimal-abstract-06",
+"name": "Tối giản 6",
+"style": "minimal-abstract",
+"styleLabel": "Tối Giản & Abstract 3D",
+"file": "styles/minimal-abstract/style-minimal-abstract-06.jpg",
+"thumbFile": "thumbs/minimal-abstract/style-minimal-abstract-06.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#ffcc33",
+"#424153",
+"#993399",
+"#ea4c88"
+],
+"accentColor": "#ffcc33",
+"sourceUrl": "https://wallhaven.cc/w/jedzym",
+"wallhavenId": "jedzym"
+},
+{
+"id": "style-minimal-abstract-07",
+"name": "Tối giản 7",
+"style": "minimal-abstract",
+"styleLabel": "Tối Giản & Abstract 3D",
+"file": "styles/minimal-abstract/style-minimal-abstract-07.jpg",
+"thumbFile": "thumbs/minimal-abstract/style-minimal-abstract-07.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#999999",
+"#000000",
+"#424153",
+"#336600",
+"#663399"
+],
+"accentColor": "#336600",
+"sourceUrl": "https://wallhaven.cc/w/8g8q32",
+"wallhavenId": "8g8q32"
+},
+{
+"id": "style-minimal-abstract-08",
+"name": "Tối giản 8",
+"style": "minimal-abstract",
+"styleLabel": "Tối Giản & Abstract 3D",
+"file": "styles/minimal-abstract/style-minimal-abstract-08.jpg",
+"thumbFile": "thumbs/minimal-abstract/style-minimal-abstract-08.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#999999",
+"#993399",
+"#663399"
+],
+"accentColor": "#993399",
+"sourceUrl": "https://wallhaven.cc/w/qrjew7",
+"wallhavenId": "qrjew7"
+},
+{
+"id": "style-minimal-abstract-09",
+"name": "Tối giản 9",
+"style": "minimal-abstract",
+"styleLabel": "Tối Giản & Abstract 3D",
+"file": "styles/minimal-abstract/style-minimal-abstract-09.jpg",
+"thumbFile": "thumbs/minimal-abstract/style-minimal-abstract-09.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#333399",
+"#abbcda",
+"#663399"
+],
+"accentColor": "#333399",
+"sourceUrl": "https://wallhaven.cc/w/rqwpmj",
+"wallhavenId": "rqwpmj"
+},
+{
+"id": "style-minimal-abstract-10",
+"name": "Tối giản 10",
+"style": "minimal-abstract",
+"styleLabel": "Tối Giản & Abstract 3D",
+"file": "styles/minimal-abstract/style-minimal-abstract-10.jpg",
+"thumbFile": "thumbs/minimal-abstract/style-minimal-abstract-10.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#990000",
+"#660000",
+"#cc0000",
+"#cc3333"
+],
+"accentColor": "#cc0000",
+"sourceUrl": "https://wallhaven.cc/w/7jew29",
+"wallhavenId": "7jew29"
+},
+{
+"id": "style-minimal-abstract-11",
+"name": "Tối giản 11",
+"style": "minimal-abstract",
+"styleLabel": "Tối Giản & Abstract 3D",
+"file": "styles/minimal-abstract/style-minimal-abstract-11.jpg",
+"thumbFile": "thumbs/minimal-abstract/style-minimal-abstract-11.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#336600",
+"#996633",
+"#77cc33"
+],
+"accentColor": "#336600",
+"sourceUrl": "https://wallhaven.cc/w/je1vgq",
+"wallhavenId": "je1vgq"
+},
+{
+"id": "style-minimal-abstract-12",
+"name": "Tối giản 12",
+"style": "minimal-abstract",
+"styleLabel": "Tối Giản & Abstract 3D",
+"file": "styles/minimal-abstract/style-minimal-abstract-12.jpg",
+"thumbFile": "thumbs/minimal-abstract/style-minimal-abstract-12.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#999999",
+"#cccccc",
+"#abbcda"
+],
+"accentColor": "#abbcda",
+"sourceUrl": "https://wallhaven.cc/w/5yr153",
+"wallhavenId": "5yr153"
+},
+{
+"id": "style-minimal-abstract-13",
+"name": "Tối giản 13",
+"style": "minimal-abstract",
+"styleLabel": "Tối Giản & Abstract 3D",
+"file": "styles/minimal-abstract/style-minimal-abstract-13.jpg",
+"thumbFile": "thumbs/minimal-abstract/style-minimal-abstract-13.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#999999",
+"#cccccc",
+"#663399"
+],
+"accentColor": "#663399",
+"sourceUrl": "https://wallhaven.cc/w/mlo89k",
+"wallhavenId": "mlo89k"
+},
+{
+"id": "style-minimal-abstract-14",
+"name": "Tối giản 14",
+"style": "minimal-abstract",
+"styleLabel": "Tối Giản & Abstract 3D",
+"file": "styles/minimal-abstract/style-minimal-abstract-14.jpg",
+"thumbFile": "thumbs/minimal-abstract/style-minimal-abstract-14.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#999999",
+"#cccccc",
+"#abbcda"
+],
+"accentColor": "#abbcda",
+"sourceUrl": "https://wallhaven.cc/w/zpqlog",
+"wallhavenId": "zpqlog"
+},
+{
+"id": "style-minimal-abstract-15",
+"name": "Tối giản 15",
+"style": "minimal-abstract",
+"styleLabel": "Tối Giản & Abstract 3D",
+"file": "styles/minimal-abstract/style-minimal-abstract-15.jpg",
+"thumbFile": "thumbs/minimal-abstract/style-minimal-abstract-15.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#999999",
+"#424153",
+"#996633",
+"#cccccc"
+],
+"accentColor": "#996633",
+"sourceUrl": "https://wallhaven.cc/w/ogjo5m",
+"wallhavenId": "ogjo5m"
+},
+{
+"id": "style-minimal-abstract-16",
+"name": "Tối giản 16",
+"style": "minimal-abstract",
+"styleLabel": "Tối Giản & Abstract 3D",
+"file": "styles/minimal-abstract/style-minimal-abstract-16.jpg",
+"thumbFile": "thumbs/minimal-abstract/style-minimal-abstract-16.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#660000",
+"#663300",
+"#663399"
+],
+"accentColor": "#660000",
+"sourceUrl": "https://wallhaven.cc/w/3q37o6",
+"wallhavenId": "3q37o6"
+},
+{
+"id": "style-minimal-abstract-17",
+"name": "Tối giản 17",
+"style": "minimal-abstract",
+"styleLabel": "Tối Giản & Abstract 3D",
+"file": "styles/minimal-abstract/style-minimal-abstract-17.jpg",
+"thumbFile": "thumbs/minimal-abstract/style-minimal-abstract-17.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#cc3333",
+"#ea4c88",
+"#660000",
+"#424153"
+],
+"accentColor": "#660000",
+"sourceUrl": "https://wallhaven.cc/w/8g8v11",
+"wallhavenId": "8g8v11"
+},
+{
+"id": "style-minimal-abstract-18",
+"name": "Tối giản 18",
+"style": "minimal-abstract",
+"styleLabel": "Tối Giản & Abstract 3D",
+"file": "styles/minimal-abstract/style-minimal-abstract-18.jpg",
+"thumbFile": "thumbs/minimal-abstract/style-minimal-abstract-18.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#333399",
+"#663399",
+"#999999"
+],
+"accentColor": "#333399",
+"sourceUrl": "https://wallhaven.cc/w/216d1g",
+"wallhavenId": "216d1g"
+},
+{
+"id": "style-minimal-abstract-19",
+"name": "Tối giản 19",
+"style": "minimal-abstract",
+"styleLabel": "Tối Giản & Abstract 3D",
+"file": "styles/minimal-abstract/style-minimal-abstract-19.jpg",
+"thumbFile": "thumbs/minimal-abstract/style-minimal-abstract-19.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#999999",
+"#663399",
+"#660000"
+],
+"accentColor": "#660000",
+"sourceUrl": "https://wallhaven.cc/w/vpopdm",
+"wallhavenId": "vpopdm"
+},
+{
+"id": "style-minimal-abstract-20",
+"name": "Tối giản 20",
+"style": "minimal-abstract",
+"styleLabel": "Tối Giản & Abstract 3D",
+"file": "styles/minimal-abstract/style-minimal-abstract-20.jpg",
+"thumbFile": "thumbs/minimal-abstract/style-minimal-abstract-20.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#999999",
+"#996633",
+"#cccccc"
+],
+"accentColor": "#996633",
+"sourceUrl": "https://wallhaven.cc/w/gwmj9l",
+"wallhavenId": "gwmj9l"
+},
+{
+"id": "style-minimal-abstract-21",
+"name": "Tối giản 21",
+"style": "minimal-abstract",
+"styleLabel": "Tối Giản & Abstract 3D",
+"file": "styles/minimal-abstract/style-minimal-abstract-21.jpg",
+"thumbFile": "thumbs/minimal-abstract/style-minimal-abstract-21.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#663300",
+"#996633",
+"#424153",
+"#cc6633"
+],
+"accentColor": "#663300",
+"sourceUrl": "https://wallhaven.cc/w/6l7wp7",
+"wallhavenId": "6l7wp7"
+},
+{
+"id": "style-minimal-abstract-22",
+"name": "Tối giản 22",
+"style": "minimal-abstract",
+"styleLabel": "Tối Giản & Abstract 3D",
+"file": "styles/minimal-abstract/style-minimal-abstract-22.jpg",
+"thumbFile": "thumbs/minimal-abstract/style-minimal-abstract-22.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#999999",
+"#cccccc",
+"#ffffff"
+],
+"accentColor": "#424153",
+"sourceUrl": "https://wallhaven.cc/w/xe7dgo",
+"wallhavenId": "xe7dgo"
+},
+{
+"id": "style-minimal-abstract-23",
+"name": "Tối giản 23",
+"style": "minimal-abstract",
+"styleLabel": "Tối Giản & Abstract 3D",
+"file": "styles/minimal-abstract/style-minimal-abstract-23.jpg",
+"thumbFile": "thumbs/minimal-abstract/style-minimal-abstract-23.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#424153",
+"#999999",
+"#cccccc",
+"#996633"
+],
+"accentColor": "#996633",
+"sourceUrl": "https://wallhaven.cc/w/yqvzek",
+"wallhavenId": "yqvzek"
+},
+{
+"id": "style-minimal-abstract-24",
+"name": "Tối giản 24",
+"style": "minimal-abstract",
+"styleLabel": "Tối Giản & Abstract 3D",
+"file": "styles/minimal-abstract/style-minimal-abstract-24.jpg",
+"thumbFile": "thumbs/minimal-abstract/style-minimal-abstract-24.jpg",
+"width": 1920,
+"height": 1080,
+"palette": [
+"#000000",
+"#663300",
+"#424153",
+"#996633",
+"#660000"
+],
+"accentColor": "#663300",
+"sourceUrl": "https://wallhaven.cc/w/d83lrm",
+"wallhavenId": "d83lrm"
+}
+]
+}

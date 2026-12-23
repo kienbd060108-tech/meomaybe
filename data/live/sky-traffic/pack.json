@@ -1,0 +1,57 @@
+{
+ "id": "sky-traffic",
+ "name": "Thành phố trên mây",
+ "style": "cyberpunk",
+ "note": "Các luồng xe bay lướt giữa những tòa tháp nhô lên khỏi lớp sương.",
+ "palette": [
+  "#0a0b1c",
+  "#2c2a5c",
+  "#e8488a",
+  "#43c6e8",
+  "#ffd8b0"
+ ],
+ "quiet": "top-left",
+ "thumb": "thumb.jpg",
+ "params": [
+  {
+   "id": "traffic",
+   "label": "Mật độ xe bay",
+   "min": 0,
+   "max": 1.5,
+   "step": 0.05,
+   "value": 1
+  },
+  {
+   "id": "speed",
+   "label": "Tốc độ",
+   "min": 0.2,
+   "max": 2.5,
+   "step": 0.05,
+   "value": 1
+  },
+  {
+   "id": "fog",
+   "label": "Độ dày sương",
+   "min": 0.3,
+   "max": 1.6,
+   "step": 0.05,
+   "value": 1
+  },
+  {
+   "id": "fps",
+   "label": "Khung hình mỗi giây",
+   "min": 15,
+   "max": 60,
+   "step": 5,
+   "value": 30
+  },
+  {
+   "id": "res",
+   "label": "Độ nét",
+   "min": 0.5,
+   "max": 1,
+   "step": 0.05,
+   "value": 1
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+/* One variable face does the talking: wide and heavy for the reading, narrow for its name. Chakra Petch carries sentences. */
+.ck-num { font-family: var(--font, 'Saira Variable'); font-stretch: 125%; font-weight: 800; line-height: .8; letter-spacing: -.035em; text-box: trim-both cap alphabetic; font-variant-numeric: tabular-nums; margin: 0; }
+.ck-thin { font-weight: 200; }
+.ck-ttl { font-family: var(--font, 'Saira Variable'); font-stretch: 75%; font-weight: 640; line-height: 1.12; letter-spacing: -.005em; margin: 0; }
+.ck-txt { font-family: 'Chakra Petch', sans-serif; font-weight: 500; font-size: calc(17px * var(--t)); line-height: 1.34; margin: 0; }
+.ck-dim { color: var(--muted); }
+.ck-hot { color: var(--accent); }
+.ck-svg { display: block; overflow: visible; flex: none; }
+.ck-svg .h { fill: none; stroke: var(--ink); stroke-width: 1.2; opacity: .62; }
+.ck-svg .hh { fill: none; stroke: var(--ink); stroke-width: 1.8; }
+.ck-svg .a { fill: none; stroke: var(--accent); stroke-width: 2; }
+.ck-svg .af { fill: var(--accent); }
+.ck-svg .if { fill: var(--ink); }
+.ck-svg text { font-family: 'Chakra Petch', sans-serif; font-weight: 500; fill: var(--ink); }

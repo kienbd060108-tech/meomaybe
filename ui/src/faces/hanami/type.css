@@ -1,0 +1,12 @@
+/* Kanji come from two hand-picked subsets (about 150 signs, 47 KB together) and are decoration: every reading also stands in Vietnamese. */
+@font-face { font-family: 'Shippori Kanji'; font-weight: 800; font-display: swap; src: url('./shippori-800.woff2') format('woff2'); }
+@font-face { font-family: 'Dela Kanji'; font-display: swap; src: url('./dela.woff2') format('woff2'); }
+/* Potta One with its Vietnamese marks put back over their vowels (potta-viet.py); everything else comes from the package. */
+@font-face { font-family: 'Potta Viet'; font-display: swap; src: url('./potta-viet.woff2') format('woff2'); unicode-range: U+0128-0129,U+0168-0169,U+1EA0-1EF9; }
+.ha-num { font-family: var(--font, 'Dela Gothic One'); font-weight: 400; line-height: .8; letter-spacing: -.045em; text-box: trim-both cap alphabetic; margin: 0; }
+.ha-ttl { font-family: var(--font, 'Potta Viet', 'Potta One'); font-weight: 400; line-height: 1.2; margin: 0; }
+.ha-txt { font-family: 'Lexend Variable', sans-serif; font-weight: 520; font-size: calc(17px * var(--t)); line-height: 1.4; margin: 0; }
+.ha-kj { font-family: 'Shippori Kanji', serif; font-weight: 800; line-height: 1.06; writing-mode: vertical-rl; margin: 0; }
+.ha-kd { font-family: 'Dela Kanji', sans-serif; }
+.ha-dim { color: var(--muted); }
+.ha-hot { color: var(--accent); }

@@ -1,0 +1,56 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><title>Chân trời sự kiện</title><body><script src="../_kit/kit.js"></script><script>
+/* The light paths are integrated once per resolution and stored: where each pixel's ray crosses the disk
+   (up to three times) and where it leaves for the stars. A frame only looks up the gas at those places. */
+MM.run({
+pack:{id:'black-hole',name:'Chân trời sự kiện',style:'space-cosmic',note:'Đĩa bồi tụ xoay quanh hố đen, ánh sáng bẻ cong theo quỹ đạo tính thật.',palette:['#05060b','#2a1420','#8c3a1e','#f08a3c','#ffe6c2'],quiet:'bottom-left',
+ params:[{id:'speed',label:'Tốc độ xoay',min:0,max:2,step:.05,value:.7},{id:'bright',label:'Độ sáng đĩa',min:.4,max:1.8,step:.05,value:1},{id:'stars',label:'Sao nền',min:0,max:1.5,step:.05,value:.8}]},
+init(k){
+ this.bake=k.prog(`layout(location=0) out vec4 A;layout(location=1) out vec4 B;
+void main(){vec2 p=(uv-vec2(uAsp>1.2?.655:.5,.53))*vec2(uAsp,1);if(uAsp<1.)p/=max(uAsp,.55);p=rot(-.30)*p;
+ float inc=.135;vec3 cam=vec3(0,sin(inc),-cos(inc))*21.;vec3 f=normalize(-cam),r=normalize(cross(vec3(0,1,0),f)),u=cross(f,r);
+ vec3 v=normalize(f*1.42+p.x*r+p.y*u),x=cam;vec3 hv=cross(x,v);float h2=dot(hv,hv);
+ vec4 hit=vec4(0);vec2 h3=vec2(0);int n=0;bool cap=false;
+ for(int i=0;i<420;i++){float R=length(x);if(R<1.){cap=true;break;}if(R>26.&&dot(x,v)>0.)break;
+  float dt=clamp(.055*R*R*.35,.012,.45)*(abs(x.y)<.4?.6:1.);
+  vec3 a=-1.5*h2*x/pow(R,5.);vec3 vm=v+a*dt*.5,xm=x+v*dt*.5;float rm=length(xm);vec3 am=-1.5*h2*xm/pow(rm,5.);
+  vec3 y=x+vm*dt;v+=am*dt;
+  if(x.y*y.y<0.){vec3 q=mix(x,y,x.y/(x.y-y.y));float qr=length(q);if(qr>2.2&&qr<15.){if(n==0)hit.xy=q.xz;else if(n==1)hit.zw=q.xz;else if(n==2)h3=q.xz;n++;}}
+  x=y;}
+ v=normalize(v);A=hit;B=vec4(cap?vec2(9.):vec2(atan(v.x,v.z),asin(clamp(v.y,-1.,1.))),h3);}`,null,'in vec2 uv;');
+ this.scene=k.prog(`uniform sampler2D uH,uB;uniform float uRt,uBr,uSt;
+float gas(vec2 q,float r,float ph,float s){ph+=s;vec2 c=vec2(ph/TAU,r*.085);
+ float a=textureLod(uNoise,c*vec2(2.,1.)+vec2(0,.1),0.).r,b=textureLod(uNoise,c*vec2(5.,3.3)+a*.13,0.).g,d=textureLod(uNoise,c*vec2(1.,9.)+vec2(.3,b*.02),0.).r;
+ return pow(sat(a*1.25-.1),1.6)*(.25+1.4*b*b)*(.35+1.5*d*d);}
+vec3 disk(vec2 q,inout float T){float r=length(q);if(r<.5)return vec3(0);
+ float ph=atan(q.y,q.x),w=6.2/pow(r,1.5);
+ /* differential rotation would wind the gas into threads: two copies restart in turn */
+ float P=16.,t1=mod(uRt,P),t2=mod(uRt+P*.5,P),k=abs(t1/P*2.-1.);
+ float g=mix(gas(q,r,ph,w*(t1-P*.5)),gas(q.yx,r,ph+2.4,w*(t2-P*.5)),k);
+ float e=ss(2.75,3.5,r)*ss(14.5,6.,r);
+ float heat=pow(3.1/r,1.35);
+ float be=1./(sqrt(max(r-1.,.4))*1.02);float dop=1./(1.+be*(q.x/r)*.8);dop=pow(dop,2.4);
+ float i=g*e*heat*dop*4.6;float al=sat(g*e*2.6);
+ float c=sat(heat*dop*.85);
+ vec3 col=mix(uPal[2]*.8,uPal[3],ss(.05,.45,c));col=mix(col,uPal[4]*1.3,ss(.35,1.15,c));
+ vec3 res=col*i*T;T*=1.-al*.85;return res;}
+vec3 sky(vec2 d){vec3 c=vec3(0);vec2 m=vec2(d.x*cos(d.y*.8),d.y);
+ for(int i=0;i<3;i++){float s=float(i)*22.+26.;vec2 g=m*s+float(i)*7.3,id=floor(g),f=fract(g)-.5;vec3 h=h32(id);vec2 o=(h.xy-.5)*.7;float b=pow(ss(.72,1.,h.z),5.)*ss(1.5,1.2,abs(d.y));
+  float tw=.75+.25*sin(uT*(.6+h.x*1.7)+h.y*40.);
+  float z=length(f-o);c+=mix(vec3(.72,.84,1.),uPal[4],h.x)*b*tw*(ss(.035+.03*b,.0,z)*3.4+.05/(z*z*90.+.3)*b);}
+ float n=N(m*.16+.2).r,n2=N(m*.33+n*.3).g;c+=mix(uPal[1],vec3(.03,.06,.14),n)*pow(sat(n*1.7-.52),2.)*n2*1.1;
+ return c*uSt;}
+void main(){ivec2 ip=ivec2(gl_FragCoord.xy);vec4 a=texelFetch(uH,ip,0),b=texelFetch(uB,ip,0);
+ float T=1.;vec3 c=disk(a.xy,T)+disk(a.zw,T)*1.15+disk(b.zw,T)*1.3;c*=uBr;
+ if(b.x<8.)c+=sky(b.xy+vec2(.21+uT*.0006,.03))*T;
+ o=vec4(c,1);}`);
+ this.fin=k.prog(`uniform sampler2D uS,uG;void main(){vec2 px=1./uRes;vec3 m=texture(uS,uv).rgb;
+ vec3 n=texture(uS,uv+px*vec2(.5,1.)).rgb,s=texture(uS,uv-px*vec2(.5,1.)).rgb,e=texture(uS,uv+px*vec2(1.,-.5)).rgb,w=texture(uS,uv-px*vec2(1.,-.5)).rgb;
+ float ed=ss(.15,.6,abs(lum(n)+lum(s)+lum(e)+lum(w)-4.*lum(m))/(lum(m)+.2));m=mix(m,(n+s+e+w+m)*.2,ed);
+ vec3 g=texture(uG,uv).rgb;vec3 c=m*.86+g*.17+uPal[0]*.5;vec2 q=uv-.5;c*=1.-dot(q,q)*.55;
+ o=vec4(dith(toS(film(c))),1);}`);
+},
+size(k){this.g=k.mrt(k.w,k.h,['rgba16f','rgba16f']);k.use(this.bake).full(this.g);this.s=k.rt(k.w,k.h,'r11');this.b=k.bloom(k.w/2,k.h/2,6);},
+draw(k){k.use(this.scene).tex('uH',this.g.t[0]).tex('uB',this.g.t[1]).f1('uRt',k.t*k.p.speed).f1('uBr',k.p.bright*(1+k.a.bass*.5)).f1('uSt',k.p.stars).full(this.s);
+ this.b.run(this.s,.35,1);k.use(this.fin).tex('uS',this.s).tex('uG',this.b).full(null);}
+});
+</script></body></html>

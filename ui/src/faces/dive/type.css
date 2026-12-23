@@ -1,0 +1,9 @@
+/* Steel, black dial and lume belong to the instruments. Lume is a paint: pale, flat, tinted by the accent, no neon. */
+.di { --lume: color-mix(in oklab, #d2f8e4 80%, var(--accent)); --dial: color-mix(in oklab, #08151a 92%, var(--accent)); --hot: var(--accent); }
+.di-num { font-family: var(--font, 'Lexend Variable'), 'Lexend Variable', sans-serif; font-weight: 640; line-height: .9; letter-spacing: -.045em; font-variant-numeric: tabular-nums; text-box: trim-both cap alphabetic; margin: 0; }
+.di-ttl { font-family: var(--font, 'Lexend Variable'), 'Lexend Variable', sans-serif; font-weight: 600; line-height: 1.2; letter-spacing: -.02em; margin: 0; }
+.di-txt { font-family: 'Onest Variable', sans-serif; font-weight: 520; font-size: calc(18px * var(--t)); line-height: 1.4; margin: 0; }
+.di-dim { color: var(--muted); }
+.di-hot { color: var(--accent); }
+.di-svg { display: block; overflow: visible; flex: none; }
+.di-svg text { font-family: 'Lexend Variable', sans-serif; font-weight: 640; text-anchor: middle; dominant-baseline: central; }

@@ -1,0 +1,2547 @@
+[
+ {
+  "id": "mm-doi-hoa-gio",
+  "name": "Đồi hoa gió",
+  "collection": "Anime",
+  "author": "meomaybe",
+  "note": "Số khối đứng giữa thân cây và đám mây cháy, bài hát nở hoa ở gốc cây.",
+  "builtIn": true,
+  "look": {
+   "wallpaper": {
+    "item": "img:style-anime-10",
+    "fit": "fill",
+    "weather": "petals",
+    "weatherAmount": 0.42,
+    "parallax": 0.25,
+    "params": {},
+    "perMonitor": {},
+    "filter": {
+     "blur": 0,
+     "brightness": 1,
+     "contrast": 1,
+     "saturation": 1,
+     "vignette": 0,
+     "tint": "#000000",
+     "tintAmount": 0
+    }
+   },
+   "taskbar": {
+    "enabled": true,
+    "edge": "bottom",
+    "align": "center",
+    "offset": 0,
+    "centerStart": true,
+    "shape": "floating",
+    "height": 46,
+    "radius": 23,
+    "gap": 6,
+    "hug": true,
+    "monitors": "all",
+    "smallIcons": false,
+    "syncStartMenu": true,
+    "visualizer": 0,
+    "material": {
+     "kind": "glass",
+     "color": "#2c2263",
+     "color2": "#2c2263",
+     "opacity": 0.5,
+     "art": "",
+     "fit": "fill",
+     "posX": 0.5,
+     "posY": 0.5,
+     "zoom": 1,
+     "brightness": 1,
+     "gaze": true
+    },
+    "rim": {
+     "style": "brush",
+     "color": "#ff8fa6",
+     "color2": "#ffd3df",
+     "width": 2,
+     "opacity": 0.8,
+     "glow": 0
+    },
+    "ornament": {
+     "kind": "sakura-branch",
+     "color": "#ffc4d4",
+     "opacity": 0.95
+    },
+    "indicator": {
+     "style": "dot",
+     "color": "#ff8fa6"
+    },
+    "hide": {
+     "start": false,
+     "search": true,
+     "taskView": true,
+     "weather": true,
+     "tray": false,
+     "clock": false,
+     "actionCenter": false,
+     "showDesktop": true
+    }
+   },
+   "widgets": {
+    "enabled": true,
+    "textScale": 1,
+    "layers": [
+     {
+      "id": "clock",
+      "kind": "clock",
+      "face": "hanami",
+      "cut": 0,
+      "anchor": "top-left",
+      "x": 300,
+      "y": 118,
+      "scale": 1,
+      "rot": 0,
+      "skew": 0,
+      "opacity": 1,
+      "blur": 0,
+      "orient": "horizontal",
+      "plate": "none",
+      "ink": "",
+      "accent": "",
+      "font": "",
+      "textScale": 1,
+      "effect": "",
+      "locked": false,
+      "hidden": false,
+      "props": {}
+     },
+     {
+      "id": "media",
+      "kind": "media",
+      "face": "hanami",
+      "cut": 0,
+      "anchor": "bottom-left",
+      "x": 84,
+      "y": 112,
+      "scale": 1,
+      "rot": 0,
+      "skew": 0,
+      "opacity": 1,
+      "blur": 0,
+      "orient": "horizontal",
+      "plate": "none",
+      "ink": "",
+      "accent": "",
+      "font": "",
+      "textScale": 1,
+      "effect": "",
+      "locked": false,
+      "hidden": false,
+      "props": {}
+     },
+     {
+      "id": "lyrics",
+      "kind": "lyrics",
+      "face": "hanami",
+      "cut": 0,
+      "anchor": "bottom-right",
+      "x": 84,
+      "y": 104,
+      "scale": 0.8,
+      "rot": 0,
+      "skew": 0,
+      "opacity": 1,
+      "blur": 0,
+      "orient": "horizontal",
+      "plate": "none",
+      "ink": "",
+      "accent": "",
+      "font": "",
+      "textScale": 1,
+      "effect": "",
+      "locked": false,
+      "hidden": false,
+      "props": {}
+     }
+    ]
+   },
+   "chibi": {
+    "enabled": true,
+    "cast": [
+     "frieren-mage",
+     "nezuko-bamboo"
+    ],
+    "size": 64,
+    "speed": 1
+   },
+   "trail": {
+    "kind": "petals",
+    "scope": "desktop",
+    "amount": 0.5,
+    "color": ""
+   },
+   "glass": {
+    "enabled": false,
+    "focus": 0.96,
+    "idle": 0.88
+   },
+   "palette": {
+    "mode": "fixed",
+    "dark": true,
+    "ground": "#241b52",
+    "ink": "#fff4ea",
+    "muted": "#cfc4ea",
+    "accent": "#ff6f8b",
+    "accent2": "#ffb98a"
+   }
+  }
+ },
+ {
+  "id": "mm-dieu-nhay-tat-nang",
+  "name": "Điệu nhảy tắt nắng",
+  "collection": "Anime",
+  "author": "meomaybe",
+  "note": "Một câu giờ trong khoảng trời tối, chân trời là mép dưới của trang.",
+  "builtIn": true,
+  "look": {
+   "wallpaper": {
+    "item": "loop:video-anime-01",
+    "fit": "fill",
+    "weather": "stars",
+    "weatherAmount": 0.25,
+    "parallax": 0,
+    "params": {},
+    "perMonitor": {},
+    "filter": {
+     "blur": 0,
+     "brightness": 1,
+     "contrast": 1,
+     "saturation": 1,
+     "vignette": 0,
+     "tint": "#000000",
+     "tintAmount": 0
+    }
+   },
+   "taskbar": {
+    "enabled": true,
+    "edge": "bottom",
+    "align": "center",
+    "offset": 0,
+    "centerStart": true,
+    "shape": "full",
+    "height": 44,
+    "radius": 0,
+    "gap": 6,
+    "hug": true,
+    "monitors": "all",
+    "smallIcons": false,
+    "syncStartMenu": true,
+    "visualizer": 0,
+    "material": {
+     "kind": "clear",
+     "color": "#000000",
+     "color2": "#000000",
+     "opacity": 0,
+     "art": "",
+     "fit": "fill",
+     "posX": 0.5,
+     "posY": 0.5,
+     "zoom": 1,
+     "brightness": 1,
+     "gaze": true
+    },
+    "rim": {
+     "style": "none",
+     "color": "#ffffff",
+     "color2": "#ffffff",
+     "width": 1,
+     "opacity": 0.8,
+     "glow": 0
+    },
+    "ornament": {
+     "kind": "",
+     "color": "#ffffff",
+     "opacity": 0.8
+    },
+    "indicator": {
+     "style": "dot",
+     "color": "#ffb469"
+    },
+    "hide": {
+     "start": false,
+     "search": true,
+     "taskView": true,
+     "weather": true,
+     "tray": false,
+     "clock": true,
+     "actionCenter": false,
+     "showDesktop": true
+    }
+   },
+   "widgets": {
+    "enabled": true,
+    "textScale": 1,
+    "layers": [
+     {
+      "id": "clock",
+      "kind": "clock",
+      "face": "editorial",
+      "cut": 1,
+      "anchor": "top-left",
+      "x": 116,
+      "y": 104,
+      "scale": 1.304,
+      "rot": 0,
+      "skew": 0,
+      "opacity": 1,
+      "blur": 0,
+      "orient": "horizontal",
+      "plate": "none",
+      "ink": "",
+      "accent": "",
+      "font": "",
+      "textScale": 1,
+      "effect": "",
+      "locked": false,
+      "hidden": false,
+      "props": {}
+     },
+     {
+      "id": "text",
+      "kind": "text",
+      "face": "editorial",
+      "cut": 1,
+      "anchor": "left",
+      "x": 1012,
+      "y": -124,
+      "scale": 1,
+      "rot": 0,
+      "skew": 0,
+      "opacity": 1,
+      "blur": 0,
+      "orient": "horizontal",
+      "plate": "none",
+      "ink": "",
+      "accent": "",
+      "font": "",
+      "textScale": 1.1,
+      "effect": "",
+      "locked": false,
+      "hidden": false,
+      "props": {
+       "text": "trăng lưỡi liềm, gió nam,\nmột đôi giày không chịu đứng yên"
+      }
+     },
+     {
+      "id": "lyrics",
+      "kind": "lyrics",
+      "face": "editorial",
+      "cut": 0,
+      "anchor": "bottom-right",
+      "x": 110,
+      "y": 280,
+      "scale": 1.181,
+      "rot": 0,
+      "skew": 0,
+      "opacity": 1,
+      "blur": 0,
+      "orient": "horizontal",
+      "plate": "none",
+      "ink": "#ffffff",
+      "accent": "",
+      "font": "",
+      "textScale": 1,
+      "effect": "",
+      "locked": false,
+      "hidden": false,
+      "props": {}
+     }
+    ]
+   },
+   "chibi": {
+    "enabled": false,
+    "cast": [],
+    "size": 64,
+    "speed": 1
+   },
+   "trail": {
+    "kind": "stardust",
+    "scope": "desktop",
+    "amount": 0.5,
+    "color": ""
+   },
+   "glass": {
+    "enabled": false,
+    "focus": 0.97,
+    "idle": 0.9
+   },
+   "palette": {
+    "mode": "fixed",
+    "dark": true,
+    "ground": "#070d20",
+    "ink": "#f4f1e4",
+    "muted": "#b9c0d3",
+    "accent": "#ffb469",
+    "accent2": "#6fb7ff"
+   }
+  }
+ },
+ {
+  "id": "mm-chuyen-tau-tuyet",
+  "name": "Chuyến tàu tuyết",
+  "collection": "Anime",
+  "author": "meomaybe",
+  "note": "Bảng giờ sân ga treo trên đường ray, tấm vé cài ngay dưới.",
+  "builtIn": true,
+  "look": {
+   "wallpaper": {
+    "item": "img:style-anime-02",
+    "fit": "fill",
+    "weather": "snow",
+    "weatherAmount": 0.4,
+    "parallax": 0,
+    "params": {},
+    "perMonitor": {},
+    "filter": {
+     "blur": 0,
+     "brightness": 1,
+     "contrast": 1,
+     "saturation": 1,
+     "vignette": 0,
+     "tint": "#000000",
+     "tintAmount": 0
+    }
+   },
+   "taskbar": {
+    "enabled": true,
+    "edge": "bottom",
+    "align": "center",
+    "offset": 0,
+    "centerStart": true,
+    "shape": "islands",
+    "height": 46,
+    "radius": 8,
+    "gap": 6,
+    "hug": true,
+    "monitors": "all",
+    "smallIcons": false,
+    "syncStartMenu": true,
+    "visualizer": 0,
+    "material": {
+     "kind": "tint",
+     "color": "#14130f",
+     "color2": "#24221c",
+     "opacity": 0.94,
+     "art": "",
+     "fit": "fill",
+     "posX": 0.5,
+     "posY": 0.5,
+     "zoom": 1,
+     "brightness": 1,
+     "gaze": true
+    },
+    "rim": {
+     "style": "hairline",
+     "color": "#8a8270",
+     "color2": "#8a8270",
+     "width": 1,
+     "opacity": 0.6,
+     "glow": 0
+    },
+    "ornament": {
+     "kind": "",
+     "color": "#ffffff",
+     "opacity": 0.8
+    },
+    "indicator": {
+     "style": "bar",
+     "color": "#ffc24a"
+    },
+    "hide": {
+     "start": false,
+     "search": true,
+     "taskView": true,
+     "weather": true,
+     "tray": false,
+     "clock": false,
+     "actionCenter": true,
+     "showDesktop": true
+    }
+   },
+   "widgets": {
+    "enabled": true,
+    "textScale": 1,
+    "layers": [
+     {
+      "id": "clock",
+      "kind": "clock",
+      "face": "flap",
+      "cut": 1,
+      "anchor": "top-left",
+      "x": 96,
+      "y": 84,
+      "scale": 1.204,
+      "rot": 0,
+      "skew": 0,
+      "opacity": 1,
+      "blur": 0,
+      "orient": "horizontal",
+      "plate": "none",
+      "ink": "",
+      "accent": "",
+      "font": "",
+      "textScale": 1,
+      "effect": "",
+      "locked": false,
+      "hidden": false,
+      "props": {}
+     },
+     {
+      "id": "note",
+      "kind": "note",
+      "face": "flap",
+      "cut": 0,
+      "anchor": "top-left",
+      "x": 100,
+      "y": 556,
+      "scale": 1.003,
+      "rot": -3,
+      "skew": 0,
+      "opacity": 1,
+      "blur": 0,
+      "orient": "horizontal",
+      "plate": "none",
+      "ink": "",
+      "accent": "",
+      "font": "",
+      "textScale": 1.05,
+      "effect": "",
+      "locked": false,
+      "hidden": false,
+      "props": {
+       "text": "Chuyến 23:10, toa 4, ghế 12\nLần này đừng ngủ quên"
+      }
+     },
+     {
+      "id": "weather",
+      "kind": "weather",
+      "face": "flap",
+      "cut": 0,
+      "anchor": "top-right",
+      "x": 1044,
+      "y": 552,
+      "scale": 0.649,
+      "rot": 0,
+      "skew": 0,
+      "opacity": 1,
+      "blur": 0,
+      "orient": "horizontal",
+      "plate": "none",
+      "ink": "",
+      "accent": "",
+      "font": "",
+      "textScale": 1.3,
+      "effect": "",
+      "locked": false,
+      "hidden": false,
+      "props": {}
+     }
+    ]
+   },
+   "chibi": {
+    "enabled": true,
+    "cast": [
+     "anya-esper"
+    ],
+    "size": 64,
+    "speed": 1
+   },
+   "trail": {
+    "kind": "snow",
+    "scope": "desktop",
+    "amount": 0.5,
+    "color": ""
+   },
+   "glass": {
+    "enabled": false,
+    "focus": 0.96,
+    "idle": 0.88
+   },
+   "palette": {
+    "mode": "fixed",
+    "dark": true,
+    "ground": "#12151f",
+    "ink": "#f4ecdc",
+    "muted": "#b4b2ad",
+    "accent": "#ffc24a",
+    "accent2": "#8fb4d8"
+   }
+  }
+ },
+ {
+  "id": "mm-lua-canh-dem",
+  "name": "Lửa canh đêm",
+  "collection": "Anime",
+  "author": "meomaybe",
+  "note": "Lời hát kể chuyện giữa trời sao, giờ dựng thành cột chữ bên đám khói đỏ.",
+  "builtIn": true,
+  "look": {
+   "wallpaper": {
+    "item": "img:style-anime-03",
+    "fit": "fill",
+    "weather": "embers",
+    "weatherAmount": 0.4,
+    "parallax": 0,
+    "params": {},
+    "perMonitor": {},
+    "filter": {
+     "blur": 0,
+     "brightness": 1,
+     "contrast": 1,
+     "saturation": 1,
+     "vignette": 0,
+     "tint": "#000000",
+     "tintAmount": 0
+    }
+   },
+   "taskbar": {
+    "enabled": true,
+    "edge": "bottom",
+    "align": "center",
+    "offset": 0,
+    "centerStart": true,
+    "shape": "attached-top",
+    "height": 44,
+    "radius": 16,
+    "gap": 6,
+    "hug": false,
+    "monitors": "all",
+    "smallIcons": false,
+    "syncStartMenu": true,
+    "visualizer": 0,
+    "material": {
+     "kind": "eyes",
+     "color": "#101216",
+     "color2": "#101216",
+     "opacity": 1,
+     "art": "eyes:cat-gold",
+     "fit": "fill",
+     "posX": 0.35,
+     "posY": 0.5,
+     "zoom": 1,
+     "brightness": 1,
+     "gaze": true
+    },
+    "rim": {
+     "style": "glow",
+     "color": "#ff5a5f",
+     "color2": "#ff9a6b",
+     "width": 1.4,
+     "opacity": 0.9,
+     "glow": 0.5
+    },
+    "ornament": {
+     "kind": "",
+     "color": "#ffffff",
+     "opacity": 0.8
+    },
+    "indicator": {
+     "style": "glow",
+     "color": "#ff5a5f"
+    },
+    "hide": {
+     "start": false,
+     "search": true,
+     "taskView": true,
+     "weather": true,
+     "tray": false,
+     "clock": false,
+     "actionCenter": false,
+     "showDesktop": true
+    }
+   },
+   "widgets": {
+    "enabled": true,
+    "textScale": 1,
+    "layers": [
+     {
+      "id": "lyrics",
+      "kind": "lyrics",
+      "face": "hanami",
+      "cut": 1,
+      "anchor": "top-left",
+      "x": 110,
+      "y": 108,
+      "scale": 1.1,
+      "rot": 0,
+      "skew": 0,
+      "opacity": 1,
+      "blur": 0,
+      "orient": "horizontal",
+      "plate": "none",
+      "ink": "",
+      "accent": "",
+      "font": "",
+      "textScale": 1,
+      "effect": "",
+      "locked": false,
+      "hidden": false,
+      "props": {}
+     },
+     {
+      "id": "clock",
+      "kind": "clock",
+      "face": "hanami",
+      "cut": 1,
+      "anchor": "top-right",
+      "x": 110,
+      "y": 92,
+      "scale": 0.931,
+      "rot": 0,
+      "skew": 0,
+      "opacity": 1,
+      "blur": 0,
+      "orient": "horizontal",
+      "plate": "none",
+      "ink": "",
+      "accent": "",
+      "font": "",
+      "textScale": 1,
+      "effect": "",
+      "locked": false,
+      "hidden": false,
+      "props": {}
+     },
+     {
+      "id": "status",
+      "kind": "status",
+      "face": "hanami",
+      "cut": 0,
+      "anchor": "bottom-right",
+      "x": 110,
+      "y": 132,
+      "scale": 0.966,
+      "rot": 0,
+      "skew": 0,
+      "opacity": 1,
+      "blur": 0,
+      "orient": "horizontal",
+      "plate": "none",
+      "ink": "",
+      "accent": "",
+      "font": "",
+      "textScale": 1,
+      "effect": "",
+      "locked": false,
+      "hidden": false,
+      "props": {
+       "text": "Canh lửa tới sáng"
+      }
+     }
+    ]
+   },
+   "chibi": {
+    "enabled": true,
+    "cast": [
+     "cat-smoke"
+    ],
+    "size": 64,
+    "speed": 1
+   },
+   "trail": {
+    "kind": "embers",
+    "scope": "desktop",
+    "amount": 0.5,
+    "color": ""
+   },
+   "glass": {
+    "enabled": false,
+    "focus": 0.96,
+    "idle": 0.88
+   },
+   "palette": {
+    "mode": "fixed",
+    "dark": true,
+    "ground": "#150f1c",
+    "ink": "#f7ece6",
+    "muted": "#c2b2ba",
+    "accent": "#ff5a5f",
+    "accent2": "#ffb27a"
+   }
+  }
+ },
+ {
+  "id": "mm-ba-ngon-hai-dang",
+  "name": "Ba ngọn hải đăng",
+  "collection": "Anime",
+  "author": "meomaybe",
+  "note": "Mọi thứ xếp trong khe trời giữa hai tháp, chấm hồng là đèn thứ tư.",
+  "builtIn": true,
+  "look": {
+   "wallpaper": {
+    "item": "img:style-anime-06",
+    "fit": "fill",
+    "weather": "fireflies",
+    "weatherAmount": 0.45,
+    "parallax": 0,
+    "params": {},
+    "perMonitor": {},
+    "filter": {
+     "blur": 0,
+     "brightness": 1,
+     "contrast": 1,
+     "saturation": 1,
+     "vignette": 0,
+     "tint": "#000000",
+     "tintAmount": 0
+    }
+   },
+   "taskbar": {
+    "enabled": true,
+    "edge": "bottom",
+    "align": "center",
+    "offset": 0,
+    "centerStart": true,
+    "shape": "triple-pill",
+    "height": 42,
+    "radius": 21,
+    "gap": 6,
+    "hug": true,
+    "monitors": "all",
+    "smallIcons": false,
+    "syncStartMenu": true,
+    "visualizer": 0,
+    "material": {
+     "kind": "glass",
+     "color": "#0d1c3d",
+     "color2": "#0d1c3d",
+     "opacity": 0.55,
+     "art": "",
+     "fit": "fill",
+     "posX": 0.5,
+     "posY": 0.5,
+     "zoom": 1,
+     "brightness": 1,
+     "gaze": true
+    },
+    "rim": {
+     "style": "gradient",
+     "color": "#ff7aa8",
+     "color2": "#7fe0c8",
+     "width": 1.4,
+     "opacity": 0.85,
+     "glow": 0
+    },
+    "ornament": {
+     "kind": "",
+     "color": "#ffffff",
+     "opacity": 0.8
+    },
+    "indicator": {
+     "style": "dot",
+     "color": "#ff7aa8"
+    },
+    "hide": {
+     "start": false,
+     "search": true,
+     "taskView": true,
+     "weather": true,
+     "tray": false,
+     "clock": false,
+     "actionCenter": true,
+     "showDesktop": true
+    }
+   },
+   "widgets": {
+    "enabled": true,
+    "textScale": 1,
+    "layers": [
+     {
+      "id": "clock",
+      "kind": "clock",
+      "face": "dotmatrix",
+      "cut": 0,
+      "anchor": "top-left",
+      "x": 482,
+      "y": 132,
+      "scale": 0.896,
+      "rot": 0,
+      "skew": 0,
+      "opacity": 1,
+      "blur": 0,
+      "orient": "horizontal",
+      "plate": "none",
+      "ink": "",
+      "accent": "",
+      "font": "",
+      "textScale": 1,
+      "effect": "",
+      "locked": false,
+      "hidden": false,
+      "props": {}
+     },
+     {
+      "id": "status",
+      "kind": "status",
+      "face": "dotmatrix",
+      "cut": 0,
+      "anchor": "top-left",
+      "x": 482,
+      "y": 402,
+      "scale": 1.0,
+      "rot": 0,
+      "skew": 0,
+      "opacity": 1,
+      "blur": 0,
+      "orient": "horizontal",
+      "plate": "none",
+      "ink": "",
+      "accent": "",
+      "font": "",
+      "textScale": 1,
+      "effect": "",
+      "locked": false,
+      "hidden": false,
+      "props": {
+       "text": "Trực đèn ca ba"
+      }
+     },
+     {
+      "id": "media",
+      "kind": "media",
+      "face": "dotmatrix",
+      "cut": 0,
+      "anchor": "bottom-left",
+      "x": 482,
+      "y": 140,
+      "scale": 0.843,
+      "rot": 0,
+      "skew": 0,
+      "opacity": 1,
+      "blur": 0,
+      "orient": "horizontal",
+      "plate": "none",
+      "ink": "",
+      "accent": "",
+      "font": "",
+      "textScale": 1,
+      "effect": "",
+      "locked": false,
+      "hidden": false,
+      "props": {}
+     }
+    ]
+   },
+   "chibi": {
+    "enabled": true,
+    "cast": [
+     "miku-idol"
+    ],
+    "size": 64,
+    "speed": 1
+   },
+   "trail": {
+    "kind": "fireflies",
+    "scope": "desktop",
+    "amount": 0.5,
+    "color": ""
+   },
+   "glass": {
+    "enabled": false,
+    "focus": 0.94,
+    "idle": 0.84
+   },
+   "palette": {
+    "mode": "fixed",
+    "dark": true,
+    "ground": "#0b1733",
+    "ink": "#eef6ff",
+    "muted": "#a9bfd8",
+    "accent": "#ff7aa8",
+    "accent2": "#7fe0c8"
+   }
+  }
+ },
+ {
+  "id": "mm-thanh-pho-dia-than",
+  "name": "Thành phố đĩa than",
+  "collection": "Anime",
+  "author": "meomaybe",
+  "note": "Hai bên tấm poster là đĩa đang quay và mẩu băng dính ghi giờ.",
+  "builtIn": true,
+  "look": {
+   "wallpaper": {
+    "item": "img:style-anime-15",
+    "fit": "fill",
+    "weather": "",
+    "weatherAmount": 0.4,
+    "parallax": 0,
+    "params": {},
+    "perMonitor": {},
+    "filter": {
+     "blur": 0,
+     "brightness": 1,
+     "contrast": 1,
+     "saturation": 1,
+     "vignette": 0,
+     "tint": "#000000",
+     "tintAmount": 0
+    }
+   },
+   "taskbar": {
+    "enabled": true,
+    "edge": "bottom",
+    "align": "center",
+    "offset": 0,
+    "centerStart": true,
+    "shape": "floating",
+    "height": 48,
+    "radius": 24,
+    "gap": 6,
+    "hug": true,
+    "monitors": "all",
+    "smallIcons": false,
+    "syncStartMenu": true,
+    "visualizer": 0.5,
+    "material": {
+     "kind": "tint",
+     "color": "#171b45",
+     "color2": "#2c2a68",
+     "opacity": 0.95,
+     "art": "",
+     "fit": "fill",
+     "posX": 0.5,
+     "posY": 0.5,
+     "zoom": 1,
+     "brightness": 1,
+     "gaze": true
+    },
+    "rim": {
+     "style": "hairline",
+     "color": "#f0768b",
+     "color2": "#f0768b",
+     "width": 1,
+     "opacity": 0.9,
+     "glow": 0
+    },
+    "ornament": {
+     "kind": "sound-wave",
+     "color": "#f0768b",
+     "opacity": 0.9
+    },
+    "indicator": {
+     "style": "dot",
+     "color": "#62c4bb"
+    },
+    "hide": {
+     "start": false,
+     "search": true,
+     "taskView": true,
+     "weather": true,
+     "tray": false,
+     "clock": false,
+     "actionCenter": false,
+     "showDesktop": true
+    }
+   },
+   "widgets": {
+    "enabled": true,
+    "textScale": 1,
+    "layers": [
+     {
+      "id": "vinyl",
+      "kind": "vinyl",
+      "face": "cassette",
+      "cut": 0,
+      "anchor": "center",
+      "x": -642,
+      "y": -140,
+      "scale": 0.87,
+      "rot": 0,
+      "skew": 0,
+      "opacity": 1,
+      "blur": 0,
+      "orient": "horizontal",
+      "plate": "none",
+      "ink": "",
+      "accent": "",
+      "font": "",
+      "textScale": 1,
+      "effect": "",
+      "locked": false,
+      "hidden": false,
+      "props": {}
+     },
+     {
+      "id": "lyrics",
+      "kind": "lyrics",
+      "face": "cassette",
+      "cut": 0,
+      "anchor": "top",
+      "x": -642,
+      "y": 640,
+      "scale": 0.563,
+      "rot": 0,
+      "skew": 0,
+      "opacity": 1,
+      "blur": 0,
+      "orient": "horizontal",
+      "plate": "none",
+      "ink": "",
+      "accent": "",
+      "font": "",
+      "textScale": 1.1,
+      "effect": "",
+      "locked": false,
+      "hidden": false,
+      "props": {}
+     },
+     {
+      "id": "clock",
+      "kind": "clock",
+      "face": "cassette",
+      "cut": 2,
+      "anchor": "center",
+      "x": 642,
+      "y": -210,
+      "scale": 0.609,
+      "rot": 3,
+      "skew": 0,
+      "opacity": 1,
+      "blur": 0,
+      "orient": "horizontal",
+      "plate": "none",
+      "ink": "",
+      "accent": "",
+      "font": "",
+      "textScale": 1.25,
+      "effect": "",
+      "locked": false,
+      "hidden": false,
+      "props": {}
+     },
+     {
+      "id": "todo",
+      "kind": "todo",
+      "face": "cassette",
+      "cut": 0,
+      "anchor": "center",
+      "x": 642,
+      "y": 150,
+      "scale": 0.854,
+      "rot": -2,
+      "skew": 0,
+      "opacity": 1,
+      "blur": 0,
+      "orient": "horizontal",
+      "plate": "none",
+      "ink": "",
+      "accent": "",
+      "font": "",
+      "textScale": 1,
+      "effect": "",
+      "locked": false,
+      "hidden": false,
+      "props": {
+       "items": [
+        {
+         "text": "Lật mặt B",
+         "done": true
+        },
+        {
+         "text": "Lau kim đọc",
+         "done": false
+        },
+        {
+         "text": "Mua thêm đĩa cũ",
+         "done": false
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "chibi": {
+    "enabled": true,
+    "cast": [
+     "yor-assassin"
+    ],
+    "size": 64,
+    "speed": 1
+   },
+   "trail": {
+    "kind": "notes",
+    "scope": "desktop",
+    "amount": 0.5,
+    "color": ""
+   },
+   "glass": {
+    "enabled": false,
+    "focus": 0.96,
+    "idle": 0.88
+   },
+   "palette": {
+    "mode": "fixed",
+    "dark": true,
+    "ground": "#1b2050",
+    "ink": "#fff1dc",
+    "muted": "#c3c4e2",
+    "accent": "#f0768b",
+    "accent2": "#62c4bb"
+   }
+  }
+ },
+ {
+  "id": "mm-roi-vao-mua-he",
+  "name": "Rơi vào mùa hè",
+  "collection": "Anime",
+  "author": "meomaybe",
+  "note": "Khối giờ nằm trên nền trời xanh gắt, câu hát viết lên mây.",
+  "builtIn": true,
+  "look": {
+   "wallpaper": {
+    "item": "img:style-fantasy-03",
+    "fit": "fill",
+    "weather": "",
+    "weatherAmount": 0.4,
+    "parallax": 0.4,
+    "params": {},
+    "perMonitor": {},
+    "filter": {
+     "blur": 0,
+     "brightness": 1,
+     "contrast": 1,
+     "saturation": 1,
+     "vignette": 0,
+     "tint": "#000000",
+     "tintAmount": 0
+    }
+   },
+   "taskbar": {
+    "enabled": true,
+    "edge": "bottom",
+    "align": "center",
+    "offset": 0,
+    "centerStart": true,
+    "shape": "rounded",
+    "height": 44,
+    "radius": 14,
+    "gap": 6,
+    "hug": false,
+    "monitors": "all",
+    "smallIcons": false,
+    "syncStartMenu": true,
+    "visualizer": 0,
+    "material": {
+     "kind": "glass",
+     "color": "#2546b8",
+     "color2": "#2546b8",
+     "opacity": 0.45,
+     "art": "",
+     "fit": "fill",
+     "posX": 0.5,
+     "posY": 0.5,
+     "zoom": 1,
+     "brightness": 1,
+     "gaze": true
+    },
+    "rim": {
+     "style": "hairline",
+     "color": "#ffffff",
+     "color2": "#ffffff",
+     "width": 1,
+     "opacity": 0.6,
+     "glow": 0
+    },
+    "ornament": {
+     "kind": "paw",
+     "color": "#ffffff",
+     "opacity": 0.9
+    },
+    "indicator": {
+     "style": "bar",
+     "color": "#ffd45e"
+    },
+    "hide": {
+     "start": false,
+     "search": true,
+     "taskView": true,
+     "weather": true,
+     "tray": false,
+     "clock": false,
+     "actionCenter": false,
+     "showDesktop": true
+    }
+   },
+   "widgets": {
+    "enabled": true,
+    "textScale": 1,
+    "layers": [
+     {
+      "id": "clock",
+      "kind": "clock",
+      "face": "hanami",
+      "cut": 0,
+      "anchor": "top-left",
+      "x": 92,
+      "y": 76,
+      "scale": 0.857,
+      "rot": 0,
+      "skew": 0,
+      "opacity": 1,
+      "blur": 0,
+      "orient": "horizontal",
+      "plate": "none",
+      "ink": "",
+      "accent": "",
+      "font": "",
+      "textScale": 1,
+      "effect": "",
+      "locked": false,
+      "hidden": false,
+      "props": {}
+     },
+     {
+      "id": "lyrics",
+      "kind": "lyrics",
+      "face": "hanami",
+      "cut": 0,
+      "anchor": "bottom-left",
+      "x": 92,
+      "y": 132,
+      "scale": 0.767,
+      "rot": 0,
+      "skew": 0,
+      "opacity": 1,
+      "blur": 0,
+      "orient": "horizontal",
+      "plate": "none",
+      "ink": "#14236b",
+      "accent": "",
+      "font": "",
+      "textScale": 1,
+      "effect": "",
+      "locked": false,
+      "hidden": false,
+      "props": {}
+     },
+     {
+      "id": "weather",
+      "kind": "weather",
+      "face": "hanami",
+      "cut": 0,
+      "anchor": "top-right",
+      "x": 84,
+      "y": 84,
+      "scale": 0.842,
+      "rot": 0,
+      "skew": 0,
+      "opacity": 1,
+      "blur": 0,
+      "orient": "horizontal",
+      "plate": "none",
+      "ink": "",
+      "accent": "",
+      "font": "",
+      "textScale": 1,
+      "effect": "",
+      "locked": false,
+      "hidden": false,
+      "props": {}
+     }
+    ]
+   },
+   "chibi": {
+    "enabled": true,
+    "cast": [
+     "pochita-pup",
+     "power-fiend"
+    ],
+    "size": 64,
+    "speed": 1
+   },
+   "trail": {
+    "kind": "bubbles",
+    "scope": "desktop",
+    "amount": 0.5,
+    "color": ""
+   },
+   "glass": {
+    "enabled": false,
+    "focus": 0.96,
+    "idle": 0.88
+   },
+   "palette": {
+    "mode": "fixed",
+    "dark": true,
+    "ground": "#14236b",
+    "ink": "#ffffff",
+    "muted": "#c8d6fb",
+    "accent": "#ff6478",
+    "accent2": "#ffd45e"
+   }
+  }
+ },
+ {
+  "id": "mm-cay-hoa-mot-minh",
+  "name": "Cây hoa một mình",
+  "collection": "Anime",
+  "author": "meomaybe",
+  "note": "Tên bài hát là tên phim, đặt vào khoảng trời đối diện cái cây.",
+  "builtIn": true,
+  "look": {
+   "wallpaper": {
+    "item": "live:petal-hill",
+    "fit": "fill",
+    "weather": "",
+    "weatherAmount": 0.4,
+    "parallax": 0,
+    "params": {},
+    "perMonitor": {},
+    "filter": {
+     "blur": 0,
+     "brightness": 1,
+     "contrast": 1,
+     "saturation": 1,
+     "vignette": 0,
+     "tint": "#000000",
+     "tintAmount": 0
+    }
+   },
+   "taskbar": {
+    "enabled": true,
+    "edge": "bottom",
+    "align": "center",
+    "offset": 0,
+    "centerStart": true,
+    "shape": "floating",
+    "height": 46,
+    "radius": 23,
+    "gap": 6,
+    "hug": true,
+    "monitors": "all",
+    "smallIcons": false,
+    "syncStartMenu": true,
+    "visualizer": 0,
+    "material": {
+     "kind": "glass",
+     "color": "#2f6b3a",
+     "color2": "#2f6b3a",
+     "opacity": 0.5,
+     "art": "",
+     "fit": "fill",
+     "posX": 0.5,
+     "posY": 0.5,
+     "zoom": 1,
+     "brightness": 1,
+     "gaze": true
+    },
+    "rim": {
+     "style": "brush",
+     "color": "#ffb3cb",
+     "color2": "#ffffff",
+     "width": 2,
+     "opacity": 0.9,
+     "glow": 0
+    },
+    "ornament": {
+     "kind": "sakura-branch",
+     "color": "#ffffff",
+     "opacity": 0.9
+    },
+    "indicator": {
+     "style": "dot",
+     "color": "#ffffff"
+    },
+    "hide": {
+     "start": false,
+     "search": true,
+     "taskView": true,
+     "weather": true,
+     "tray": false,
+     "clock": false,
+     "actionCenter": false,
+     "showDesktop": true
+    }
+   },
+   "widgets": {
+    "enabled": true,
+    "textScale": 1,
+    "layers": [
+     {
+      "id": "media",
+      "kind": "media",
+      "face": "hanami",
+      "cut": 1,
+      "anchor": "top-left",
+      "x": 104,
+      "y": 104,
+      "scale": 1.083,
+      "rot": 0,
+      "skew": 0,
+      "opacity": 1,
+      "blur": 0,
+      "orient": "horizontal",
+      "plate": "none",
+      "ink": "",
+      "accent": "",
+      "font": "",
+      "textScale": 1,
+      "effect": "",
+      "locked": false,
+      "hidden": false,
+      "props": {}
+     },
+     {
+      "id": "clock",
+      "kind": "clock",
+      "face": "hanami",
+      "cut": 2,
+      "anchor": "bottom-left",
+      "x": 96,
+      "y": 140,
+      "scale": 0.613,
+      "rot": 0,
+      "skew": 0,
+      "opacity": 1,
+      "blur": 0,
+      "orient": "horizontal",
+      "plate": "none",
+      "ink": "",
+      "accent": "",
+      "font": "",
+      "textScale": 1.25,
+      "effect": "",
+      "locked": false,
+      "hidden": false,
+      "props": {}
+     },
+     {
+      "id": "text",
+      "kind": "text",
+      "face": "hanami",
+      "cut": 1,
+      "anchor": "top-left",
+      "x": 112,
+      "y": 440,
+      "scale": 1,
+      "rot": 0,
+      "skew": 0,
+      "opacity": 1,
+      "blur": 0,
+      "orient": "horizontal",
+      "plate": "none",
+      "ink": "",
+      "accent": "",
+      "font": "",
+      "textScale": 1.1,
+      "effect": "",
+      "locked": false,
+      "hidden": false,
+      "props": {
+       "text": "Phim dài một mùa,\nchiếu ngoài trời, không cần vé."
+      }
+     }
+    ]
+   },
+   "chibi": {
+    "enabled": true,
+    "cast": [
+     "cat-calico",
+     "duckling"
+    ],
+    "size": 64,
+    "speed": 1
+   },
+   "trail": {
+    "kind": "petals",
+    "scope": "desktop",
+    "amount": 0.5,
+    "color": ""
+   },
+   "glass": {
+    "enabled": false,
+    "focus": 0.96,
+    "idle": 0.88
+   },
+   "palette": {
+    "mode": "fixed",
+    "dark": false,
+    "ground": "#eaf4fb",
+    "ink": "#12305a",
+    "muted": "#3f5f86",
+    "accent": "#d63a6e",
+    "accent2": "#2f7d3c"
+   }
+  }
+ },
+ {
+  "id": "mm-he-chua-het",
+  "name": "Hè chưa hết",
+  "collection": "Anime",
+  "author": "meomaybe",
+  "note": "Nhãn dán to giữa đám mây, băng dính và giấy nhớ như bìa băng tự thu.",
+  "builtIn": true,
+  "look": {
+   "wallpaper": {
+    "item": "live:summer-cumulus",
+    "fit": "fill",
+    "weather": "",
+    "weatherAmount": 0.4,
+    "parallax": 0,
+    "params": {},
+    "perMonitor": {},
+    "filter": {
+     "blur": 0,
+     "brightness": 1,
+     "contrast": 1,
+     "saturation": 1,
+     "vignette": 0,
+     "tint": "#000000",
+     "tintAmount": 0
+    }
+   },
+   "taskbar": {
+    "enabled": true,
+    "edge": "bottom",
+    "align": "center",
+    "offset": 0,
+    "centerStart": true,
+    "shape": "floating",
+    "height": 48,
+    "radius": 10,
+    "gap": 6,
+    "hug": true,
+    "monitors": "all",
+    "smallIcons": false,
+    "syncStartMenu": true,
+    "visualizer": 0,
+    "material": {
+     "kind": "tint",
+     "color": "#1a4a92",
+     "color2": "#1a4a92",
+     "opacity": 0.92,
+     "art": "",
+     "fit": "fill",
+     "posX": 0.5,
+     "posY": 0.5,
+     "zoom": 1,
+     "brightness": 1,
+     "gaze": true
+    },
+    "rim": {
+     "style": "double",
+     "color": "#fff8e6",
+     "color2": "#ff8a4c",
+     "width": 1,
+     "opacity": 0.8,
+     "glow": 0
+    },
+    "ornament": {
+     "kind": "",
+     "color": "#ffffff",
+     "opacity": 0.8
+    },
+    "indicator": {
+     "style": "underline",
+     "color": "#ffd24d"
+    },
+    "hide": {
+     "start": false,
+     "search": true,
+     "taskView": true,
+     "weather": true,
+     "tray": false,
+     "clock": false,
+     "actionCenter": false,
+     "showDesktop": true
+    }
+   },
+   "widgets": {
+    "enabled": true,
+    "textScale": 1,
+    "layers": [
+     {
+      "id": "text",
+      "kind": "text",
+      "face": "cassette",
+      "cut": 0,
+      "anchor": "center",
+      "x": 276,
+      "y": -210,
+      "scale": 0.592,
+      "rot": -6,
+      "skew": 0,
+      "opacity": 1,
+      "blur": 0,
+      "orient": "horizontal",
+      "plate": "none",
+      "ink": "",
+      "accent": "",
+      "font": "",
+      "textScale": 1,
+      "effect": "",
+      "locked": false,
+      "hidden": false,
+      "props": {
+       "text": "Hè chưa hết!"
+      }
+     },
+     {
+      "id": "clock",
+      "kind": "clock",
+      "face": "cassette",
+      "cut": 2,
+      "anchor": "bottom-left",
+      "x": 96,
+      "y": 136,
+      "scale": 0.535,
+      "rot": -2,
+      "skew": 0,
+      "opacity": 1,
+      "blur": 0,
+      "orient": "horizontal",
+      "plate": "none",
+      "ink": "",
+      "accent": "",
+      "font": "",
+      "textScale": 1.37,
+      "effect": "",
+      "locked": false,
+      "hidden": false,
+      "props": {}
+     },
+     {
+      "id": "note",
+      "kind": "note",
+      "face": "cassette",
+      "cut": 0,
+      "anchor": "top-right",
+      "x": 84,
+      "y": 96,
+      "scale": 0.667,
+      "rot": 4,
+      "skew": 0,
+      "opacity": 1,
+      "blur": 0,
+      "orient": "horizontal",
+      "plate": "none",
+      "ink": "",
+      "accent": "",
+      "font": "",
+      "textScale": 1,
+      "effect": "",
+      "locked": false,
+      "hidden": false,
+      "props": {
+       "text": "Kem đá, ve sầu, xe đạp.\nBiển cách đây hai con dốc."
+      }
+     }
+    ]
+   },
+   "chibi": {
+    "enabled": true,
+    "cast": [
+     "luffy-strawhat",
+     "corgi"
+    ],
+    "size": 64,
+    "speed": 1
+   },
+   "trail": {
+    "kind": "bubbles",
+    "scope": "desktop",
+    "amount": 0.5,
+    "color": ""
+   },
+   "glass": {
+    "enabled": false,
+    "focus": 0.96,
+    "idle": 0.88
+   },
+   "palette": {
+    "mode": "fixed",
+    "dark": true,
+    "ground": "#123a78",
+    "ink": "#fff8e6",
+    "muted": "#cfe0f5",
+    "accent": "#ff8a4c",
+    "accent2": "#ffd24d"
+   }
+  }
+ },
+ {
+  "id": "mm-mat-troi-den",
+  "name": "Mặt trời đen",
+  "collection": "Anime",
+  "author": "meomaybe",
+  "note": "Giờ phát sáng ở đúng tâm vùng tối của nhật thực.",
+  "builtIn": true,
+  "look": {
+   "wallpaper": {
+    "item": "img:style-anime-19",
+    "fit": "fill",
+    "weather": "",
+    "weatherAmount": 0.4,
+    "parallax": 0,
+    "params": {},
+    "perMonitor": {},
+    "filter": {
+     "blur": 0,
+     "brightness": 1,
+     "contrast": 1,
+     "saturation": 1,
+     "vignette": 0,
+     "tint": "#000000",
+     "tintAmount": 0
+    }
+   },
+   "taskbar": {
+    "enabled": true,
+    "edge": "bottom",
+    "align": "center",
+    "offset": 0,
+    "centerStart": true,
+    "shape": "rounded",
+    "height": 42,
+    "radius": 4,
+    "gap": 6,
+    "hug": true,
+    "monitors": "all",
+    "smallIcons": false,
+    "syncStartMenu": true,
+    "visualizer": 0,
+    "material": {
+     "kind": "tint",
+     "color": "#26251f",
+     "color2": "#26251f",
+     "opacity": 0.92,
+     "art": "",
+     "fit": "fill",
+     "posX": 0.5,
+     "posY": 0.5,
+     "zoom": 1,
+     "brightness": 1,
+     "gaze": true
+    },
+    "rim": {
+     "style": "brush",
+     "color": "#efe6cc",
+     "color2": "#efe6cc",
+     "width": 1.2,
+     "opacity": 0.8,
+     "glow": 0
+    },
+    "ornament": {
+     "kind": "ink-splash",
+     "color": "#efe6cc",
+     "opacity": 0.9
+    },
+    "indicator": {
+     "style": "underline",
+     "color": "#efe6cc"
+    },
+    "hide": {
+     "start": false,
+     "search": true,
+     "taskView": true,
+     "weather": true,
+     "tray": false,
+     "clock": true,
+     "actionCenter": false,
+     "showDesktop": true
+    }
+   },
+   "widgets": {
+    "enabled": true,
+    "textScale": 1,
+    "layers": [
+     {
+      "id": "clock",
+      "kind": "clock",
+      "face": "editorial",
+      "cut": 2,
+      "anchor": "center",
+      "x": -570,
+      "y": -148,
+      "scale": 0.449,
+      "rot": 0,
+      "skew": 0,
+      "opacity": 1,
+      "blur": 0,
+      "orient": "horizontal",
+      "plate": "none",
+      "ink": "",
+      "accent": "",
+      "font": "",
+      "textScale": 1.4,
+      "effect": "",
+      "locked": false,
+      "hidden": false,
+      "props": {
+       "pin": true
+      }
+     },
+     {
+      "id": "lyrics",
+      "kind": "lyrics",
+      "face": "editorial",
+      "cut": 0,
+      "anchor": "bottom-left",
+      "x": 700,
+      "y": 136,
+      "scale": 1.024,
+      "rot": 0,
+      "skew": 0,
+      "opacity": 1,
+      "blur": 0,
+      "orient": "horizontal",
+      "plate": "none",
+      "ink": "",
+      "accent": "",
+      "font": "",
+      "textScale": 1,
+      "effect": "",
+      "locked": false,
+      "hidden": false,
+      "props": {}
+     },
+     {
+      "id": "date",
+      "kind": "date",
+      "face": "editorial",
+      "cut": 1,
+      "anchor": "bottom-left",
+      "x": 96,
+      "y": 136,
+      "scale": 1.127,
+      "rot": 0,
+      "skew": 0,
+      "opacity": 1,
+      "blur": 0,
+      "orient": "horizontal",
+      "plate": "none",
+      "ink": "",
+      "accent": "",
+      "font": "",
+      "textScale": 1,
+      "effect": "",
+      "locked": false,
+      "hidden": false,
+      "props": {}
+     }
+    ]
+   },
+   "chibi": {
+    "enabled": true,
+    "cast": [
+     "shinigami-apple"
+    ],
+    "size": 64,
+    "speed": 1
+   },
+   "trail": {
+    "kind": "ink",
+    "scope": "desktop",
+    "amount": 0.5,
+    "color": ""
+   },
+   "glass": {
+    "enabled": false,
+    "focus": 0.96,
+    "idle": 0.88
+   },
+   "palette": {
+    "mode": "fixed",
+    "dark": true,
+    "ground": "#26251f",
+    "ink": "#f1e8cf",
+    "muted": "#bdb59d",
+    "accent": "#d8b77a",
+    "accent2": "#a9bdb0"
+   }
+  }
+ },
+ {
+  "id": "mm-nhiem-vu-phuong-bac",
+  "name": "Nhiệm vụ phương Bắc",
+  "collection": "Anime",
+  "author": "meomaybe",
+  "note": "Nhật ký nhiệm vụ trên sườn băng, thanh máu bài hát dưới chân hai người.",
+  "builtIn": true,
+  "look": {
+   "wallpaper": {
+    "item": "img:style-anime-05",
+    "fit": "fill",
+    "weather": "snow",
+    "weatherAmount": 0.25,
+    "parallax": 0,
+    "params": {},
+    "perMonitor": {},
+    "filter": {
+     "blur": 0,
+     "brightness": 1,
+     "contrast": 1,
+     "saturation": 1,
+     "vignette": 0,
+     "tint": "#000000",
+     "tintAmount": 0
+    }
+   },
+   "taskbar": {
+    "enabled": true,
+    "edge": "bottom",
+    "align": "center",
+    "offset": 0,
+    "centerStart": true,
+    "shape": "rounded",
+    "height": 48,
+    "radius": 14,
+    "gap": 6,
+    "hug": false,
+    "monitors": "all",
+    "smallIcons": false,
+    "syncStartMenu": true,
+    "visualizer": 0,
+    "material": {
+     "kind": "eyes",
+     "color": "#101216",
+     "color2": "#101216",
+     "opacity": 1,
+     "art": "eyes:frost",
+     "fit": "fill",
+     "posX": 0.5,
+     "posY": 0.5,
+     "zoom": 1,
+     "brightness": 1,
+     "gaze": true
+    },
+    "rim": {
+     "style": "hairline",
+     "color": "#d8f2ff",
+     "color2": "#d8f2ff",
+     "width": 1,
+     "opacity": 0.7,
+     "glow": 0
+    },
+    "ornament": {
+     "kind": "",
+     "color": "#ffffff",
+     "opacity": 0.8
+    },
+    "indicator": {
+     "style": "underline",
+     "color": "#7ee0ff"
+    },
+    "hide": {
+     "start": false,
+     "search": true,
+     "taskView": true,
+     "weather": true,
+     "tray": false,
+     "clock": false,
+     "actionCenter": false,
+     "showDesktop": true
+    }
+   },
+   "widgets": {
+    "enabled": true,
+    "textScale": 1,
+    "layers": [
+     {
+      "id": "clock",
+      "kind": "clock",
+      "face": "gilded",
+      "cut": 1,
+      "anchor": "top-left",
+      "x": 100,
+      "y": 84,
+      "scale": 0.883,
+      "rot": 0,
+      "skew": 0,
+      "opacity": 1,
+      "blur": 0,
+      "orient": "horizontal",
+      "plate": "none",
+      "ink": "#ffffff",
+      "accent": "",
+      "font": "",
+      "textScale": 1,
+      "effect": "",
+      "locked": false,
+      "hidden": false,
+      "props": {}
+     },
+     {
+      "id": "todo",
+      "kind": "todo",
+      "face": "gilded",
+      "cut": 0,
+      "anchor": "bottom-left",
+      "x": 100,
+      "y": 130,
+      "scale": 1.175,
+      "rot": 0,
+      "skew": 0,
+      "opacity": 1,
+      "blur": 0,
+      "orient": "horizontal",
+      "plate": "none",
+      "ink": "",
+      "accent": "",
+      "font": "",
+      "textScale": 1.15,
+      "effect": "",
+      "locked": false,
+      "hidden": false,
+      "props": {
+       "items": [
+        {
+         "text": "Vượt sông băng",
+         "done": true
+        },
+        {
+         "text": "Tìm ngọn hải đăng cuối",
+         "done": false
+        },
+        {
+         "text": "Giữ lửa tới sáng",
+         "done": false
+        }
+       ]
+      }
+     },
+     {
+      "id": "media",
+      "kind": "media",
+      "face": "gilded",
+      "cut": 0,
+      "anchor": "bottom",
+      "x": 50,
+      "y": 104,
+      "scale": 0.631,
+      "rot": 0,
+      "skew": 0,
+      "opacity": 1,
+      "blur": 0,
+      "orient": "horizontal",
+      "plate": "none",
+      "ink": "",
+      "accent": "",
+      "font": "",
+      "textScale": 1.22,
+      "effect": "",
+      "locked": false,
+      "hidden": false,
+      "props": {}
+     }
+    ]
+   },
+   "chibi": {
+    "enabled": true,
+    "cast": [
+     "frieren-mage"
+    ],
+    "size": 64,
+    "speed": 1
+   },
+   "trail": {
+    "kind": "snow",
+    "scope": "desktop",
+    "amount": 0.5,
+    "color": ""
+   },
+   "glass": {
+    "enabled": false,
+    "focus": 0.96,
+    "idle": 0.88
+   },
+   "palette": {
+    "mode": "fixed",
+    "dark": true,
+    "ground": "#0e1030",
+    "ink": "#f3eefc",
+    "muted": "#bdb8dc",
+    "accent": "#7ee0ff",
+    "accent2": "#c79bff"
+   }
+  }
+ },
+ {
+  "id": "mm-diem-ngam-hong",
+  "name": "Điểm ngắm hồng",
+  "collection": "Anime",
+  "author": "meomaybe",
+  "note": "Số cắt giấy vàng xanh dán lên nền hồng gắt, ngay trên đường ngắm.",
+  "builtIn": true,
+  "look": {
+   "wallpaper": {
+    "item": "img:style-anime-08",
+    "fit": "fill",
+    "weather": "",
+    "weatherAmount": 0.4,
+    "parallax": 0,
+    "params": {},
+    "perMonitor": {},
+    "filter": {
+     "blur": 0,
+     "brightness": 1,
+     "contrast": 1,
+     "saturation": 1,
+     "vignette": 0,
+     "tint": "#000000",
+     "tintAmount": 0
+    }
+   },
+   "taskbar": {
+    "enabled": true,
+    "edge": "bottom",
+    "align": "center",
+    "offset": 0,
+    "centerStart": true,
+    "shape": "bevel",
+    "height": 46,
+    "radius": 14,
+    "gap": 6,
+    "hug": false,
+    "monitors": "all",
+    "smallIcons": false,
+    "syncStartMenu": true,
+    "visualizer": 0,
+    "material": {
+     "kind": "tint",
+     "color": "#1d0812",
+     "color2": "#1d0812",
+     "opacity": 0.95,
+     "art": "",
+     "fit": "fill",
+     "posX": 0.5,
+     "posY": 0.5,
+     "zoom": 1,
+     "brightness": 1,
+     "gaze": true
+    },
+    "rim": {
+     "style": "notched",
+     "color": "#ffd23f",
+     "color2": "#46d7e8",
+     "width": 1.6,
+     "opacity": 0.95,
+     "glow": 0
+    },
+    "ornament": {
+     "kind": "chequer",
+     "color": "#ffffff",
+     "opacity": 0.9
+    },
+    "indicator": {
+     "style": "bar",
+     "color": "#ffd23f"
+    },
+    "hide": {
+     "start": false,
+     "search": true,
+     "taskView": true,
+     "weather": true,
+     "tray": false,
+     "clock": false,
+     "actionCenter": false,
+     "showDesktop": true
+    }
+   },
+   "widgets": {
+    "enabled": true,
+    "textScale": 1,
+    "layers": [
+     {
+      "id": "clock",
+      "kind": "clock",
+      "face": "popcut",
+      "cut": 0,
+      "anchor": "top-left",
+      "x": 1024,
+      "y": 92,
+      "scale": 0.462,
+      "rot": 0,
+      "skew": 0,
+      "opacity": 1,
+      "blur": 0,
+      "orient": "horizontal",
+      "plate": "none",
+      "ink": "",
+      "accent": "",
+      "font": "",
+      "textScale": 1.4,
+      "effect": "",
+      "locked": false,
+      "hidden": false,
+      "props": {}
+     },
+     {
+      "id": "quote",
+      "kind": "quote",
+      "face": "popcut",
+      "cut": 0,
+      "anchor": "bottom-right",
+      "x": 200,
+      "y": 114,
+      "scale": 0.959,
+      "rot": 0,
+      "skew": 0,
+      "opacity": 1,
+      "blur": 0,
+      "orient": "horizontal",
+      "plate": "none",
+      "ink": "",
+      "accent": "",
+      "font": "",
+      "textScale": 1,
+      "effect": "",
+      "locked": false,
+      "hidden": false,
+      "props": {
+       "text": "Thở ra.\nĐếm tới ba.",
+       "by": "Bài học số một"
+      }
+     },
+     {
+      "id": "battery",
+      "kind": "battery",
+      "face": "popcut",
+      "cut": 0,
+      "anchor": "bottom-right",
+      "x": 200,
+      "y": 390,
+      "scale": 0.635,
+      "rot": 0,
+      "skew": 0,
+      "opacity": 1,
+      "blur": 0,
+      "orient": "horizontal",
+      "plate": "none",
+      "ink": "",
+      "accent": "",
+      "font": "",
+      "textScale": 1.22,
+      "effect": "",
+      "locked": false,
+      "hidden": false,
+      "props": {}
+     }
+    ]
+   },
+   "chibi": {
+    "enabled": true,
+    "cast": [
+     "anya-esper"
+    ],
+    "size": 64,
+    "speed": 1
+   },
+   "trail": {
+    "kind": "pixel",
+    "scope": "desktop",
+    "amount": 0.5,
+    "color": ""
+   },
+   "glass": {
+    "enabled": false,
+    "focus": 0.96,
+    "idle": 0.88
+   },
+   "palette": {
+    "mode": "fixed",
+    "dark": true,
+    "ground": "#1d0812",
+    "ink": "#fff5ee",
+    "muted": "#d9b6bd",
+    "accent": "#ffd23f",
+    "accent2": "#46d7e8"
+   }
+  }
+ },
+ {
+  "id": "mm-vom-cua-do",
+  "name": "Vòm cửa đỏ",
+  "collection": "Anime",
+  "author": "meomaybe",
+  "note": "Hai mảnh giấy tròn và số cắt đứng canh hai bên vòm cửa.",
+  "builtIn": true,
+  "look": {
+   "wallpaper": {
+    "item": "img:style-anime-14",
+    "fit": "fill",
+    "weather": "",
+    "weatherAmount": 0.4,
+    "parallax": 0,
+    "params": {},
+    "perMonitor": {},
+    "filter": {
+     "blur": 0,
+     "brightness": 1,
+     "contrast": 1,
+     "saturation": 1,
+     "vignette": 0,
+     "tint": "#000000",
+     "tintAmount": 0
+    }
+   },
+   "taskbar": {
+    "enabled": true,
+    "edge": "bottom",
+    "align": "center",
+    "offset": 0,
+    "centerStart": true,
+    "shape": "floating",
+    "height": 46,
+    "radius": 6,
+    "gap": 6,
+    "hug": true,
+    "monitors": "all",
+    "smallIcons": false,
+    "syncStartMenu": true,
+    "visualizer": 0,
+    "material": {
+     "kind": "tint",
+     "color": "#1f0507",
+     "color2": "#1f0507",
+     "opacity": 0.95,
+     "art": "",
+     "fit": "fill",
+     "posX": 0.5,
+     "posY": 0.5,
+     "zoom": 1,
+     "brightness": 1,
+     "gaze": true
+    },
+    "rim": {
+     "style": "double",
+     "color": "#f0b94c",
+     "color2": "#7a1a1c",
+     "width": 1.2,
+     "opacity": 0.9,
+     "glow": 0
+    },
+    "ornament": {
+     "kind": "",
+     "color": "#ffffff",
+     "opacity": 0.8
+    },
+    "indicator": {
+     "style": "underline",
+     "color": "#f0b94c"
+    },
+    "hide": {
+     "start": false,
+     "search": true,
+     "taskView": true,
+     "weather": true,
+     "tray": false,
+     "clock": false,
+     "actionCenter": false,
+     "showDesktop": true
+    }
+   },
+   "widgets": {
+    "enabled": true,
+    "textScale": 1,
+    "layers": [
+     {
+      "id": "clock",
+      "kind": "clock",
+      "face": "popcut",
+      "cut": 2,
+      "anchor": "center",
+      "x": -630,
+      "y": -70,
+      "scale": 0.851,
+      "rot": 0,
+      "skew": 0,
+      "opacity": 1,
+      "blur": 0,
+      "orient": "horizontal",
+      "plate": "none",
+      "ink": "",
+      "accent": "",
+      "font": "",
+      "textScale": 1,
+      "effect": "",
+      "locked": false,
+      "hidden": false,
+      "props": {}
+     },
+     {
+      "id": "date",
+      "kind": "date",
+      "face": "popcut",
+      "cut": 0,
+      "anchor": "center",
+      "x": 580,
+      "y": -60,
+      "scale": 0.761,
+      "rot": 0,
+      "skew": 0,
+      "opacity": 1,
+      "blur": 0,
+      "orient": "horizontal",
+      "plate": "none",
+      "ink": "",
+      "accent": "",
+      "font": "",
+      "textScale": 1.07,
+      "effect": "",
+      "locked": false,
+      "hidden": false,
+      "props": {}
+     },
+     {
+      "id": "lyrics",
+      "kind": "lyrics",
+      "face": "popcut",
+      "cut": 0,
+      "anchor": "bottom",
+      "x": 580,
+      "y": 130,
+      "scale": 0.632,
+      "rot": 0,
+      "skew": 0,
+      "opacity": 1,
+      "blur": 0,
+      "orient": "horizontal",
+      "plate": "none",
+      "ink": "",
+      "accent": "",
+      "font": "",
+      "textScale": 1,
+      "effect": "",
+      "locked": false,
+      "hidden": false,
+      "props": {}
+     }
+    ]
+   },
+   "chibi": {
+    "enabled": true,
+    "cast": [
+     "sukuna-curse"
+    ],
+    "size": 64,
+    "speed": 1
+   },
+   "trail": {
+    "kind": "embers",
+    "scope": "desktop",
+    "amount": 0.5,
+    "color": ""
+   },
+   "glass": {
+    "enabled": false,
+    "focus": 0.96,
+    "idle": 0.88
+   },
+   "palette": {
+    "mode": "fixed",
+    "dark": true,
+    "ground": "#2a070a",
+    "ink": "#f9e8d2",
+    "muted": "#cfa695",
+    "accent": "#f0b94c",
+    "accent2": "#ff8465"
+   }
+  }
+ }
+]

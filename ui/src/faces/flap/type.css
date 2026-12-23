@@ -1,0 +1,8 @@
+/* The flaps are objects, so their black and cream stay; a trace of the accent ties the plastic to the picture. */
+.fl, .fl-house { --tile: color-mix(in oklab, #232427 95%, var(--accent)); --deep: color-mix(in oklab, #0e0f11 95%, var(--accent)); --chalk: #f4efe2; }
+.fl-txt { font-family: var(--font, 'Barlow Condensed'), 'Barlow Condensed', sans-serif; font-weight: 600; font-size: calc(22px * var(--t)); line-height: 1.24; margin: 0; }
+.fl-dim { color: var(--muted); }
+/* A flap that carries colour: the only place, besides a turning flap, where a board shows any. */
+.fl-chip { font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: calc(20px * var(--t)); line-height: 1.2; margin: 0; width: max-content; padding: calc(5px * var(--t)) calc(11px * var(--t)); color: var(--ground); border-radius: 2px;
+  background: linear-gradient(#0000 calc(50% - .5px), #0005 calc(50% - .5px) calc(50% + .5px), #0000 calc(50% + .5px)), var(--accent); }
+.fl-chip.off { background: linear-gradient(#0000 calc(50% - .5px), #000 calc(50% - .5px) calc(50% + .5px), #0000 calc(50% + .5px)), var(--tile); color: #c9c5ba; }

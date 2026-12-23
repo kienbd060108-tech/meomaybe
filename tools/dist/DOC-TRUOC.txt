@@ -1,0 +1,71 @@
+================================================================================
+meomaybe 7.0 — Windows 10 x64 (build 19041–21999 / 2004–22H2)
+================================================================================
+
+[TIẾNG VIỆT]
+
+GHI CHÚ:
+Đây là dự án cá nhân làm để tự dùng hằng ngày nên chắc chắn vẫn còn lỗi vặt và
+nhiều điểm chưa hoàn thiện. Rất mong nhận được góp ý / báo lỗi từ mọi người qua
+GitHub Issues: https://github.com/kienbd060108-tech/meomaybe
+
+CÁCH MỞ / CÀI ĐẶT:
+1. Giải nén toàn bộ file ZIP ra một thư mục (KHÔNG chạy trực tiếp trong file ZIP).
+2. Cách 1 (Khuyên dùng): Bấm đúp "CaiDat-meomaybe-7.bat" để tự cài vào
+   %LOCALAPPDATA%\Programs\meomaybe7, tạo lối tắt "meomaybe 7" ngoài Desktop và mở app.
+   Cách 2 (Portable): Vào thư mục "meomaybe" và bấm đúp trực tiếp "meomaybe.exe".
+3. Nếu Windows SmartScreen hiện "Windows protected your PC" (vì app cá nhân chưa
+   mua chữ ký số): bấm "More info" -> "Run anyway".
+4. Lần đầu mở, app chưa thay đổi gì trên máy. Hãy chọn một bộ cảnh để bắt đầu.
+
+PHÍM TẮT DÙNG HẰNG NGÀY:
+- Ctrl + Shift + M : Mở hoặc ẩn bảng điều khiển.
+- Ctrl + Alt + E   : Chỉnh widget trực tiếp trên màn hình (bấm Esc để xong).
+- Ctrl + K         : Tìm nhanh mọi thứ trong bảng điều khiển (gõ không dấu được).
+- Dấu X chỉ ẩn xuống khay hệ thống. Muốn tắt hẳn: bấm phải biểu tượng ở khay ->
+  chọn "Tắt hẳn và trả Windows về như cũ".
+
+NẾU CÓ GÌ LẠ / KHÔI PHỤC:
+Chạy "meomaybe\Khoi-phuc.bat" (hoặc chạy meomaybe.exe --restore).
+Thao tác này trả taskbar, hình nền và cửa sổ về mặc định, KHÔNG xóa cấu hình hay ảnh.
+
+AN TOÀN KHI CHƠI GAME:
+Mặc định app không can thiệp vào League of Legends, VALORANT và các game có
+anti-cheat. Dịch vụ chống gian lận luôn bị chặn kể cả khi bạn cho phép game.
+
+--------------------------------------------------------------------------------
+
+[ENGLISH]
+
+NOTE:
+This is a personal project built primarily for my own daily desktop setup, so
+there may still be rough edges or bugs. Feedback, bug reports, and feature ideas
+are warmly welcomed on GitHub: https://github.com/kienbd060108-tech/meomaybe
+
+HOW TO INSTALL / RUN:
+1. Extract the entire ZIP archive to a folder (do NOT run directly inside the ZIP).
+2. Option 1 (Recommended): Double-click "CaiDat-meomaybe-7.bat" to install to
+   %LOCALAPPDATA%\Programs\meomaybe7, create a "meomaybe 7" Desktop shortcut,
+   and launch the app automatically.
+   Option 2 (Portable): Open the "meomaybe" folder and double-click "meomaybe.exe".
+3. If Windows SmartScreen displays "Windows protected your PC" (unsigned personal
+   build): click "More info" -> "Run anyway".
+4. On first launch, nothing on your system is changed yet. Pick a preset scene to start.
+
+DAILY SHORTCUTS:
+- Ctrl + Shift + M : Show or hide the control HUD.
+- Ctrl + Alt + E   : Edit widgets directly on the desktop (press Esc when done).
+- Ctrl + K         : Quick command search inside the HUD.
+- Clicking X minimizes to the system tray. To quit completely and restore Windows:
+  right-click the tray icon -> "Tắt hẳn và trả Windows về như cũ".
+
+RECOVERY / RESTORE:
+Double-click "meomaybe\Khoi-phuc.bat" (or run "meomaybe.exe --restore").
+This restores your taskbar, wallpaper, and window effects without deleting your
+settings or wallpaper library.
+
+REQUIREMENTS & GAMING SAFETY:
+- Windows 10 64-bit (2004–22H2, build 19041–21999) + Microsoft Edge WebView2
+  (pre-installed on most updated Windows 10 PCs).
+- Anti-cheat games (League of Legends, VALORANT, etc.) are excluded by default;
+  anti-cheat services are always blocked from glass/window hooks.

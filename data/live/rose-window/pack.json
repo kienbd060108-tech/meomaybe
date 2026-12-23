@@ -1,0 +1,57 @@
+{
+ "id": "rose-window",
+ "name": "Cửa kính hoa hồng",
+ "style": "gothic",
+ "note": "Cửa sổ kính màu trong thánh đường tối, bụi bay trong luồng sáng, nến cháy bên dưới.",
+ "palette": [
+  "#07060a",
+  "#1d2f6e",
+  "#a3182e",
+  "#e2912f",
+  "#ffe3b0"
+ ],
+ "quiet": "left",
+ "thumb": "thumb.jpg",
+ "params": [
+  {
+   "id": "shaft",
+   "label": "Luồng sáng",
+   "min": 0,
+   "max": 2,
+   "step": 0.05,
+   "value": 1
+  },
+  {
+   "id": "dust",
+   "label": "Bụi",
+   "min": 0,
+   "max": 1.5,
+   "step": 0.05,
+   "value": 1
+  },
+  {
+   "id": "candle",
+   "label": "Ánh nến",
+   "min": 0,
+   "max": 1.6,
+   "step": 0.05,
+   "value": 1
+  },
+  {
+   "id": "fps",
+   "label": "Khung hình mỗi giây",
+   "min": 15,
+   "max": 60,
+   "step": 5,
+   "value": 30
+  },
+  {
+   "id": "res",
+   "label": "Độ nét",
+   "min": 0.5,
+   "max": 1,
+   "step": 0.05,
+   "value": 1
+  }
+ ]
+}

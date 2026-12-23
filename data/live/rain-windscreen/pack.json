@@ -1,0 +1,57 @@
+{
+ "id": "rain-windscreen",
+ "name": "Mưa trên kính lái",
+ "style": "cars-jdm",
+ "note": "Ngồi trong xe đêm mưa: từng giọt nước bẻ cong đèn phố, có cần gạt nước.",
+ "palette": [
+  "#05070c",
+  "#14243a",
+  "#e0352b",
+  "#ffa23e",
+  "#cfe6ff"
+ ],
+ "quiet": "top",
+ "thumb": "thumb.jpg",
+ "params": [
+  {
+   "id": "rain",
+   "label": "Lượng mưa",
+   "min": 0.1,
+   "max": 2,
+   "step": 0.05,
+   "value": 1
+  },
+  {
+   "id": "wiper",
+   "label": "Gạt nước (lần mỗi phút)",
+   "min": 0,
+   "max": 40,
+   "step": 1,
+   "value": 6
+  },
+  {
+   "id": "traffic",
+   "label": "Xe trên phố",
+   "min": 0,
+   "max": 2,
+   "step": 0.05,
+   "value": 1
+  },
+  {
+   "id": "fps",
+   "label": "Khung hình mỗi giây",
+   "min": 15,
+   "max": 60,
+   "step": 5,
+   "value": 30
+  },
+  {
+   "id": "res",
+   "label": "Độ nét",
+   "min": 0.5,
+   "max": 1,
+   "step": 0.05,
+   "value": 1
+  }
+ ]
+}

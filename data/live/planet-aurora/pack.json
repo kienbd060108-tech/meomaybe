@@ -1,0 +1,57 @@
+{
+ "id": "planet-aurora",
+ "name": "Cực quang quỹ đạo",
+ "style": "space-cosmic",
+ "note": "Rìa hành tinh ban đêm: màn cực quang đứng trên khí quyển, đèn thành phố trôi qua bên dưới.",
+ "palette": [
+  "#03060d",
+  "#0f3a66",
+  "#25d69a",
+  "#9a5be0",
+  "#ffcf8a"
+ ],
+ "quiet": "top-left",
+ "thumb": "thumb.jpg",
+ "params": [
+  {
+   "id": "speed",
+   "label": "Tốc độ bay",
+   "min": 0,
+   "max": 3,
+   "step": 0.05,
+   "value": 1
+  },
+  {
+   "id": "aurora",
+   "label": "Cực quang",
+   "min": 0,
+   "max": 2,
+   "step": 0.05,
+   "value": 1
+  },
+  {
+   "id": "city",
+   "label": "Đèn thành phố",
+   "min": 0,
+   "max": 2,
+   "step": 0.05,
+   "value": 1
+  },
+  {
+   "id": "fps",
+   "label": "Khung hình mỗi giây",
+   "min": 15,
+   "max": 60,
+   "step": 5,
+   "value": 30
+  },
+  {
+   "id": "res",
+   "label": "Độ nét",
+   "min": 0.5,
+   "max": 1,
+   "step": 0.05,
+   "value": 1
+  }
+ ]
+}

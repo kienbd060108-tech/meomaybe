@@ -1,0 +1,11 @@
+/* Cormorant's own figures hang below the line. This cut of the ten lining ones (figures.py, 3 KB) stands on it. */
+@font-face { font-family: 'Cormorant Figures'; font-weight: 300 700; font-display: swap; src: url('./figures.woff2') format('woff2'); unicode-range: U+30-39; }
+.ep-num, .ep-ttl { font-family: var(--font, 'Cormorant Figures', 'Cormorant Variable'), 'Cormorant Variable', serif; font-weight: 560; margin: 0; }
+.ep-num { line-height: .9; letter-spacing: -.025em; text-box: trim-both cap alphabetic; }
+.ep-ttl { line-height: 1.12; letter-spacing: -.005em; }
+.ep-txt { font-family: 'Jura Variable', sans-serif; font-weight: 600; font-size: calc(18px * var(--t)); line-height: 1.42; margin: 0; }
+.ep-dim { color: var(--muted); }
+.ep-hot { color: var(--accent); }
+.ep-svg { display: block; overflow: visible; flex: none; }
+.ep-svg text { font-family: 'Jura Variable', sans-serif; font-weight: 600; fill: var(--ink); text-anchor: middle; dominant-baseline: central; }
+.ep-it { font-style: italic; font-family: var(--font, 'Cormorant Variable'), 'Cormorant Variable', serif; }

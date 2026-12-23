@@ -1,0 +1,11 @@
+[package]
+name = "mm-dev"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+mm-core = { path = "../crates/core" }
+serde_json.workspace = true
+parking_lot.workspace = true
+ureq = "3"

@@ -1,0 +1,54 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><title>Trăng máu</title><body><script src="../_kit/kit.js"></script><script>
+/* A drowned forest under a red moon. Trees are grown once on canvas as masks, each layer with its own waterline;
+   the shader mirrors every layer about that line and breaks the mirror with ripples. Crows are real wings. */
+const NC=22;
+MM.run({
+pack:{id:'crimson-moon',name:'Trăng máu',style:'gothic',note:'Rừng cây chết ngập nước dưới trăng đỏ, đàn quạ bay qua, mặt hồ soi bóng.',palette:['#060407','#2a0c14','#8f1420','#e2442f','#ffd0a6'],quiet:'left',
+ params:[{id:'crows',label:'Đàn quạ',min:0,max:22,step:1,value:16},{id:'mist',label:'Sương',min:0,max:2,step:.05,value:1},{id:'ripple',label:'Gợn nước',min:0,max:2,step:.05,value:1}]},
+init(k){
+ this.moon=k.prog(`uniform vec4 uC;void main(){vec2 p=(uv-.5)*2.;float r=length(p)/.96;float z=sqrt(max(0.,1.-r*r));vec2 s=p/(1.+.35*z);float m=fbm(s*2.3+7.,6),m2=fbm(s*5.5+2.,5);float mare=ss(.47,.62,m);float cr=0.;for(int i=0;i<16;i++){vec3 h=h32(vec2(float(i),5.));vec2 c=(h.xy-.5)*1.7;float R=.03+.09*h.z*h.z;float d=length(s*1.25-c)/R;cr+=ss(1.15,.98,d)*(-.12)+ss(.14,.0,abs(d-1.05))*.22*(1.+dot(normalize(s*1.25-c),vec2(-.6,.6)));}
+  float ray=pow(sat(1.-abs(sin(atan(s.y+.42,s.x-.18)*9.+m*6.))),6.)*exp(-length(s-vec2(.18,-.42))*2.6);float b=(.78+.35*m2-.40*mare+cr+ray*.35)*(.50+.50*pow(z,.45));float a=ss(1.,.985,r);o=vec4(b*a,mare*a,0,a);}`);
+ this.back=k.prog(`uniform sampler2D uMo,uT0,uT1,uT2;uniform vec4 uC;uniform float uMi,uRi;
+ vec3 sky(vec2 q){vec2 p=q*vec2(uAsp,1);vec2 d=p-uC.xy;float r=length(d);vec3 c=mix(uPal[1]*1.15,uPal[0]*1.2+uPal[1]*.22,ss(.35,1.05,q.y));c+=uPal[2]*.40*exp(-r*2.9)+uPal[3]*.22*exp(-max(r-uC.z,0.)*9.);
+  vec4 m=texture(uMo,d/uC.z*.5*.96+.5);if(r<uC.z*1.04){vec3 mc=mix(uPal[3],uPal[4],sat(m.r*m.r*1.05-.12))*(.35+1.35*m.r);mc=mix(mc,uPal[2]*1.2,m.g*.42);c=mix(c,mc*.80,m.a);}
+  /* torn cloud bands cross the disk */
+  float n=N(vec2(p.x*.17+uT*.0014,q.y*1.05)).r,n2=N(vec2(p.x*.46-uT*.0010,q.y*2.9)+n*.25).r;float b=ss(.47,.72,n*.55+n2*.5)*ss(.34,.5,q.y);float lit=exp(-max(r-uC.z*.7,0.)*3.4);float ed=ss(.47,.56,n*.55+n2*.5)*ss(.66,.55,n*.55+n2*.5);c=mix(c,uPal[0]*.9+uPal[1]*.55*(1.-q.y*.6)+uPal[2]*.30*lit,b*.80);c+=uPal[3]*ed*lit*.22*ss(.34,.5,q.y);return c;}
+ /* one tree layer: mask over what is behind it, base line y0, haze */
+ vec3 lay(vec3 c,sampler2D t,vec2 q,float hz,float sh){vec4 m=texture(t,q+vec2(sh,0));vec2 p=q*vec2(uAsp,1);float r=length(p-uC.xy);vec3 b=mix(uPal[0]*.55,uPal[1]*1.05+uPal[2]*.24*exp(-r*1.5),hz);b+=uPal[3]*m.r*.16*exp(-r*1.8);return mix(c,b,m.a);}
+ vec3 fog(vec3 c,vec2 q,float y0,float w,float a,float s){vec2 p=q*vec2(uAsp,1);float n=N(vec2(p.x*.22+uT*.0022*s,q.y*.9+s)).r,n2=N(vec2(p.x*.6-uT*.0030*s,q.y*2.+s*3.)).r;float f=exp(-pow((q.y-y0)/w,2.))*ss(.30,.75,n*.6+n2*.5)*a*uMi;float r=length(p-uC.xy);return mix(c,uPal[1]*1.15+uPal[2]*(.16+.55*exp(-r*2.1)),sat(f));}
+ vec3 scene(vec2 q,float mir,vec2 w){vec3 c=sky(q+w);float sx=(uM.x-.5)*.006*uM.w;c=fog(c,q,.36,.09,.55,1.);c=lay(c,uT0,q+w,.62,sx*.3);c=fog(c,q,.35,.055,.95,2.);vec2 q1=q;if(mir>.5)q1.y=q.y-.036;c=lay(c,uT1,q1+w*1.2,.24,sx*.7);c=fog(c,q,.31,.045,.70,3.);if(mir>.5)q1.y=q.y-.125;c=lay(c,uT2,q1+w*1.4,.02,sx*1.4);return c;}
+ void main(){float hz=.345;vec3 c;if(uv.y>hz){c=scene(uv,0.,vec2(0));}else{float d=hz-uv.y;float z=1./(d+.035);vec2 p=vec2(uv.x*uAsp-uC.x,0);float a=N(vec2(p.x*z*.035+uT*.0012,z*.11+uT*.0040)).r-.5,b=N(vec2(p.x*z*.10-uT*.0018,z*.30-uT*.008)).r-.5;
+   /* rings from the pointer and from drips */
+   float rg=0.;vec2 mq=vec2((uv.x-uM.x)*uAsp,(uv.y-uM.y)*3.4);float md=length(mq);rg+=sin(md*70.-uT*7.)*exp(-md*9.)*uM.w*step(uM.y,hz)*1.4;for(int i=0;i<4;i++){float f=float(i),tt=uT*.16+f*.27,id=floor(tt),ph=fract(tt);vec2 h=h22(vec2(id,f*7.));vec2 e=vec2((uv.x-(.12+.80*h.x))*uAsp,(uv.y-(.04+.24*h.y))*3.6);float l=length(e);rg+=sin((l-ph*.35)*95.)*exp(-abs(l-ph*.35)*34.)*(1.-ph)*1.1;}
+   float amp=uRi*(.012+.10*d);vec2 w=vec2(a*.55+b*.35+rg*.10,a*.9+b*.8+rg*.22)*amp;vec2 q=vec2(uv.x,2.*hz-uv.y);vec3 r=scene(q,1.,w);float fr=mix(.95,.42,ss(0.,.34,d));c=r*fr*mix(vec3(1),vec3(1.0,.82,.80),.6)+uPal[1]*.05;
+   /* the red path of the moon */
+   float gl=ss(.10,.32,a*.9+b*1.1+rg*.12);c+=mix(uPal[3],uPal[4],.25)*gl*exp(-pow((uv.x*uAsp-uC.x)/(.10+d*.55),2.))*.85*ss(0.,.05,d);
+   /* trunks nearer than the horizon stand in front of the water */
+   vec4 t1=texture(uT1,uv),t2=texture(uT2,uv);c=lay(c,uT1,uv,.24,0.);c=fog(c,uv,.325,.030,.8,2.5);c=lay(c,uT2,uv,.02,0.);
+   c=fog(c,uv,.335,.028,.9,4.);c=mix(c,c+uPal[1]*.10,ss(.02,.0,abs(d)));}
+  o=vec4(c,1);}`);
+ const V=[];for(const s of[-1,1])V.push(0,.16,0, 0,-.14,0, s*.42,.20,.42, s*.42,.20,.42, 0,-.14,0, s*.46,-.12,.46, s*.42,.20,.42, s*.46,-.12,.46, s*1.0,-.02,1., s*.46,-.12,.46, s*1.0,-.02,1., s*.80,-.20,.8, s*1.0,-.02,1.,s*.78,.12,.78,s*.42,.20,.42);
+ V.push(-.075,.2,0,.075,.2,0,0,.40,0, -.075,.2,0,.075,.2,0,-.05,-.2,0, .075,.2,0,-.05,-.2,0,.05,-.2,0, -.05,-.2,0,.05,-.2,0,-.11,-.46,0, .05,-.2,0,-.11,-.46,0,.11,-.46,0);
+ this.bi=new Float32Array(NC*8);this.cm=k.mesh(new Float32Array(V),[3],this.bi,[4,4]);
+ this.crow=k.prog(`uniform vec4 uC;void main(){float r=length(vP-uC.xy);o=vec4(mix(uPal[0]*.35,uPal[1]*.8+uPal[2]*.2*exp(-r*2.),vF),1);}`,`layout(location=0) in vec3 a;layout(location=1) in vec4 b;layout(location=2) in vec4 c;out vec2 vP;out float vF;void main(){float f=sin(c.x)*c.y;vec3 q=vec3(a.x,a.y,0.);float w=abs(a.x);q.x=a.x*cos(f*.75);q.z=w*sin(f*.95)+max(0.,w-.45)*sin(f-.7)*.6*c.y;
+  /* seen from below and to the side: tilt the flat bird, then turn it */
+  vec2 s=vec2(q.x,q.y*.62+q.z*.78);float ca=cos(b.z),sa=sin(b.z);s=mat2(ca,sa,-sa,ca)*s*b.w;vP=b.xy+s;vF=c.z;gl_Position=vec4(vP.x/uAsp*2.-1.,vP.y*2.-1.,0,1);}`,'in vec2 vP;in float vF;out vec4 o;');
+ this.fin=k.prog(`uniform sampler2D uS,uG;void main(){vec3 c=texture(uS,uv).rgb+texture(uG,uv).rgb*.10;vec2 q=uv-vec2(.56,.52);c*=1.-dot(q,q)*1.05;vec3 s=toS(film(c*1.4));s+=grain(gl_FragCoord.xy,uT)*.016;o=vec4(dith(s),1);}`);
+},
+grove(g,w,h,L,k){const U=h;g.lineCap='round';g.lineJoin='round';
+ const br=(x,y,a,l,wd,d)=>{let px=x,py=y;const n=4;g.strokeStyle='#000';for(let i=0;i<n;i++){a+=(k.rnd()-.5)*.42;const x2=px+Math.cos(a)*l/n,y2=py-Math.sin(a)*l/n;g.lineWidth=Math.max(.7,wd*(1-.32*i/n));g.beginPath();g.moveTo(px,py);g.lineTo(x2,y2);g.stroke();if(wd>U*.004){g.strokeStyle='rgb(255,0,0)';g.globalAlpha=.8;g.lineWidth=wd*.16;g.beginPath();g.moveTo(px+wd*.34,py);g.lineTo(x2+wd*.28,y2);g.stroke();g.globalAlpha=1;g.strokeStyle='#000';}px=x2;py=y2;if(d>0&&i>0&&k.rnd()<.62)br(px,py,a+(k.rnd()<.5?-1:1)*(.45+.65*k.rnd()),l*(.42+.25*k.rnd()),wd*.46,d-1);}
+  if(d>0)for(const s of[-1,1])br(px,py,a+s*(.25+.4*k.rnd()),l*(.55+.25*k.rnd()),wd*.58,d-1);};
+ const tree=(u,y,H,W,d)=>{const x=u*w,b=h-y*U;g.fillStyle='#000';g.beginPath();g.moveTo(x-W*1.5*U,b+2);g.quadraticCurveTo(x-W*.6*U,b-W*1.2*U,x-W*.5*U,b-W*4*U);g.lineTo(x+W*.5*U,b-W*4*U);g.quadraticCurveTo(x+W*.6*U,b-W*1.2*U,x+W*1.7*U,b+2);g.fill();br(x,b-W*2.5*U,1.571+(k.rnd()-.5)*.16,H*U,W*U,d);};
+ if(L===0){for(let i=0;i<46;i++)tree((i+k.rnd())/46,.345,.07+.13*k.rnd(),.0028+.003*k.rnd(),2);g.fillStyle='#000';g.beginPath();g.moveTo(0,h*.655);for(let x=0;x<=w;x+=6)g.lineTo(x,h*(.655-.012-.022*Math.abs(Math.sin(x/w*7+1)*Math.sin(x/w*19))));g.lineTo(w,h*.655);g.fill();}
+ if(L===1)for(const [u,y,H,W]of[[.045,.325,.30,.013],[.175,.332,.17,.008],[.30,.336,.13,.006],[.475,.330,.22,.009],[.80,.332,.20,.009],[.885,.322,.33,.013],[.985,.328,.24,.010]])tree(u,y,H,W,4);
+ if(L===2){tree(.945,.215,.50,.030,5);tree(.015,.245,.34,.020,5);const s=(u,y,H,W)=>{const x=u*w,b=h-y*U;g.fillStyle='#000';g.beginPath();g.moveTo(x-W*U,b);g.lineTo(x-W*.7*U,b-H*U);g.lineTo(x-W*.2*U,b-H*.82*U);g.lineTo(x+W*.1*U,b-H*1.1*U);g.lineTo(x+W*.6*U,b-H*.7*U);g.lineTo(x+W*U,b);g.fill();};s(.60,.255,.055,.011);s(.70,.225,.085,.014);
+  /* perched crows */const c=(u,y,z,f)=>{const x=u*w,b=h-y*U,r=z*U;g.save();g.translate(x,b);g.scale(f*r,r);g.fillStyle='#000';g.beginPath();g.moveTo(-.95,.55);g.quadraticCurveTo(-.4,-.15,.0,-.42);g.quadraticCurveTo(.12,-.85,.42,-.84);g.lineTo(.92,-.64);g.lineTo(.55,-.52);g.quadraticCurveTo(.55,.0,.15,.32);g.lineTo(-.35,.42);g.fill();g.fillRect(-.05,.25,.07,.4);g.fillRect(.10,.22,.07,.42);g.restore();};c(.702,.325,.018,-1);c(.602,.318,.014,1);}},
+size(k){const a=k.asp;this.C=[(a>1.2?.635:.5)*a,.60,Math.min(.215,a*.28)];this.mo=k.rt(k.h*.6,k.h*.6,'rgba8');k.use(this.moon).full(this.mo);this.T=[0,1,2].map(L=>{k.seed(40+L*3);return k.paint(k.w,k.h,(g,w,h)=>this.grove(g,w,h,L,k));});this.s=k.rt(k.w,k.h,'r11');this.b=k.bloom(k.w/4,k.h/4,5);},
+draw(k){const C=this.C,I=this.bi,t=k.t,a=k.asp;k.use(this.back).tex('uMo',this.mo).tex('uT0',this.T[0]).tex('uT1',this.T[1]).tex('uT2',this.T[2]).f4('uC',C[0],C[1],C[2],0).f1('uMi',k.p.mist).f1('uRi',k.p.ripple*(1+k.a.bass)).full(this.s);
+ /* the flock streams past the moon in a loose spiral */
+ for(let i=0;i<NC;i++){const o=i*8,z=.35+.65*((i*.618)%1),sp=.05+.02*((i*.37)%1),f=t*sp*(1.1-.3*z)+i*.83,far=i%3===0,R=(far?.20:.36)+.10*Math.sin(i*2.1),cx=C[0]+.02*Math.sin(t*.05),cy=C[1]+.03;const x=cx+Math.cos(f)*R*1.45+.05*Math.sin(f*3.1+i),y=cy+Math.sin(f)*R*.42+.06*Math.sin(f*2.3+i*1.7)+.05*((i%5)/5-.4),dx=-Math.sin(f)*R*1.45+.155*Math.cos(f*3.1+i),dy=Math.cos(f)*R*.42+.138*Math.cos(f*2.3+i*1.7);
+  const gl=Math.max(0,Math.sin(t*.35+i*1.9));I[o]=x;I[o+1]=y;I[o+2]=Math.atan2(dy*.7,dx)-Math.PI/2;I[o+3]=.018+.048*z*z;I[o+4]=t*(8.5-3*z)*1+i*1.3;I[o+5]=.25+.75*(1-gl*gl);I[o+6]=far?.45:.05;I[o+7]=0;}
+ this.cm.upload(I);k.into(this.s).use(this.crow).f4('uC',C[0],C[1],C[2],0);if(k.p.crows>0)this.cm.draw('TRIANGLES',Math.round(k.p.crows));
+ this.b.run(this.s,.35,1);k.use(this.fin).tex('uS',this.s).tex('uG',this.b).full(null);}
+});
+</script></body></html>

@@ -1,0 +1,57 @@
+{
+ "id": "deep-jelly",
+ "name": "Sứa biển sâu",
+ "style": "nature-landscape",
+ "note": "Sứa phát sáng trôi dưới tia nắng xuyên nước, bong bóng nổi lên theo con trỏ.",
+ "palette": [
+  "#02101f",
+  "#06406b",
+  "#18a3b8",
+  "#ff8fb4",
+  "#e9fbff"
+ ],
+ "quiet": "left",
+ "thumb": "thumb.jpg",
+ "params": [
+  {
+   "id": "speed",
+   "label": "Nhịp bơi",
+   "min": 0.3,
+   "max": 2,
+   "step": 0.05,
+   "value": 1
+  },
+  {
+   "id": "rays",
+   "label": "Tia nắng",
+   "min": 0,
+   "max": 2,
+   "step": 0.05,
+   "value": 1
+  },
+  {
+   "id": "bub",
+   "label": "Bong bóng",
+   "min": 0,
+   "max": 2,
+   "step": 0.05,
+   "value": 1
+  },
+  {
+   "id": "fps",
+   "label": "Khung hình mỗi giây",
+   "min": 15,
+   "max": 60,
+   "step": 5,
+   "value": 30
+  },
+  {
+   "id": "res",
+   "label": "Độ nét",
+   "min": 0.5,
+   "max": 1,
+   "step": 0.05,
+   "value": 1
+  }
+ ]
+}
