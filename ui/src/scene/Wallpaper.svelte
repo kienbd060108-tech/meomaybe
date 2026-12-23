@@ -20,11 +20,16 @@
   let layers = $state<Layer[]>([])
   let keys = 0
   const wanted = $derived(wall.item)
+  // An online picture shows its small copy until the real one is in.
+  let arrived = $state(0)
+  onMount(() => on<{ id: string; done: number; total: number }>('download', d => { if (d.id === wanted && d.total && d.done >= d.total) { items.delete(d.id); arrived++ } }))
 
   $effect(() => {
     const id = wanted
+    void arrived
     let live = true
     getItem(id).then(item => {
+      if (!item.src) items.delete(id)
       if (!live) return
       // A quick run of changes keeps only what is visible plus the newest.
       layers = [...layers.filter(l => l.ready).slice(-1), { key: ++keys, item, ready: false, w: item.w || 1920, h: item.h || 1080 }]
@@ -76,7 +81,7 @@
       {:else if (l.item.kind === 'live' || l.item.kind === 'scene') && !mini}
         <iframe title={l.item.name} src={asset(l.item.src)} sandbox="allow-scripts allow-same-origin" onload={() => shown(l)} {@attach live}></iframe>
       {:else}
-        <img src={asset(l.item.kind === 'image' || l.item.kind === 'gif' ? l.item.src : l.item.thumb)} alt="" decoding="async" draggable="false" style:object-fit={fit} onerror={() => lost(l)} onload={async e => { const i = e.currentTarget as HTMLImageElement; await i.decode().catch(() => {}); shown(l, i.naturalWidth, i.naturalHeight) }} />
+        <img src={asset(l.item.kind === 'image' || l.item.kind === 'gif' ? l.item.src || l.item.thumb : l.item.thumb)} alt="" decoding="async" draggable="false" style:object-fit={fit} onerror={() => lost(l)} onload={async e => { const i = e.currentTarget as HTMLImageElement; await i.decode().catch(() => {}); shown(l, i.naturalWidth, i.naturalHeight) }} />
       {/if}
     </div>
   {/each}

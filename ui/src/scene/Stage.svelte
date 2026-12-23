@@ -5,11 +5,15 @@
   import { feed, startFeeds } from '../lib/data.svelte'
   import { patch } from '../lib/state.svelte'
   import Editor from './Editor.svelte'
+  import Fused from './Fused.svelte'
+  import { makePlates } from './plates.svelte'
   import Frame from './Frame.svelte'
   import Overlay from './Overlay.svelte'
   import Wallpaper, { type Item } from './Wallpaper.svelte'
   import { axis, type Area } from './place'
   import { sample, type Tone } from './tone'
+  import { asset } from '../lib/api'
+  import { sceneOf } from '../canh/meta'
 
   type Target = { type: 'wallpaper' } | { type: 'widget'; id: string }
   let { look, mode, selected, onselect, onchange, paused = false, onready, onlayers = layers => patch('/look/widgets/layers', layers), onleave }: {
@@ -46,6 +50,16 @@
   })
 
   const layers = $derived(look.widgets.enabled || mode === 'edit' ? look.widgets.layers : [])
+  /** The scene whose own picture is on screen: its foreground can cover the widgets that live behind it. */
+  const scene = $derived.by(() => {
+    const { item, parallax, filter } = look.wallpaper
+    const s = layers.map(l => sceneOf(l.face.slice(5))).find(s => s?.item === item)
+    return s?.fg && !parallax && !filter.blur ? s : undefined
+  })
+  const behind = (w: Widget) => !!scene && w.face === `canh-${scene.n}` && !w.props.front
+  const visible = $derived(layers.filter(w => !w.hidden && !(mode === 'desktop' && silent(w))))
+  const tint = $derived.by(() => { const f = look.wallpaper.filter; return `brightness(${f.brightness}) contrast(${f.contrast}) saturate(${f.saturation})` })
+  const plates = makePlates()
   let pick = $state<string>()
   $effect(() => { pick = selected })
   const choose = (t: Target) => { pick = t.type === 'widget' ? t.id : undefined; onselect?.(t) }
@@ -59,21 +73,43 @@
     choose({ type: 'widget', id: w.id })
     if (onchange && !w.locked && !(e.target as Element).closest('[data-live]')) editor?.drag(e, w)
   }
+  /** The desktop lies under the icons, where Windows sends no mouse. The core reports the pointer instead, and this turns it into presses. */
+  let stage = $state<HTMLElement>(), hot: Element | null = null, wasDown = false
+  $effect(() => {
+    const p = feed.pointer
+    if (mode !== 'desktop' || !stage) return
+    const init = p ? { bubbles: true, clientX: p.x * width, clientY: p.y * height, pointerId: 1, isPrimary: true, button: 0 } : null
+    const down = !!p?.down
+    if (init && down && !wasDown) { hot = document.elementFromPoint(init.clientX, init.clientY)?.closest('[data-act],[data-live]') ?? null; hot?.dispatchEvent(new PointerEvent('pointerdown', init)) }
+    else if (init && down) hot?.dispatchEvent(new PointerEvent('pointermove', init))
+    else if (wasDown && hot) {
+      hot.dispatchEvent(new PointerEvent('pointerup', init ?? { bubbles: true }))
+      if (init && hot.contains(document.elementFromPoint(init.clientX, init.clientY))) hot.dispatchEvent(new MouseEvent('click', init))
+      hot = null
+    }
+    wasDown = down
+  })
   const put = (w: Widget, props: Record<string, any>) => onchange?.(w.id, { props: { ...$state.snapshot(w.props), ...props } })
   /** With no music the desktop keeps its composition instead of saying so in every corner; editing still shows the place. */
-  const silent = (w: Widget) => w.kind === 'lyrics' ? !feed.lyrics : (w.kind === 'media' || w.kind === 'vinyl') && !feed.media
+  const silent = (w: Widget) => w.kind === 'lyrics' ? !feed.lyrics : (w.kind === 'media' || w.kind === 'vinyl' || w.kind === 'coverflow') && !feed.media
 </script>
 
+{#snippet frame(w: Widget, plane: 'back' | 'front' = 'back')}
+  <Frame {w} {plane} {plates} area={areaOf(w)} scale={look.widgets.textScale} palette={look.palette} filter={look.wallpaper.filter} {tone} picture={pic} edit={mode === 'edit'} live={touchable} held={paused} selected={pick === w.id} onpick={e => press(e, w)} set={p => put(w, p)} />
+{/snippet}
 <!-- svelte-ignore a11y_no_static_element_interactions -->
-<div class={['stage', { touchable }]} style:background={look.palette.ground} bind:clientWidth={width} bind:clientHeight={height} onpointerdown={() => { if (touchable) choose({ type: 'wallpaper' }) }}>
+<div class={['stage', { touchable }]} bind:this={stage} style:background={look.palette.ground} bind:clientWidth={width} bind:clientHeight={height} onpointerdown={() => { if (touchable) choose({ type: 'wallpaper' }) }}>
   {#if width}
     <Wallpaper wall={look.wallpaper} palette={look.palette} mini={mode === 'mini'} {held} {width} {height} {focus} onpicture={p => { picture = p }} {onready} />
     <Overlay kind={look.wallpaper.weather} amount={look.wallpaper.weatherAmount} {held} {width} {height} accent={look.palette.accent} />
-    {#each layers as w (w.id)}
-      {#if !w.hidden && !(mode === 'desktop' && silent(w))}
-        <Frame {w} area={areaOf(w)} scale={look.widgets.textScale} palette={look.palette} filter={look.wallpaper.filter} {tone} picture={pic} edit={mode === 'edit'} live={touchable} held={paused} selected={pick === w.id} onpick={e => press(e, w)} set={p => put(w, p)} />
-      {/if}
-    {/each}
+    {#each visible.filter(behind) as w (w.id)}{@render frame(w)}{/each}
+    {#if scene && picture?.item.src}
+      {const m = `url(${asset(`/data/canh/fg/${scene.n}.webp`)}) 0 0 / 100% 100%`}
+      <div class="fg" style:left="{pic.x}px" style:top="{pic.y}px" style:width="{pic.w}px" style:height="{pic.h}px" style:background="url({asset(picture.item.src)}) 0 0 / 100% 100%" style:mask={m} style:filter={tint}></div>
+    {/if}
+    <Fused {plates} {s} {width} {height} />
+    {#each visible.filter(w => !behind(w)) as w (w.id)}{@render frame(w)}{/each}
+    {#each visible.filter(w => w.kind === 'clock' && w.face.startsWith('canh-')) as w (w.id)}{@render frame(w, 'front')}{/each}
     {#if touchable}
       <Editor bind:this={editor} {layers} {areaOf} {full} tools={mode === 'edit'} selected={pick} palette={look.palette} onselect={choose} {onchange} {onlayers} {onleave} />
     {/if}
@@ -82,5 +118,7 @@
 
 <style>
   .stage { position: relative; width: 100%; height: 100%; overflow: hidden; contain: strict; user-select: none; }
+  .fg { position: absolute; pointer-events: none; }
   .stage:not(.touchable) { pointer-events: none; }
+  .stage:not(.touchable) :global(:is([data-act], [data-live])) { pointer-events: auto; }
 </style>

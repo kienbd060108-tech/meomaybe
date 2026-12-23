@@ -1,0 +1,10 @@
+import './fonts.css'
+import './net-A.js'
+import './net-B.js'
+import './net-C.js'
+import './net-D.js'
+import './net-E.js'
+import Canh from './Canh.svelte'
+import { KINDS } from './draw.js'
+import type { Face } from '../faces/kit/types'
+export default Object.fromEntries(['clock', ...KINDS].map(k => [k, Canh])) as Record<string, Face>

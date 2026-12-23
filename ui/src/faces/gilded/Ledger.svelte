@@ -17,7 +17,7 @@
 {:else if w.kind === 'habit'}
   <div class="gi habit">
     <p class="gi-goth"><Edit value={h.name} {edit} onset={t => set({ name: t })} hint="Tên thói quen" /></p>
-    <div class="runes">{#each h.days as d, i}<button data-live disabled={!edit} aria-label="{d.label}, {d.done ? 'đã làm' : 'chưa làm'}" onclick={() => set(toggleDay(w, d.key))}>
+    <div class="runes">{#each h.days as d, i}<button data-live aria-label="{d.label}, {d.done ? 'đã làm' : 'chưa làm'}" onclick={() => set(toggleDay(w, d.key))}>
       <Gold box="-16 -20 32 40" w={44} h={55}>{#snippet children(metal)}<path d={RUNES[i]} fill="none" stroke={d.done ? metal : 'var(--ink)'} stroke-width={d.done ? 3.2 : 1.4} opacity={d.done ? 1 : .5} stroke-linecap="square" />{/snippet}</Gold><span class={['gi-body', { 'gi-gold': d.today, 'gi-dim': !d.today }]}>{d.label}</span></button>{/each}</div>
     <p class="gi-body">{h.streak ? `${h.streak} ngày liền` : 'Bắt đầu từ hôm nay'}</p>
   </div>
@@ -25,7 +25,7 @@
   <div class="gi">
     <Gold box="-4 -26 400 52" w={400} h={52}>{#snippet children(metal)}<Metal d={vine(380, 4)} fill={metal} />{/snippet}</Gold>
     <ul>
-      {#each items as t, i}<li class={{ done: t.done }}><button data-live disabled={!edit} aria-label={t.done ? 'Đánh dấu chưa xong' : 'Đánh dấu xong'} onclick={() => put(i, { done: !t.done })}><Gold box="-12 -14 24 28" w={24} h={28}>{#snippet children(metal)}<path d={diamond(0, 0, 9, 12)} fill={t.done ? 'none' : metal} stroke={metal} stroke-width="1.4" />{/snippet}</Gold></button><span class="gi-body"><Edit value={t.text} {edit} onset={v => put(i, { text: v })} hint="Việc" /></span></li>
+      {#each items as t, i}<li class={{ done: t.done }}><button data-live aria-label={t.done ? 'Đánh dấu chưa xong' : 'Đánh dấu xong'} onclick={() => put(i, { done: !t.done })}><Gold box="-12 -14 24 28" w={24} h={28}>{#snippet children(metal)}<path d={diamond(0, 0, 9, 12)} fill={t.done ? 'none' : metal} stroke={metal} stroke-width="1.4" />{/snippet}</Gold></button><span class="gi-body"><Edit value={t.text} {edit} onset={v => put(i, { text: v })} hint="Việc" /></span></li>
       {:else}<li class="gi-body gi-it">Mọi nhiệm vụ đã xong</li>{/each}
       {#if edit}<li><button data-live class="gi-body gi-gold" onclick={() => set({ items: [...items, { text: 'Nhiệm vụ mới', done: false }] })}>Thêm việc</button></li>{/if}
     </ul>

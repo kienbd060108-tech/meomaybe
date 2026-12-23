@@ -21,7 +21,7 @@
     const l = app.snap?.look
     if (!l) return null
     const own = Object.entries(l.wallpaper.perMonitor).find(([name]) => plain(name) === monitor)?.[1]
-    return !own && primary ? l : { ...l, wallpaper: { ...l.wallpaper, item: own || l.wallpaper.item }, widgets: primary ? l.widgets : { ...l.widgets, enabled: false } }
+    return !own && (primary || l.widgets.everywhere) ? l : { ...l, wallpaper: { ...l.wallpaper, item: own || l.wallpaper.item }, widgets: primary || l.widgets.everywhere ? l.widgets : { ...l.widgets, enabled: false } }
   })
   function change(id: string, part: Partial<Widget>) {
     const i = app.snap?.look.widgets.layers.findIndex(w => w.id === id) ?? -1

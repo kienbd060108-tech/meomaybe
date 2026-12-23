@@ -49,7 +49,7 @@ export const kinds: Record<string, string> = { image: 'Ảnh tĩnh', gif: 'Ảnh
 export const pauses = { keep: 'giữ nguyên', freeze: 'đứng hình' } as const
 
 export const barPlace = (t: Taskbar) =>
-  `${edges[t.edge]}, ${t.align === 'custom' ? 'đặt tự do' : { left: 'dồn về đầu', center: 'canh giữa', right: 'dồn về cuối' }[t.align]}${t.offset ? `, lệch ${num(t.offset)} px` : ''}`
+  `${t.edgeOwn ? edges[t.edge] : 'Giữ cạnh cũ'}, ${t.align === 'custom' ? 'đặt tự do' : { left: 'dồn về đầu', center: 'canh giữa', right: 'dồn về cuối' }[t.align]}${t.offset ? `, lệch ${num(t.offset)} px` : ''}`
 export const barShape = (t: Taskbar) =>
   `${shapes[t.shape]}${t.shape === 'full' ? '' : `, bo ${num(t.radius)} px`}${t.gap && !['full', 'rounded', 'attached-top'].includes(t.shape) ? `, cách mép ${num(t.gap)} px` : ''}`
 export const barStuff = (t: Taskbar) => {

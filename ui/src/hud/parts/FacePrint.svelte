@@ -3,13 +3,14 @@
   import type { Orient } from '../../lib/gen/Orient'
   import type { FaceProps } from '../../faces/kit/types'
   import { faces } from '../../faces'
+  import { extra } from '../../extra'
   import { WIDGET } from '../defaults'
   import { kindOf } from '../kinds.svelte'
   // The real face of a widget, scaled to fit a print. Not a picture of it: the same component the desktop runs.
   let { face, kind, cut = 0, ink, ground, accent, orient = 'horizontal', fill = 0.8, most = 1.4, at = 'center' }: {
     face: string; kind: string; cut?: number; ink: string; ground: string; accent: string; orient?: Orient; fill?: number; most?: number; at?: string
   } = $props()
-  const spec = $derived(faces[face]?.kinds[kind])
+  const spec = $derived(faces[face]?.kinds[kind] ?? extra[kind])
   let Face = $state.raw<Component<FaceProps>>()
   $effect(() => { let live = true; Face = undefined; spec?.component().then(c => { if (live) Face = c }); return () => { live = false } })
   const w = $derived({ ...WIDGET, id: 'print', kind, face, cut, orient, props: kindOf(kind)?.props ?? {} })

@@ -17,6 +17,11 @@ fn handle(v: isize) -> HWND {
     HWND(v as *mut _)
 }
 
+/// False once the desktop the window lived in is gone: a child dies with its parent.
+pub fn is_alive(hwnd: isize) -> bool {
+    alive(handle(hwnd))
+}
+
 fn alive(h: HWND) -> bool {
     !h.is_invalid() && unsafe { IsWindow(Some(h)) }.as_bool()
 }
@@ -235,7 +240,16 @@ pub fn watch_pointer(mut cb: impl FnMut(Pointer) + Send + 'static) -> Watch {
             if unsafe { GetCursorPos(&mut at) }.is_err() {
                 continue;
             }
-            let down = unsafe { GetAsyncKeyState(VK_LBUTTON.0 as i32) } < 0;
+            let keys = unsafe { GetAsyncKeyState(VK_LBUTTON.0 as i32) };
+            let down = keys < 0;
+            // The low bit: pressed and let go between two looks. Without it a quick tap would be missed.
+            if keys & 1 != 0 && !down && !before.1 && on_bare_desktop(at) {
+                cb(Pointer { x: at.x, y: at.y, down: true });
+                last = Some(Pointer { x: at.x, y: at.y, down: true });
+                before.1 = true;
+                still = 0;
+                continue;
+            }
             still = if (at, down) == before { still.saturating_add(1) } else { 0 };
             before = (at, down);
             let (next, news) = pointer_news(last, Pointer { x: at.x, y: at.y, down }, on_bare_desktop(at));

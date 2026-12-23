@@ -35,6 +35,7 @@ import globe from '@phosphor-icons/core/regular/globe.svg?raw'
 import clock from '@phosphor-icons/core/regular/clock.svg?raw'
 import calendarBlank from '@phosphor-icons/core/regular/calendar-blank.svg?raw'
 import moon from '@phosphor-icons/core/regular/moon.svg?raw'
+import cards from '@phosphor-icons/core/regular/cards.svg?raw'
 import musicNotes from '@phosphor-icons/core/regular/music-notes.svg?raw'
 import waveform from '@phosphor-icons/core/regular/waveform.svg?raw'
 import cpu from '@phosphor-icons/core/regular/cpu.svg?raw'
@@ -118,6 +119,7 @@ export const icons = {
   'clock': clock,
   'calendar-blank': calendarBlank,
   'moon': moon,
+  cards,
   'music-notes': musicNotes,
   'waveform': waveform,
   'cpu': cpu,

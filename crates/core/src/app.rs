@@ -593,8 +593,16 @@ impl App {
             // The theme left the colours to its wallpaper.
             self.sync_palette(&Look::default(), &mut look);
         }
+        let was = self.find_theme(&current.theme).map(|t| t.theme.look.widgets.layers).unwrap_or_default();
+        let mine = widgets::keep(&current.prefs.mine, &current.look.widgets.layers, &was);
+        widgets::fill(&mine, &mut look.widgets.layers);
+        (look.taskbar.edge, look.taskbar.edge_own) = (current.look.taskbar.edge, current.look.taskbar.edge_own);
         self.ask_host(&look, &current.prefs)?;
-        self.commit(History::Record(None), |s| Ok(Config { look, theme: id.into(), ..s.config.clone() }))
+        self.commit(History::Record(None), |s| {
+            let mut new = Config { look, theme: id.into(), ..s.config.clone() };
+            new.prefs.mine = mine;
+            Ok(new)
+        })
     }
 
     fn theme_save(&self, name: &str) -> Res {
@@ -632,8 +640,7 @@ impl App {
         let current = self.inner.state.lock().config.clone();
         let mut look = current.look.clone();
         let from = wh.theme.look.clone();
-        look.taskbar = from.taskbar;
-        look.taskbar.enabled = true;
+        look.taskbar = Taskbar { enabled: true, edge: current.look.taskbar.edge, edge_own: current.look.taskbar.edge_own, ..from.taskbar };
         // Fusion sets also carry other parts; take only what their file really names.
         for section in &wh.sections {
             match section.as_str() {

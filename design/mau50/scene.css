@@ -1,0 +1,16 @@
+.stage{position:relative;width:1600px;height:900px;overflow:hidden;transform-origin:0 0;isolation:isolate;background:#000}
+.stage .l{position:absolute;inset:0;overflow:hidden}
+.stage .e{position:absolute;transform-origin:50% 50%;font-variant-numeric:lining-nums}
+.stage .l.back,.stage .l.front{isolation:auto}
+.stage .tb{position:absolute;left:0;right:0;bottom:5px;display:flex;justify-content:center;gap:6px;font:12px/1 Onest,sans-serif}
+.stage .tb.fl{bottom:0}
+.stage .tb.fl .seg{width:100%;position:relative;justify-content:center}
+.stage .tb.fl .tray{position:absolute;right:14px}
+.stage .tb .seg{display:flex;align-items:center;height:100%}
+.stage .tb .mid{display:flex;height:100%;align-items:center}
+.stage .tb u{display:none}.stage .tb.spl>.seg:last-child,.stage .tb .lft{position:absolute}
+.stage .tb.spl>.seg:last-child{right:8px}.stage .tb .lft{left:8px;height:100%}
+.stage .ic{height:100%;display:inline-flex;align-items:center;justify-content:center;position:relative}
+.stage .ic svg{display:block}.stage .ic b{position:absolute;bottom:1px;left:50%;transform:translateX(-50%)}
+.stage .tb s{width:1px;height:16px;opacity:.3;margin:0 8px}
+.stage .tray{display:flex;align-items:center;gap:10px;padding:0 6px}.stage .tray em{font-style:normal;font-size:10.5px;line-height:1.25;text-align:center}

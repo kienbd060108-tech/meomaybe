@@ -6,4 +6,8 @@ import type { PauseRules } from "./PauseRules";
 import type { Playlist } from "./Playlist";
 import type { Weather } from "./Weather";
 
-export type Prefs = { hotkey: string, editHotkey: string, autostart: boolean, closeToTray: boolean, hud: Hud, pause: PauseRules, playlist: Playlist, weather: Weather, media: Media, glass: GlassRules, keepPalette: boolean, favourites: Array<string>, welcomed: boolean, };
+export type Prefs = { hotkey: string, editHotkey: string, autostart: boolean, closeToTray: boolean, hud: Hud, pause: PauseRules, playlist: Playlist, weather: Weather, media: Media, glass: GlassRules, keepPalette: boolean, favourites: Array<string>, welcomed: boolean, 
+/**
+ * To-dos, notes, habits and dock items, by widget kind: they follow the person from set to set.
+ */
+mine: Record<string, any>, };

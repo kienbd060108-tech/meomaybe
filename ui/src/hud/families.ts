@@ -1,4 +1,5 @@
 import { faces } from '../faces'
+import { sceneOf } from '../canh/meta'
 
 /** The paper and ink a family is photographed on. Which families exist, their names and cuts come from `../faces`. */
 const papers: Record<string, [string, string, string]> = {
@@ -8,7 +9,7 @@ const papers: Record<string, [string, string, string]> = {
   terminal: ['#0b130d', '#8ff0a0', '#d9ffb0'], washi: ['#e3e2dc', '#23262a', '#b23a2a'], nixie: ['#17100c', '#ffb070', '#ff8a3a'], tonal: ['#c9d6f2', '#24344f', '#4a6799'],
   cathedral: ['#16172a', '#e9d7a8', '#c04a68'], botanic: ['#e7e6db', '#2f4030', '#7d5f33'],
 }
-export type Family = { id: string; name: string; note: string; bg: string; ink: string; accent: string }
-export const families: Family[] = Object.entries(faces).map(([id, f]) => { const [bg, ink, accent] = papers[id] ?? ['#1b1d21', '#eef0f3', '#9db8e8']; return { id, name: f.name, note: f.note, bg, ink, accent } })
+export type Family = { id: string; name: string; note: string; bg: string; ink: string; accent: string; /** Its wallpaper, for families born from one. */ item?: string }
+export const families: Family[] = Object.entries(faces).map(([id, f]) => { const [bg, ink, accent] = papers[id] ?? sceneOf(id.slice(5))?.paper ?? ['#1b1d21', '#eef0f3', '#9db8e8']; return { id, name: f.name, note: f.note, bg, ink, accent, item: sceneOf(id.slice(5))?.item } })
 export const familyOf = (id: string) => families.find(f => f.id === id)
 export const familyName = (id: string) => familyOf(id)?.name ?? id

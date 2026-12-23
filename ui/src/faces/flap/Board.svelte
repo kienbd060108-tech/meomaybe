@@ -25,7 +25,7 @@
   {:else if w.kind === 'todo'}
     <div class="g" style:--c="auto auto auto"><span class="fl-txt h">Số</span><span class="fl-txt h">Việc hôm nay</span><span class="fl-txt h">Tình trạng</span>
       {#each items as t, i}<Flaps text={String(i + 1).padStart(2, '0')} size={42} digit /><div><Flaps text={t.text} size={33} cols={wide(14, 22, items.map(x => x.text))} fill lit={t.done ? -1 : null} />{#if edit}<p class="fl-txt type"><Edit value={t.text} {edit} onset={v => put(i, { text: v })} hint="Việc" /></p>{/if}</div>
-        <button data-live disabled={!edit} class={['fl-chip', { off: t.done }]} onclick={() => put(i, { done: !t.done })}>{t.done ? 'Đã xong' : 'Đang chờ'}</button>
+        <button data-live class={['fl-chip', { off: t.done }]} onclick={() => put(i, { done: !t.done })}>{t.done ? 'Đã xong' : 'Đang chờ'}</button>
       {:else}<span></span><Flaps text="Không còn việc" size={33} cols={16} fill /><span></span>{/each}
       {#if edit}<span></span><button data-live class="add fl-txt" onclick={() => set({ items: [...items, { text: 'Việc mới', done: false }] })}>Thêm việc</button><span></span>{/if}</div>
   {:else if w.kind === 'peripherals'}

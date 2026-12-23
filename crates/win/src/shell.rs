@@ -447,6 +447,7 @@ fn restart_explorer() -> Result<(), String> {
 pub fn open_tool(id: &str) -> Result<(), String> {
     match id {
         "restart-explorer" => restart_explorer(),
+        "release" => shell_open("https://github.com/kienbd060108-tech/meomaybe/releases/latest", ""),
         "app-folder" => {
             let exe = std::env::current_exe().map_err(|e| format!("Không tìm được thư mục của app: {e}"))?;
             let dir = exe.parent().ok_or("Không tìm được thư mục của app.")?;

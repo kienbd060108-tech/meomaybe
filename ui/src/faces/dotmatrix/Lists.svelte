@@ -20,7 +20,7 @@
   </div>
 {:else}
   <ul>
-    {#each items as t, i}<li class={{ done: t.done }}><button data-live disabled={!edit} aria-label={t.done ? 'Đánh dấu chưa xong' : 'Đánh dấu xong'} onclick={() => put(i, { done: !t.done })}></button><span class="dm dm-m"><Edit value={t.text} {edit} onset={v => put(i, { text: v })} hint="Việc" /></span></li>
+    {#each items as t, i}<li class={{ done: t.done }}><button data-live aria-label={t.done ? 'Đánh dấu chưa xong' : 'Đánh dấu xong'} onclick={() => put(i, { done: !t.done })}></button><span class="dm dm-m"><Edit value={t.text} {edit} onset={v => put(i, { text: v })} hint="Việc" /></span></li>
     {:else}<li class="dm dm-s">Không còn việc nào</li>{/each}
     {#if edit}<li><button data-live class="dm dm-s add" onclick={() => set({ items: [...items, { text: 'Việc mới', done: false }] })}>Thêm việc</button></li>{/if}
   </ul>

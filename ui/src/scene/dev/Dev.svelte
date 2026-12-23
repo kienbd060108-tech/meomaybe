@@ -10,6 +10,18 @@
   const id = q.get('look'), face = q.get('face') ?? 'editorial', t = +(q.get('t') ?? 1), only = q.get('kind')?.split(',')
   let look = $state<Look | undefined>(id ? structuredClone(showpieces[id]) : undefined)
   if (look && q.get('wall')) look.wallpaper.item = q.get('wall')!
+  // `set=canh-51` shows a shipped set as the desktop would.
+  if (q.get('set')) void fetch('/data/themes/00-canh.json').then(r => r.json()).then(all => {
+    const l = all.find((x: any) => x.id === q.get('set')).look, base = structuredClone(showpieces[Object.keys(showpieces)[0]])
+    look = { ...base, ...l, wallpaper: { ...base.wallpaper, weather: '', parallax: 0, ...l.wallpaper }, widgets: { enabled: true, textScale: 1, layers: l.widgets.layers.map((w: any) => ({ ...widget(w.kind, w.face, {}), ...w, props: { ...structuredClone(KINDS.find(k => k.id === w.kind)!.props), ...w.props } })) } }
+  })
+  // `lumen`: the pieces that came from Lumen, on one desktop.
+  const sys = (f: string) => `C:\\${f}`
+  if (q.has('lumen')) { const base = structuredClone(showpieces[Object.keys(showpieces)[0]]); look = { ...base, wallpaper: { ...base.wallpaper, item: q.get('wall') ?? 'img:style-nature-landscape-05', weather: '', parallax: 0 }, widgets: { enabled: true, everywhere: false, textScale: 1, layers: [
+    { ...widget('controls', 'editorial'), x: 120, y: 120, plate: 'fused', props: { parts: ['sound', 'mic', 'displays'] } },
+    { ...widget('weather', 'editorial', { cut: 1 }), id: 'w2', x: +(q.get('gap') ?? 520), y: 120, plate: 'fused' },
+    { ...widget('coverflow', 'editorial'), x: 900, y: 130 },
+    { ...widget('dock', 'editorial'), anchor: 'bottom', x: 0, y: 90, props: { size: 64, items: ['a', 'b', 'c', 'd', 'e', 'f'].map((n, i) => ({ name: ['Chrome', 'Spotify', 'Discord', 'Word', 'Excel', 'Thùng rác'][i], target: sys(n), group: i === 3 || i === 4 ? 'Học' : undefined })) } }] } } as Look }
   let selected = $state<string>()
   startFeeds()
   const fam = faces[face]
@@ -17,7 +29,7 @@
   const cells = KINDS.filter(k => fam.kinds[k.id] && (!only || only.includes(k.id))).flatMap(k => fam.kinds[k.id].names.map((name, cut) => ({ k, name, cut, w: widget(k.id, face, { cut, orient: q.has('v') ? 'vertical' : 'horizontal', textScale: t, props: structuredClone(k.props) }) })))
   const change = (wid: string, p: Partial<Widget>) => { const w = look?.widgets.layers.find(l => l.id === wid); if (w) Object.assign(w, p) }
 </script>
-{#if look}
+{#if q.get('set') && !look}…{:else if look}
   <div style="position:fixed;inset:0"><Stage {look} mode={(q.get('mode') ?? 'desktop') as 'desktop'} {selected} paused={q.has('paused')} onselect={s => { selected = s.type === 'widget' ? s.id : undefined }} onchange={change} onlayers={l => { look!.widgets.layers = l }} /></div>
 {:else}
   <main style="--al:start;--ink:{ink};--ground:{ground};--accent:{accent};--accent2:#e4708c;--muted:color-mix(in oklab, {ink} 80%, {ground});--t:{t};--d:{1 + (t - 1) * .4};background:{ground};color:{ink}">

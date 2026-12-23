@@ -6,11 +6,12 @@ import { join, extname } from 'node:path'
 const root = new URL('../../../../data/', import.meta.url).pathname
 const cat = JSON.parse(readFileSync(join(root, 'wallpapers/catalog.json'), 'utf8'))
 const loops = JSON.parse(readFileSync(join(root, 'loops/catalog.json'), 'utf8'))
-const MIME = { '.jpg': 'image/jpeg', '.png': 'image/png', '.gif': 'image/gif', '.mp4': 'video/mp4', '.json': 'application/json', '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css' }
+const MIME = { '.jpg': 'image/jpeg', '.png': 'image/png', '.gif': 'image/gif', '.mp4': 'video/mp4', '.json': 'application/json', '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp' }
 
 function item(id) {
   const key = id.replace(/^(img|loop):/, '')
   if (id.startsWith('live:')) return { id, kind: 'live', style: '', name: id.slice(5), thumb: '', src: `/data/live/${id.slice(5)}/index.html`, palette: [], credit: '', source: '', w: 1920, h: 1080 }
+  if (id.startsWith('web:')) return { id, kind: 'image', style: '', name: id, thumb: `/test-web/${id.slice(4)}`, src: `/test-web/${id.slice(4)}`, palette: [], credit: '', source: '', w: 1920, h: 1080 }
   const img = cat.items.find(i => i.id === key)
   if (img) return { id, kind: 'image', style: img.style, name: img.name, thumb: '/data/wallpapers/' + img.thumbFile, src: '/data/wallpapers/' + img.file, palette: img.palette, credit: '', source: img.sourceUrl, w: img.width, h: img.height }
   const v = loops.items.find(i => i.id === key)
@@ -59,6 +60,9 @@ const day = (n, min, max, code) => { const d = new Date(D + n * 864e5); return {
 const weather = { city: 'Hà Nội', temp: 19.2, feels: 18, code: 2, text: 'Mây rải rác', icon: 'partly-night', wind: 9, humidity: 71, sunrise: new Date(D).toISOString().slice(0, 10) + 'T06:31', sunset: new Date(D).toISOString().slice(0, 10) + 'T17:21', days: [day(0, 15, 22, 2), day(1, 16, 23, 3), day(2, 14, 19, 61), day(3, 12, 17, 63), day(4, 13, 21, 0), day(5, 14, 22, 1), day(6, 15, 23, 2)], hours: Array.from({ length: 24 }, (_, h) => ({ h, temp: 18 + 4 * S((h - 8) / 4), code: 2 })), stale: false }
 const band = (i, t) => Math.max(0, Math.min(1, (.95 - i / 60) * (.45 + .4 * S(t * 5 + i * .7) * S(t * 1.3 + i * .21) + .22 * S(t * 11 + i * 1.9))))
 
+const log = []
+const panel = { volume: 62, muted: false, outputs: [{ id: 'a', name: 'Loa (Realtek Audio)', on: true }, { id: 'b', name: 'Tai nghe USB', on: false }], mic: 80, micMuted: true, inputs: [{ id: 'm', name: 'Micro (USB)', on: true }], displays: [{ id: 'd1', name: 'DELL P2419H', on: true, primary: true, hdr: null, sources: [{ id: '15', name: 'DisplayPort 1', on: true }, { id: '17', name: 'HDMI 1', on: false }] }, { id: 'd2', name: 'LG 27GP850', on: false, primary: false, hdr: false, sources: [] }] }
+
 export default function mock() {
   const clients = new Set()
   const send = (event, payload, to = clients) => { const m = `data: ${JSON.stringify({ event, payload })}\n\n`; for (const c of to) c.write(m) }
@@ -69,6 +73,9 @@ export default function mock() {
     item: ({ id }) => item(id) ?? (() => { throw 'Không thấy hình này trong kho.' })(),
     feeds: () => ({ media: null, lyrics: null, weather: null }),
     lunar: ({ date }) => lunar(date),
+    controls: () => panel,
+    controls_set: ({ control: { kind, target }, value }) => { if (kind === 'volume') panel.volume = value; if (kind === 'mute') panel.muted = !!value; if (kind === 'audio') panel.outputs.forEach(o => { o.on = o.id === target }); log.push(kind); return panel },
+    dock_do: a => { log.push(a); return null }, media_key: a => { log.push(a); return null }, log: () => log, pointer: a => { send('pointer', a); return null },
     edit: a => { send('edit', a); return null },
   }
   return {

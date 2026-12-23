@@ -10,6 +10,7 @@ use tauri_plugin_global_shortcut::{GlobalShortcutExt, ShortcutState};
 
 const HUD: &str = "hud";
 const EDIT: &str = "edit";
+const MUSIC: &str = "music";
 /// A hidden HUD keeps its page this long, so reopening is instant; after that its memory is given back.
 const HUD_KEEP: Duration = Duration::from_secs(60);
 
@@ -24,18 +25,28 @@ struct Shell {
     unsaid: Mutex<Vec<Value>>,
     /// The last `pause` event, for pages that load later.
     paused: Mutex<Value>,
-    /// Which monitor each scene window was made for.
-    placed: Mutex<Vec<String>>,
+    /// Per monitor: its name and the label of the scene window made for it.
+    placed: Mutex<Vec<(String, String)>>,
     #[cfg(windows)]
     watches: Mutex<Vec<Box<dyn std::any::Any + Send>>>,
 }
 
 type Sh = Arc<Shell>;
 
+/// What went wrong on this machine, for the person to send along. Two files of at most 256 KB.
+fn log(text: &str) {
+    use std::io::Write;
+    let path = os::local().join("meomaybe7/nhat-ky.txt");
+    if std::fs::metadata(&path).is_ok_and(|m| m.len() > 256 << 10) { let _ = std::fs::rename(&path, path.with_extension("cu.txt")); }
+    let secs = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_secs());
+    if let Ok(mut f) = std::fs::OpenOptions::new().create(true).append(true).open(path) { let _ = writeln!(f, "{secs} {text}"); }
+}
+
 impl Shell {
     fn core(&self) -> &Arc<App> { self.core.get().expect("core is set before any window or timer exists") }
 
     fn toast(&self, text: &str, kind: &str) {
+        if kind == "error" { log(text) }
         let t = json!({"text": text, "kind": kind});
         if self.ui.get_webview_window(HUD).is_some_and(|w| w.is_visible().unwrap_or(false)) { let _ = self.ui.emit("toast", t); return }
         let mut unsaid = self.unsaid.lock();
@@ -201,37 +212,56 @@ fn scenes(s: &Sh) {
     let wanted = match &*s.last.lock() { Some((l, _)) => !l.wallpaper.item.is_empty() || l.widgets.enabled, None => false };
     let screens = if wanted { os::screens() } else { Vec::new() };
     let open: Vec<_> = s.ui.webview_windows().into_iter().filter(|(k, _)| k.starts_with("scene")).collect();
-    let names: Vec<String> = screens.iter().map(|m| m.name.clone()).collect();
-    let before = std::mem::replace(&mut *s.placed.lock(), names.clone());
+    let mut placed = s.placed.lock();
+    // A scene dies with the Explorer it hangs on while Tauri still lists it, so a new one never reuses a label.
+    placed.truncate(screens.len());
     for (label, w) in &open {
-        let i = label["scene".len()..].parse::<usize>().unwrap_or(usize::MAX);
-        if names.get(i).is_none_or(|n| before.get(i) != Some(n)) { let _ = w.destroy(); }
+        let kept = placed.iter().zip(&screens).any(|((name, l), m)| l == label && *name == m.name) && scene_alive(w);
+        if !kept { log(&format!("{label}: lớp hình nền cũ đã mất, tạo lại")); let _ = w.destroy(); for p in placed.iter_mut().filter(|p| p.1 == *label) { p.1.clear() } }
         else if w.is_visible().unwrap_or(false) { scene_ready(s, w) }
     }
-    // `destroy` is queued; a new window may only take the label once the old one is gone.
-    for _ in 0..40 { if s.ui.webview_windows().keys().filter(|k| k.starts_with("scene")).all(|k| names.iter().enumerate().any(|(i, n)| *k == format!("scene{i}") && before.get(i) == Some(n))) { break } std::thread::sleep(Duration::from_millis(25)) }
     for (i, m) in screens.iter().enumerate() {
-        let label = format!("scene{i}");
-        if s.ui.get_webview_window(&label).is_none() {
-            let page = format!("scene.html?mode=desktop&monitor={}&primary={}", m.name.replace(['\\', '.', '?', '&', '#'], "_"), i == 0);
-            match build(s, &label, &page).skip_taskbar(true).focusable(false).resizable(false).shadow(false).build() {
-                // The page says when its picture is decoded. A slow or broken one must not leave the desktop without a scene.
-                Ok(w) => { let s = s.clone(); std::thread::spawn(move || { std::thread::sleep(Duration::from_secs(5)); if !w.is_visible().unwrap_or(true) { scene_ready(&s, &w) } }); }
-                Err(e) => s.toast(&format!("Không mở được lớp hình nền: {e}"), "error"),
-            }
+        if placed.get(i).is_some_and(|(name, l)| *name == m.name && !l.is_empty() && s.ui.get_webview_window(l).is_some()) { continue }
+        static MADE: AtomicU32 = AtomicU32::new(0);
+        let label = format!("scene{i}g{}", MADE.fetch_add(1, Ordering::Relaxed));
+        let page = format!("scene.html?mode=desktop&monitor={}&primary={}", m.name.replace(['\\', '.', '?', '&', '#'], "_"), i == 0);
+        match build(s, &label, &page).skip_taskbar(true).focusable(false).resizable(false).shadow(false).build() {
+            // The page says when its picture is decoded. A slow or broken one must not leave the desktop without a scene.
+            Ok(w) => { let s = s.clone(); std::thread::spawn(move || { std::thread::sleep(Duration::from_secs(5)); if !w.is_visible().unwrap_or(true) { scene_ready(&s, &w) } }); }
+            Err(e) => s.toast(&format!("Không mở được lớp hình nền: {e}"), "error"),
         }
+        let len = placed.len().max(i + 1);
+        placed.resize(len, Default::default());
+        placed[i] = (m.name.clone(), label);
     }
     #[cfg(windows)]
     if !wanted && !open.is_empty() { mm_win::wallpaper::refresh_desktop() }
 }
 
+/// The monitor a `scene<monitor>g<generation>` window belongs to.
+fn scene_index(label: &str) -> Option<usize> { label.strip_prefix("scene")?.split('g').next()?.parse().ok() }
+
+#[cfg(windows)]
+fn scene_alive(w: &WebviewWindow) -> bool { w.hwnd().is_ok_and(|h| mm_win::wallpaper::is_alive(h.0 as isize)) }
+#[cfg(not(windows))]
+fn scene_alive(_: &WebviewWindow) -> bool { true }
+
 /// A scene page has decoded its picture: put it under the icons and only then show it.
 fn scene_ready(s: &Sh, w: &WebviewWindow) {
-    let Some(m) = w.label().strip_prefix("scene").and_then(|i| i.parse::<usize>().ok()).and_then(|i| os::screens().into_iter().nth(i)) else { return };
+    let Some(m) = scene_index(w.label()).and_then(|i| os::screens().into_iter().nth(i)) else { return };
     // On Windows `attach` places and shows it. Tauri's own show/move would rewrite the styles of a child window and could take the focus.
     #[cfg(windows)]
     if let Ok(h) = w.hwnd() {
-        if let Err(e) = mm_win::wallpaper::attach(h.0 as isize, [m.x, m.y, m.x + m.w, m.y + m.h]) { s.toast(&e, "error") }
+        let (s, h) = (s.clone(), h.0 as isize);
+        // Explorer may still be starting: its desktop appears seconds after its taskbar.
+        std::thread::spawn(move || for n in 0..30 {
+            match mm_win::wallpaper::attach(h, [m.x, m.y, m.x + m.w, m.y + m.h]) {
+                Ok(()) => return,
+                Err(_) if !mm_win::wallpaper::is_alive(h) => return,
+                Err(e) if n == 29 => s.toast(&e, "error"),
+                Err(_) => std::thread::sleep(Duration::from_secs(1)),
+            }
+        });
     }
     #[cfg(not(windows))]
     { let _ = s; place(w, &m); let _ = w.show(); }
@@ -271,8 +301,8 @@ fn start_guard(s: &Sh) {
         let r = s.link.start(cmd, move |e, v| match e {
             "audio" => { let _ = ev.ui.emit("audio", v); }
             // The desktop is new only when Explorer is back; `gone` and `released` leave nothing to attach to.
-            "explorer" if v["state"] != "ready" => {}
-            "explorer" => { let s = ev.clone(); std::thread::spawn(move || for (l, w) in s.ui.webview_windows() { if l.starts_with("scene") { scene_ready(&s, &w) } }); }
+            "explorer" if v["state"] != "ready" => log(&format!("explorer: {}", v["state"])),
+            "explorer" => { let s = ev.clone(); std::thread::spawn(move || scenes(&s)); }
             // Dragging the clusters on the real taskbar writes back into the look, as one undo step.
             "offset" if v["done"] == true => {
                 let items = json!([{"ptr": "/look/taskbar/align", "value": "custom"}, {"ptr": "/look/taskbar/offset", "value": v["offset"]}]);
@@ -327,7 +357,8 @@ fn watch(s: &Sh) {
         let mut known = screens.lock();
         if known.0.elapsed() > Duration::from_secs(5) { *known = (std::time::Instant::now(), os::screens()) }
         if let Some((i, m)) = known.1.iter().enumerate().find(|(_, m)| at.x >= m.x && at.x < m.x + m.w && at.y >= m.y && at.y < m.y + m.h) {
-            let _ = p.ui.emit_to(format!("scene{i}"), "pointer", json!({"x": (at.x - m.x) as f32 / m.w as f32, "y": (at.y - m.y) as f32 / m.h as f32, "down": at.down}));
+            let Some(label) = p.placed.lock().get(i).map(|p| p.1.clone()) else { return };
+            let _ = p.ui.emit_to(label, "pointer", json!({"x": (at.x - m.x) as f32 / m.w as f32, "y": (at.y - m.y) as f32 / m.h as f32, "down": at.down}));
         }
     })));
     *s.watches.lock() = keep;
@@ -357,6 +388,8 @@ fn greet(s: &Sh) {
 async fn call(app: AppHandle, window: WebviewWindow, cmd: String, args: Value) -> Result<Value, String> {
     #[cfg(debug_assertions)]
     eprintln!("{} {cmd}", window.label());
+    // The YouTube window shows someone else's page. It has nothing to ask of us.
+    if window.label() == MUSIC { return Err("Không được phép.".into()) }
     let s = app.state::<Sh>().inner().clone();
     tauri::async_runtime::spawn_blocking(move || match cmd.as_str() {
         "window" => {
@@ -371,12 +404,25 @@ async fn call(app: AppHandle, window: WebviewWindow, cmd: String, args: Value) -
                 "minimise" => { let _ = window.minimize(); }
                 "maximise" => { let _ = if window.is_maximized().unwrap_or(false) { window.unmaximize() } else { window.maximize() }; }
                 "hide" => if s.core().prefs().close_to_tray { hide_hud(&s) } else { quit(&s) },
+                "pin" => { let _ = window.set_always_on_top(args["on"].as_bool().unwrap_or(false)); }
+                "close" if window.label().starts_with("note-") => { let _ = window.destroy(); }
                 other => return Err(format!("Không có lệnh cửa sổ {other}.")),
             }
             Ok(Value::Null)
         }
         "scene_ready" => { greet(&s); if window.label() == EDIT { let _ = window.show(); let _ = window.set_focus(); } else { scene_ready(&s, &window) } Ok(Value::Null) }
         "monitors" => Ok(json!(os::screens().iter().enumerate().map(|(i, m)| json!({"name": m.name, "primary": i == 0, "width": m.w, "height": m.h})).collect::<Vec<_>>())),
+        "media_key" => os::media_key(args["do"].as_str().unwrap_or("")).map(|_| Value::Null),
+        "controls" => os::controls(None, args["sources"].as_bool().unwrap_or(false)),
+        "controls_set" => os::controls(Some((args["control"].clone(), args["value"].as_f64().unwrap_or(-1.0) as f32)), false),
+        "dock_apps" => Ok(os::dock_apps()),
+        "dock_do" => os::dock_do(args["target"].as_str().unwrap_or(""), args["do"].as_str().unwrap_or("open")).map(|_| Value::Null),
+        "note_window" => note_window(&s, args["id"].as_str().unwrap_or("")),
+        "note_image" => note_image(&args["bytes"]),
+        "music_window" => music_window(&s, args["off"].as_bool().unwrap_or(false)),
+        "update_check" => update_check(&s),
+        "pick_files" if args["kind"] == "folder" => Ok(json!(rfd::FileDialog::new().set_parent(&window).pick_folders().unwrap_or_default())),
+        "pick_files" if args["kind"] == "any" => Ok(json!(rfd::FileDialog::new().set_parent(&window).pick_files().unwrap_or_default())),
         "pick_files" => {
             let kind = args["kind"].as_str().unwrap_or("");
             let exts: &[&str] = match kind { "theme" => &["meomaybe"], "json" => &["json"], "image" => &["jpg", "jpeg", "png", "webp", "gif"], _ => &["jpg", "jpeg", "png", "webp", "gif", "mp4", "webm"] };
@@ -387,6 +433,56 @@ async fn call(app: AppHandle, window: WebviewWindow, cmd: String, args: Value) -
         "pick_save" => Ok(json!(rfd::FileDialog::new().set_parent(&window).set_file_name(args["name"].as_str().unwrap_or("meomaybe.json")).save_file())),
         _ => s.core().call(&cmd, args),
     }).await.map_err(|_| "Lệnh bị dừng giữa chừng.".to_string())?
+}
+
+/// A note widget in a small window of its own.
+fn note_window(s: &Sh, id: &str) -> Result<Value, String> {
+    if id.is_empty() || id.len() > 60 || !id.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'-' || b == b'_') { return Err("Không tìm thấy ghi chú này.".into()) }
+    let label = format!("note-{id}");
+    if let Some(w) = s.ui.get_webview_window(&label) { let _ = w.set_focus(); return Ok(Value::Null) }
+    build(s, &label, &format!("note.html?id={id}")).title("Ghi chú").inner_size(380.0, 400.0).min_inner_size(260.0, 180.0).resizable(true).visible(true).focused(true).build()
+        .map(|_| Value::Null).map_err(|e| format!("Không mở được cửa sổ ghi chú: {e}"))
+}
+
+/// Keeps a picture pasted into a note, and answers the path the pages know it by.
+fn note_image(bytes: &Value) -> Result<Value, String> {
+    let b: Vec<u8> = bytes.as_array().into_iter().flatten().filter_map(|v| v.as_u64().map(|v| v as u8)).collect();
+    if b.len() > 8 << 20 || !(b.starts_with(b"RIFF") && b.get(8..12) == Some(b"WEBP")) { return Err("Ảnh này không dùng được.".into()) }
+    let ms = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_millis());
+    let dir = os::roaming().join("meomaybe7/library");
+    let name = format!("note-{ms}.webp");
+    std::fs::create_dir_all(&dir).and_then(|_| std::fs::write(dir.join(&name), b)).map_err(|_| "Không lưu được ảnh.".to_string())?;
+    Ok(json!(format!("/user/library/{name}")))
+}
+
+/// YouTube Music in Windows' own web view. It plays on when hidden, and Windows hands the song to the media widgets like any player's.
+fn music_window(s: &Sh, off: bool) -> Result<Value, String> {
+    if let Some(w) = s.ui.get_webview_window(MUSIC) {
+        if off { let _ = w.destroy(); } else { let _ = w.show(); let _ = w.unminimize(); let _ = w.set_focus(); }
+        return Ok(Value::Null);
+    }
+    if off { return Ok(Value::Null) }
+    let ui: &'static AppHandle = Box::leak(Box::new(s.ui.clone()));
+    let url = "https://music.youtube.com/".parse().map_err(|_| "Địa chỉ hỏng.".to_string())?;
+    WebviewWindowBuilder::new(ui, MUSIC, WebviewUrl::External(url)).title("Nhạc YouTube").inner_size(1080.0, 720.0)
+        // Its own profile, so its cookies stay apart from the app's pages.
+        .data_directory(os::local().join("meomaybe7").join("webview-music")).build()
+        .map(|_| Value::Null).map_err(|e| format!("Không mở được cửa sổ nhạc: {e}"))
+}
+
+const RELEASES: &str = "https://api.github.com/repos/kienbd060108-tech/meomaybe/releases/latest";
+
+/// Asks GitHub, only when the person presses the button.
+fn update_check(s: &Sh) -> Result<Value, String> {
+    let bridge = Bridge(OnceLock::from(s.clone()));
+    let r: Value = serde_json::from_slice(&bridge.fetch(RELEASES, &[("Accept".into(), "application/vnd.github+json".into())])?).map_err(|_| "GitHub trả lời lạ, hãy thử lại sau.".to_string())?;
+    let latest = r["tag_name"].as_str().unwrap_or("").trim_start_matches(['v', 'V']).to_string();
+    Ok(json!({"now": env!("CARGO_PKG_VERSION"), "latest": latest, "newer": newer(&latest, env!("CARGO_PKG_VERSION"))}))
+}
+
+fn newer(a: &str, b: &str) -> bool {
+    let parts = |v: &str| v.split('.').map(|p| p.parse::<u32>().unwrap_or(0)).chain(std::iter::repeat(0)).take(3).collect::<Vec<_>>();
+    parts(a) > parts(b)
 }
 
 fn data_dir() -> PathBuf {
@@ -440,7 +536,7 @@ pub fn run(background: bool) {
             api.prevent_close();
             let s = w.state::<Sh>().inner().clone();
             let label = w.label().to_string();
-            std::thread::spawn(move || match label.as_str() { HUD => hide_hud(&s), EDIT => toggle_edit(&s), _ => {} });
+            std::thread::spawn(move || match label.as_str() { HUD => hide_hud(&s), EDIT => toggle_edit(&s), MUSIC => if let Some(w) = s.ui.get_webview_window(MUSIC) { let _ = w.hide(); }, l => if l.starts_with("note-") { if let Some(w) = s.ui.get_webview_window(l) { let _ = w.destroy(); } } });
         })
         .setup(move |app| {
             let bridge = Arc::new(Bridge(OnceLock::new()));
@@ -465,5 +561,15 @@ pub fn run(background: bool) {
     match app {
         Ok(app) => app.run(|_, e| if let RunEvent::ExitRequested { api, code: None, .. } = e { api.prevent_exit() }),
         Err(e) => os::message_box(&format!("meomaybe không khởi động được: {e}")),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn versions_and_labels() {
+        assert!(newer("7.2", "7.1.0") && newer("7.1.1", "7.1.0") && !newer("7.1.0", "7.1.0") && !newer("7.0", "7.1.0") && !newer("", "7.1.0"));
+        assert_eq!((scene_index("scene0g3"), scene_index("scene12g0"), scene_index("scenery"), scene_index("hud")), (Some(0), Some(12), None, None));
     }
 }

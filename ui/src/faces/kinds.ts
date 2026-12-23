@@ -30,6 +30,9 @@ export const KINDS: Kind[] = [
   kind('pomodoro', 'Pomodoro', { work: 25, rest: 5, start: 0, left: 0, resting: false, round: 1 }, [{ key: 'work', label: 'Phút tập trung', type: 'number' }, { key: 'rest', label: 'Phút nghỉ', type: 'number' }]),
   kind('quote', 'Trích dẫn', { text: 'Đi chậm cũng được, miễn là đừng dừng lại.', by: 'Khổng Tử' }, [{ key: 'text', label: 'Câu', type: 'long' }, { key: 'by', label: 'Của ai', type: 'text' }]),
   kind('compass', 'La bàn mặt trời'),
+  kind('dock', 'Dock ứng dụng', { items: [], size: 56 }, [{ key: 'size', label: 'Cỡ icon', type: 'number' }]),
+  kind('controls', 'Bảng điều khiển', { parts: ['sound', 'mic', 'displays'] }),
+  kind('coverflow', 'Bìa xếp lớp'),
   kind('status', 'Trạng thái', { text: 'Đang học bài' }, [{ key: 'text', label: 'Đang làm gì', type: 'text' }]),
 ]
 export const kindOf = (id: string) => KINDS.find(k => k.id === id) ?? KINDS[0]

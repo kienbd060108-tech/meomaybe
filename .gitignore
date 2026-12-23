@@ -1,7 +1,8 @@
 target*/
 node_modules/
-ui/dist/
 /dist/
+ui/dist/
 .superpowers/
 /shots/
 app/gen/
+__pycache__/

@@ -9,7 +9,11 @@ import type { Ornament } from "./Ornament";
 import type { Rim } from "./Rim";
 import type { Shape } from "./Shape";
 
-export type Taskbar = { enabled: boolean, edge: Edge, align: Align, 
+export type Taskbar = { enabled: boolean, edge: Edge, 
+/**
+ * The person asked for `edge`. Otherwise the bar stays where Windows has it: moving it restarts Explorer.
+ */
+edgeOwn: boolean, align: Align, 
 /**
  * Pixels from the aligned position at 96 dpi. Used by every align mode.
  */

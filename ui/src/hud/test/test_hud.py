@@ -37,6 +37,8 @@ def main():
         b = pw.chromium.launch()
         def fresh(w=1240, h=780, **kw):
             pg = b.new_page(viewport={'width': w, 'height': h}, **kw)
+            # Small pictures of online wallpapers come from the network, which a test does not have.
+            pg.route('**/cache/online/thumbs/**', lambda r: r.fulfill(body=b'<svg xmlns="http://www.w3.org/2000/svg" width="9" height="5"/>', content_type='image/svg+xml'))
             pg.on('console', lambda m: m.type == 'error' and not allow[0] and errors.append(m.text))
             pg.on('pageerror', lambda e: errors.append(str(e)))
             pg.goto(URL); pg.wait_for_selector('.taskbar'); return pg

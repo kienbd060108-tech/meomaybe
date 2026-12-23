@@ -81,6 +81,8 @@ pub struct Host {
     islands: Vec<Rect>,
     quiet: Option<Rect>,
     sent: Option<SlotIn>,
+    /// Where the icon strip stood after the last refresh; Explorer sometimes puts it back by itself.
+    strip_at: Option<Rect>,
     pixels: Vec<u8>,
     shown: Vec<u8>,
     clock: Instant,
@@ -115,6 +117,7 @@ impl Host {
             islands: vec![],
             quiet: None,
             sent: None,
+            strip_at: None,
             pixels: vec![],
             shown: vec![],
             clock: Instant::now(),
@@ -200,10 +203,11 @@ impl Host {
         self.due.beat = Some(Instant::now() + BEAT);
 
         let mut notes = plan::limits(&self.tb, &bar, self.tb.monitors == Monitors::All && !win::secondary_trays().is_empty());
-        if bar.edge() == self.tb.edge {
+        let wanted = plan::wanted_edge(&self.tb, &bar, self.journal.as_ref().and_then(|j| j.edge));
+        if bar.edge() == wanted {
             self.edge_asked = None;
-        } else if self.edge_asked != Some(self.tb.edge) {
-            return self.move_edge(tray, &bar);
+        } else if self.edge_asked != Some(wanted) {
+            return self.move_edge(tray, &bar, wanted);
         } else {
             notes.push("Windows không cho chuyển taskbar sang cạnh này. Có thể một phần mềm khác đang khoá vị trí taskbar.");
         }
@@ -272,13 +276,13 @@ impl Host {
     }
 
     /// Windows 10 only reads the edge when Explorer starts, so this ends the shell and waits for its successor.
-    fn move_edge(&mut self, tray: HWND, bar: &Bar) -> Result<Value, String> {
+    fn move_edge(&mut self, tray: HWND, bar: &Bar, wanted: Edge) -> Result<Value, String> {
         let old = plan::stuck_edge(bar.edge());
         self.note(|j| {
             j.edge.get_or_insert(old);
         })?;
-        self.edge_asked = Some(self.tb.edge);
-        if !win::set_stuck_edge(plan::stuck_edge(self.tb.edge)) {
+        self.edge_asked = Some(wanted);
+        if !win::set_stuck_edge(plan::stuck_edge(wanted)) {
             return Err("Không đổi được cạnh taskbar vì Windows chưa lưu vị trí taskbar nào.".into());
         }
         self.bridge = None;
@@ -348,7 +352,7 @@ impl Host {
         }
         let (tb, live, idle) = (&self.tb, self.live, self.idle);
         // Its parents stay put, so the strip tells how far left the hook may go.
-        let strip = win::descendants(bridge.tray).into_iter().find(|h| class_name(*h) == "MSTaskListWClass").and_then(win::rect);
+        let strip = icon_strip(bridge.tray);
         let list = strip.map_or((0, bar.rect.w()), |r| (r.left - bar.rect.left, r.right - bar.rect.left));
         let want = |b: &Bridge, out: &SlotOut| {
             plan::slot(tb, &Context { tray: win::id(b.tray), bar, fullscreen, surface: b.meta, out: Some(out), list })
@@ -379,6 +383,7 @@ impl Host {
             self.sent = Some(slot);
             force = false;
         }
+        self.strip_at = self.bridge.as_ref().and_then(|b| icon_strip(b.tray));
         self.look_at(&out);
         self.paint(resized);
         self.arm_frame();
@@ -685,6 +690,8 @@ impl Host {
             // The hook lays out silently on Explorer's own changes, for instance when a tray icon appears.
             if bar != self.bar || plan::islands(&out, w, h) != self.islands {
                 self.refresh(false);
+            } else if icon_strip(b.tray) != self.strip_at {
+                self.refresh(true);
             }
         }
     }
@@ -726,6 +733,10 @@ fn number(v: &VARIANT) -> Option<i32> {
         let v = &v.Anonymous.Anonymous;
         (v.vt == VT_I4).then(|| v.Anonymous.lVal)
     }
+}
+
+fn icon_strip(tray: HWND) -> Option<Rect> {
+    win::descendants(tray).into_iter().find(|h| class_name(*h) == "MSTaskListWClass").and_then(win::rect)
 }
 
 /// Length of the buttons on a secondary bar, asked from outside.

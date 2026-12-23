@@ -16,9 +16,9 @@ export const LOOK: Look = {
     ornament: { kind: '', color: '#ffffff', opacity: 0.8 },
     indicator: { style: 'system', color: '#ffffff' },
     hide: { start: false, search: false, taskView: false, weather: false, tray: false, clock: false, actionCenter: false, showDesktop: false },
-    monitors: 'all', smallIcons: false, syncStartMenu: true, visualizer: 0,
+    edgeOwn: false, monitors: 'all', smallIcons: false, syncStartMenu: true, visualizer: 0,
   },
-  widgets: { enabled: false, textScale: 1, layers: [] },
+  widgets: { enabled: false, everywhere: false, textScale: 1, layers: [] },
   chibi: { enabled: false, cast: [], size: 64, speed: 1 },
   trail: { kind: '', scope: 'desktop', amount: 0.5, color: '' },
   glass: { enabled: false, focus: 0.94, idle: 0.82 },
@@ -33,7 +33,7 @@ export const PREFS: Prefs = {
   weather: { city: 'Hà Nội', lat: 21.0285, lon: 105.8542, fahrenheit: false },
   media: { lyrics: true, lyricsOffsetMs: 0, prefer: 'spotify' },
   glass: { apps: [], allowProtected: false, fadeMs: 160, solidFullscreen: true },
-  keepPalette: false, favourites: [], welcomed: false,
+  keepPalette: false, favourites: [], mine: {}, welcomed: false,
 }
 
 export const WIDGET: Widget = {

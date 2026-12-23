@@ -3,6 +3,10 @@ import type { Widget } from "./Widget";
 
 export type Widgets = { enabled: boolean, 
 /**
+ * On every monitor, not only the main one.
+ */
+everywhere: boolean, 
+/**
  * Global text size on top of each widget's own.
  */
 textScale: number, layers: Array<Widget>, };

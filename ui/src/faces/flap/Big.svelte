@@ -21,7 +21,7 @@
     <Flaps text={f.label.replace('mặt trời ở hướng ', '')} size={96} /><p class="fl-txt">Hướng mặt trời, {f.big} độ<br /><span class="fl-dim">{cap(f.note)}</span></p>
   {:else if w.kind === 'habit'}
     <Flaps text={h.name} size={44} cols={16} />
-    <div class="week">{#each h.days as d}<button data-live disabled={!edit} class={{ done: d.done, today: d.today }} aria-label="{d.label}, {d.done ? 'đã làm' : 'chưa làm'}" onclick={() => set(toggleDay(w, d.key))}><i></i><span class="fl-txt">{d.label}</span></button>{/each}</div>
+    <div class="week">{#each h.days as d}<button data-live class={{ done: d.done, today: d.today }} aria-label="{d.label}, {d.done ? 'đã làm' : 'chưa làm'}" onclick={() => set(toggleDay(w, d.key))}><i></i><span class="fl-txt">{d.label}</span></button>{/each}</div>
     <p class="fl-txt fl-dim">{h.streak ? `${h.streak} ngày liền` : 'Bắt đầu từ hôm nay'}</p>
     {#if edit}<p class="fl-txt"><Edit value={h.name} {edit} onset={t => set({ name: t })} hint="Tên thói quen" /></p>{/if}
   {:else if w.kind === 'pomodoro'}

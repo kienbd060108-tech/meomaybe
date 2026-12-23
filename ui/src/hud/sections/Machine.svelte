@@ -34,6 +34,8 @@
   const everything = () => (ui.dialog = { title: 'Trả lại Windows như cũ?', body: ['Taskbar, hình nền và mọi cửa sổ trở về như trước khi có meomaybe. Cài đặt và các bộ của bạn vẫn được giữ, bật lại lúc nào cũng được.'], yes: 'Trả lại Windows', run: () => void act('restore', {}, 'Windows đã về như cũ.') })
   const wipe = () => (ui.dialog = { title: 'Đặt lại toàn bộ cảnh?', body: ['Hình nền, taskbar, widget, chibi, vệt chuột, kính app và màu về mặc định. Các bộ bạn đã lưu không mất.'], yes: 'Đặt lại', run: () => void act('reset', { section: 'all' }, 'Đã đặt lại toàn bộ cảnh.', true) })
   const bg = $derived(prefs.hud.background)
+  let news = $state<{ now: string; latest: string; newer: boolean } | null>(null)
+  async function check() { news = (await act<{ now: string; latest: string; newer: boolean }>('update_check')) ?? null }
 </script>
 
 {#snippet meter(name: string, k: 'cpu' | 'ram', value: number | null, more: string)}
@@ -65,6 +67,10 @@
     <Row id="backup" title="Sao lưu" value={backups ? `${backups.length} bản tự lưu` : 'Tự lưu mỗi lần đổi'}>
       <div class="wrap"><button class="button" onclick={out}><Icon name="upload-simple" />Xuất cấu hình</button><button class="button" onclick={take}><Icon name="download-simple" />Nhập cấu hình</button></div>
       <ul class="tight backs">{#each backups ?? [] as b (b.name)}<li class="line"><span class="fill cut">{b.at ? new Date(b.at).toLocaleString('vi-VN', { dateStyle: 'medium', timeStyle: 'short' }) : b.name}</span><button class="link" onclick={() => back(b)}>Quay về bản này</button></li>{:else}<li class="hint">Chưa có bản nào. meomaybe tự cất một bản mỗi khi bạn đổi cài đặt.</li>{/each}</ul>
+    </Row>
+    <Row id="news" title="Bản mới và ghi công" value={news ? (news.newer ? `Có bản ${news.latest}` : 'Đang dùng bản mới nhất') : 'Hỏi GitHub khi bạn bấm'}>
+      <div class="wrap"><button class="button" onclick={check}><Icon name="arrow-counter-clockwise" />Kiểm tra bản mới</button>{#if news?.newer}<button class="button main" onclick={() => act('tools_open', { id: 'release' })}><Icon name="download-simple" />Mở trang tải bản {news.latest}</button>{/if}</div>
+      <p class="hint">Dock ứng dụng, bảng điều khiển loa và màn hình lấy từ Lumen của Nhat Ng, giấy phép MIT. Hình nền trên mạng là của tác giả từng ảnh, xem ở trang nguồn của ảnh.</p>
     </Row>
     <Row id="secrets" title="Khoá API tìm hình" value="Chỉ cần cho Pexels, Unsplash, Pixabay">
       {#each providers as [p, name] (p)}

@@ -15,10 +15,10 @@
   <div class="status"><svg class="ck-svg" viewBox="-30 -30 60 60" aria-hidden="true"><circle class="h" r="28" /><path class="hh" d="M0 -29V-20M0 29V20M-29 0H-20M29 0H20" /><circle class="af" r="8" /></svg><div><p class="ck-ttl"><Edit value={w.props.text ?? ''} {edit} onset={t => set({ text: t })} hint="Đang làm gì" /></p><p class="ck-txt ck-dim">{cap(uptime())}</p></div></div>
 {:else if w.kind === 'habit'}
   <div class="habit"><p class="ck-num">{h.streak}</p><div><p class="ck-ttl"><Edit value={h.name} {edit} onset={t => set({ name: t })} hint="Tên thói quen" /></p><p class="ck-txt ck-dim">ngày liền</p></div>
-    <div class="bars">{#each h.days as d}<button data-live disabled={!edit} class={{ done: d.done, today: d.today }} onclick={() => set(toggleDay(w, d.key))} aria-label="{d.label}, {d.done ? 'đã làm' : 'chưa làm'}"><i></i><span class="ck-txt">{d.label}</span></button>{/each}</div></div>
+    <div class="bars">{#each h.days as d}<button data-live class={{ done: d.done, today: d.today }} onclick={() => set(toggleDay(w, d.key))} aria-label="{d.label}, {d.done ? 'đã làm' : 'chưa làm'}"><i></i><span class="ck-txt">{d.label}</span></button>{/each}</div></div>
 {:else}
   <div class="todo"><p class="ck-txt"><span class="ck-hot">{done}</span> trên {items.length} việc đã xong</p>
-    <ul>{#each items as t, i}<li class={{ done: t.done }}><button data-live disabled={!edit} aria-label={t.done ? 'Đánh dấu chưa xong' : 'Đánh dấu xong'} onclick={() => put(i, { done: !t.done })}></button><span class="ck-ttl"><Edit value={t.text} {edit} onset={v => put(i, { text: v })} hint="Việc" /></span></li>{/each}
+    <ul>{#each items as t, i}<li class={{ done: t.done }}><button data-live aria-label={t.done ? 'Đánh dấu chưa xong' : 'Đánh dấu xong'} onclick={() => put(i, { done: !t.done })}></button><span class="ck-ttl"><Edit value={t.text} {edit} onset={v => put(i, { text: v })} hint="Việc" /></span></li>{/each}
       {#if edit}<li><button data-live class="add ck-txt ck-hot" onclick={() => set({ items: [...items, { text: 'Việc mới', done: false }] })}>Thêm việc</button></li>{/if}</ul></div>
 {/if}
 <style>

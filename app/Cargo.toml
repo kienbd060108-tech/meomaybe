@@ -20,3 +20,4 @@ ureq = { version = "3", default-features = false, features = ["native-tls", "gzi
 
 [target.'cfg(windows)'.dependencies]
 mm-win = { path = "../crates/win" }
+mm-lumen = { path = "../crates/lumen" }

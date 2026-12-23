@@ -14,12 +14,12 @@
     <span class="ed-fig">{h.streak}</span>
     <div class="ed-txt"><p class="ed-big"><Edit value={h.name} {edit} onset={t => set({ name: t })} hint="Tên thói quen" /></p>
       <p>ngày liền{#if !h.streak}, bắt đầu từ hôm nay{/if}</p>
-      <p class="week">{#each h.days as d}<button class={{ done: d.done }} data-live disabled={!edit} onclick={() => set(toggleDay(w, d.key))}>{d.label}</button>{/each}</p></div>
+      <p class="week">{#each h.days as d}<button class={{ done: d.done }} data-live onclick={() => set(toggleDay(w, d.key))}>{d.label}</button>{/each}</p></div>
   </div>
 {:else}
   <ol class="todo">
     {#each items as t, i}
-      <li class={{ done: t.done }}><button data-live class="ed-txt" disabled={!edit} aria-pressed={t.done} onclick={() => put(i, { done: !t.done })}>{t.done ? 'xong' : i + 1}</button><span class="ed-big"><Edit value={t.text} {edit} onset={v => put(i, { text: v })} hint="Việc" /></span></li>
+      <li class={{ done: t.done }}><button data-live class="ed-txt" aria-pressed={t.done} onclick={() => put(i, { done: !t.done })}>{t.done ? 'xong' : i + 1}</button><span class="ed-big"><Edit value={t.text} {edit} onset={v => put(i, { text: v })} hint="Việc" /></span></li>
     {:else}<li class="ed-txt">Không còn việc nào.</li>{/each}
     {#if edit}<li><button data-live class="ed-txt" onclick={() => set({ items: [...items, { text: 'Việc mới', done: false }] })}>Thêm việc</button></li>{/if}
   </ol>

@@ -11,6 +11,7 @@ import hanami from './hanami/family'
 import popcut from './popcut/family'
 import touge from './touge/family'
 import washi from './washi/family'
+import { canh } from '../canh/family'
 
 /** Every family, in the order the HUD shows them. */
-export const faces: Record<string, Family> = { editorial, dotmatrix, gilded, cockpit, touge, hanami, flap, cassette, ephemeris, dive, popcut, washi }
+export const faces: Record<string, Family> = { editorial, dotmatrix, gilded, cockpit, touge, hanami, flap, cassette, ephemeris, dive, popcut, washi, ...canh }

@@ -4,6 +4,8 @@
   import { act, go, set, ui } from '../core.svelte'
   import { copyWidget, moveWidget, removeWidget } from '../acts.svelte'
   import { faces } from '../../faces'
+  import { extra } from '../../extra'
+  import DockItems from '../parts/DockItems.svelte'
   import { families, familyName, familyOf } from '../families'
   import { cities, kindOf, shared, type Field } from '../kinds.svelte'
   import Choices from '../parts/Choices.svelte'
@@ -27,7 +29,7 @@
   const w = $derived(ws.layers[i] as Widget | undefined)
   const P = $derived(`/look/widgets/layers/${i}/`)
   const kind = $derived(w && kindOf(w.kind))
-  const cuts = $derived((w && faces[w.face]?.kinds[w.kind]?.names) || [])
+  const cuts = $derived((w && (faces[w.face]?.kinds[w.kind] ?? extra[w.kind])?.names) || [])
   const paper = $derived(familyOf(w?.face ?? '') ?? families[0])
   const p = (keys: string[]) => keys.map(k => P + k)
   const prop = (k: string, v: any) => set(`${P}props/${k}`, v)
@@ -39,6 +41,8 @@
     if (x.kind === 'todo') return pr.items?.length ? `${pr.items.length} việc` : 'Chưa có việc nào'
     if (x.kind === 'worldclock') return (pr.zones ?? []).map((z: any) => z.city).join(', ') || 'Chưa chọn thành phố'
     if (x.kind === 'image') return pr.src ? 'Có ảnh' : 'Chưa chọn ảnh'
+    if (x.kind === 'dock') return pr.items?.length ? `${pr.items.length} ứng dụng` : 'Chưa có ứng dụng nào'
+    if (x.kind === 'controls') return 'Loa, micro, màn hình'
     if (x.kind === 'pomodoro') return `${pr.work ?? 25} phút, nghỉ ${pr.rest ?? 5}`
     if (x.kind === 'weather' || x.kind === 'forecast') return app.snap!.prefs.weather.city
     if (shared.includes(x.kind)) return 'Spotify và app nhạc'
@@ -73,10 +77,14 @@
 {#snippet field(f: Field, x: Widget)}
   {#if f.type === 'long' || f.type === 'text'}<Text label={f.label} long={f.type === 'long'} value={x.props[f.key] ?? ''} onset={v => prop(f.key, v)} />
   {:else if f.type === 'date'}<Text label={f.label} type="date" value={String(x.props[f.key] ?? '').slice(0, 10)} onset={v => v && prop(f.key, v)} />
-  {:else if f.type === 'number'}<Slider label={f.label} min={f.key === 'size' ? 120 : 1} max={f.key === 'size' ? 900 : f.key === 'rest' ? 30 : 90} step={f.key === 'size' ? 10 : 1} unit={f.key === 'size' ? 'px' : ''} def={kind?.props[f.key]} value={x.props[f.key] ?? kind?.props[f.key]} onset={v => prop(f.key, v)} />
+  {:else if f.type === 'number'}<Slider label={f.label} min={x.kind === 'dock' ? 28 : f.key === 'size' ? 120 : 1} max={x.kind === 'dock' ? 120 : f.key === 'size' ? 900 : f.key === 'rest' ? 30 : 90} step={f.key === 'size' && x.kind !== 'dock' ? 10 : 1} unit={f.key === 'size' ? 'px' : ''} def={kind?.props[f.key]} value={x.props[f.key] ?? kind?.props[f.key]} onset={v => prop(f.key, v)} />
   {:else if f.type === 'image'}
     <div class="line"><button class="button" onclick={() => (ui.sheet = { kind: 'library', pick: { title: 'Chọn ảnh cho widget', done: it => prop(f.key, it.src || it.thumb) } })}><Icon name="image" />{x.props[f.key] ? 'Đổi ảnh' : 'Chọn ảnh'}</button>
       {#if x.props[f.key]}<button class="link" onclick={() => prop(f.key, '')}>Bỏ ảnh</button>{/if}</div>
+  {:else if f.type === 'dock'}<DockItems items={x.props.items ?? []} onset={v => prop('items', v)} />
+  {:else if f.type === 'parts'}
+    {const parts = $derived((x.props.parts ?? f.key) as string[])}
+    {#each [['sound', 'Loa và âm lượng'], ['mic', 'Micro'], ['displays', 'Màn hình, HDR, cổng vào']] as [id, name] (id)}<label class="line"><input type="checkbox" checked={parts.includes(id)} onchange={e => prop('parts', e.currentTarget.checked ? [...parts, id] : parts.filter(y => y !== id))} />{name}</label>{/each}
   {:else if f.type === 'todos'}{@render todos()}
   {:else if f.type === 'zones'}
     {const zones = $derived((x.props.zones ?? []) as { city: string; tz: string }[])}
@@ -116,6 +124,8 @@
       {#if kind && (kind.fields.length || shared.includes(w.kind))}
         <Row id="content" title="Nội dung" value={content(w)}>
           {#each kind.fields as f (f.key)}{@render field(f, w)}{/each}
+          {#if w.kind === 'note'}<button class="button" onclick={() => act('note_window', { id: w!.id })}><Icon name="arrows-out-simple" />Tách ra cửa sổ để viết</button>{/if}
+          {#if ['media', 'vinyl', 'coverflow', 'lyrics'].includes(w.kind)}<button class="button" onclick={() => act('music_window')}><Icon name="music-notes" />Mở nhạc YouTube</button>{/if}
           {#if w.kind === 'weather' || w.kind === 'forecast'}<City /><Switch ptr="/prefs/weather/fahrenheit" label="Dùng độ F" /><p class="hint">Mọi widget thời tiết dùng chung một thành phố.</p>
           {:else if shared.includes(w.kind)}
             {#if w.kind === 'lyrics'}<Switch ptr="/prefs/media/lyrics" label="Tìm lời bài hát" /><Slider ptr="/prefs/media/lyricsOffsetMs" label="Lời chạy lệch" min={-3000} max={3000} step={100} unit="ms" />{/if}
@@ -137,8 +147,9 @@
         <Color ptr="{P}ink" label="Chữ" auto="Theo cảnh" /><Color ptr="{P}accent" label="Màu nhấn" auto="Theo cảnh" />
       </Row>
       <Row id="font" title="Phông chữ" value={w.font || 'Phông của kiểu'} keys={p(['font'])}><FontPick value={w.font} own={familyName(w.face)} onset={f => set(P + 'font', f)} /></Row>
-      <Row id="fx" title="Nền và hiệu ứng" value={`${{ none: 'Không nền', veil: 'Màn mờ', glass: 'Kính' }[w.plate]}${w.effect ? `, ${effects[w.effect]?.toLowerCase() ?? w.effect}` : ''}`} keys={p(['plate', 'blur', 'effect'])}>
-        <Segment ptr="{P}plate" label="Nền sau chữ" options={{ none: 'Không', veil: 'Màn mờ', glass: 'Kính' }} />
+      <Row id="fx" title="Nền và hiệu ứng" value={`${{ none: 'Không nền', veil: 'Màn mờ', glass: 'Kính', fused: 'Kính lỏng' }[w.plate]}${w.effect ? `, ${effects[w.effect]?.toLowerCase() ?? w.effect}` : ''}`} keys={p(['plate', 'blur', 'effect'])}>
+        <Segment ptr="{P}plate" label="Nền sau chữ" options={{ none: 'Không', veil: 'Màn mờ', glass: 'Kính', fused: 'Kính lỏng' }} />
+        {#if w.plate === 'fused'}<p class="hint">Đặt hai widget kính lỏng sát nhau, chúng sẽ tự chảy vào nhau thành một tấm.</p>{/if}
         <Slider ptr="{P}blur" label="Làm nhoè" min={0} max={20} step={0.5} unit="px" />
         <Select ptr="{P}effect" label="Hiệu ứng" options={effects} />
       </Row>
@@ -160,6 +171,7 @@
         <button class="button" onclick={() => (ui.sheet = { kind: 'kinds' })}><Icon name="plus" />Thêm widget</button>
       </div>
       <Slider ptr="/look/widgets/textScale" label="Cỡ chữ cả bộ" min={0.6} max={2} step={0.01} />
+      <Switch ptr="/look/widgets/everywhere" label="Hiện trên mọi màn hình" />
       <ul class="layers" bind:this={listEl} aria-label="Các lớp, trên cùng đứng đầu">
         {#each list as { l, k } (l.id)}
           <li data-k={k} class={{ over: from >= 0 && over === k, held: from === k, off: l.hidden }}>

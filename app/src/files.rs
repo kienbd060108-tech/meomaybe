@@ -45,6 +45,11 @@ pub fn serve(core: &App, cover: Option<Arc<Vec<u8>>>, req: &Request<Vec<u8>>) ->
         return Response::builder().header(header::CONTENT_TYPE, if bytes.starts_with(b"\x89PNG") { "image/png" } else { "image/jpeg" })
             .header(header::ACCESS_CONTROL_ALLOW_ORIGIN, "*").body(bytes.to_vec()).unwrap_or_default();
     }
+    if let Some(target) = path.strip_prefix("/system/icon/") {
+        let Some(png) = crate::os::icon_png(target) else { return fail(StatusCode::NOT_FOUND) };
+        return Response::builder().header(header::CONTENT_TYPE, "image/png").header(header::ACCESS_CONTROL_ALLOW_ORIGIN, "*")
+            .header(header::CACHE_CONTROL, if target.contains("RecycleBin") { "no-cache" } else { "max-age=86400" }).body(png).unwrap_or_default();
+    }
     let file = if path == "/system/wallpaper" { crate::os::system_wallpaper() } else { core.resolve(&path) };
     let Some(file) = file else { return fail(StatusCode::NOT_FOUND) };
     let Ok(mut f) = File::open(&file) else { return fail(StatusCode::NOT_FOUND) };

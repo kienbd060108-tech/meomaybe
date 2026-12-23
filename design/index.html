@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>meomaybe: 50 cảnh, 27 loại widget</title>
+<meta name="claude:search" content="Bản duyệt giao diện app meomaybe: 50 cảnh gắn vào hình nền và 27 loại widget (đồng hồ, lịch, thời tiết, nhạc, CPU, pin, việc cần làm…), mỗi loại có 50 kiểu vẽ theo cảnh. Xem lớn từng mẫu, đánh dấu bỏ và chép danh sách.">
+<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="scene.css">
+<style>
+:root{color-scheme:dark;--bg:#151617;--ink:#f1f0ec;--dim:#a9aaa8;--line:#34363a;--pick:#ffb454}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Onest,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;background:#26282b;border:1px solid var(--line);border-radius:6px;min-height:44px;padding:0 16px;cursor:pointer}
+button:hover{background:#303337}button[aria-pressed=true]{background:var(--ink);color:#151617;border-color:var(--ink)}
+:focus-visible{outline:2px solid var(--pick);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#box{position:relative;width:100%;aspect-ratio:16/9;max-height:calc(100vh - 150px);max-width:calc((100vh - 150px)*16/9);margin:auto;overflow:hidden;background:#000}
+#box:fullscreen{max-width:none;max-height:none;width:100vw;height:100vh;aspect-ratio:auto}
+.w{max-width:1240px;margin:auto;padding:18px 16px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 28px;align-items:start}
+h1{font-size:clamp(24px,3.4vw,38px);line-height:1.1;margin:0;font-weight:600;text-wrap:balance}
+#y{margin:8px 0 0;max-width:62ch}#why{margin:6px 0 0;color:var(--dim);max-width:70ch;font-size:15px}#cu{margin:6px 0 0;color:var(--dim);font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.size{display:flex;align-items:center;gap:12px;min-height:44px}input[type=range]{width:150px;accent-color:var(--pick);height:44px}
+h2{font-size:22px;font-weight:600;margin:0}
+.bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;margin-top:14px}
+#kinds{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-top:16px}
+#grid button{padding:0;border:0;background:none;text-align:left;border-radius:0;display:block}
+#grid i{width:100%;aspect-ratio:16/9;display:block;background:#222 0 0/500% 1000%}#grid span{display:block;padding:6px 0;font-size:14px}
+#grid [aria-current=true] i{outline:3px solid var(--pick)}#grid .no i{filter:grayscale(1) brightness(.4)}#grid .no span{text-decoration:line-through;color:var(--dim)}
+.note{color:var(--dim);font-size:14px;margin:18px 0 0;max-width:75ch}
+#out{width:100%;min-height:44px;padding:10px;background:#0e0f10;color:var(--ink);border:1px solid var(--line);border-radius:6px;font:inherit}
+@media(max-width:760px){.top{grid-template-columns:1fr}#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+</style></head><body>
+<div id="box"><div id="st" class="stage"></div></div>
+<main class="w">
+<div class="top"><div><h1 id="ten">50 cảnh hòa vào hình nền</h1><p id="y"></p><p id="why"></p><p id="cu"></p></div>
+<div class="row"><button id="prev">Trước</button><button id="next">Sau</button><button id="full">Toàn màn hình</button><button id="bo" aria-pressed="false">Bỏ cảnh này</button></div></div>
+<div class="bar"><div class="row"><button id="raw" aria-pressed="false">Xem ảnh gốc</button><label class="size" for="icon">Cỡ icon taskbar <input id="icon" type="range" min="12" max="28" step="1"> <output id="px"></output></label></div></div>
+<h2 style="margin-top:34px">Chọn thứ muốn xem</h2>
+<div id="kinds"></div>
+<div class="bar" style="margin-top:26px"><h2 id="tua"></h2><div class="row"><span id="dem"></span><button id="chep">Chép lựa chọn</button></div></div>
+<textarea id="out" hidden readonly rows="2" aria-label="Lựa chọn của bạn"></textarea>
+<div id="grid"></div>
+<p class="note">Đồng hồ, ngày, lịch, âm lịch, đếm ngược và giờ thế giới tính theo giờ thật. Thời tiết, nhạc, CPU, RAM, pin, mạng và việc cần làm là số mẫu. Claude dựng bố cục, chữ và chỗ đặt, Antigravity vẽ 50 bộ nét và 50 taskbar. Phím mũi tên trái, phải để chuyển cảnh.</p>
+</main>
+<script src="fg.js"></script><script src="info.js"></script><script src="taskbar.js"></script><script src="engine.js"></script><script src="scenes.js"></script><script src="style.js"></script><script src="widgets.js"></script><script src="places.js"></script><script src="net-A.js"></script><script src="net-B.js"></script><script src="net-C.js"></script>
+<script>{
+const $=i=>document.getElementById(i),st=$('st'),box=$('box');let cur=0,raw=false,kind='desk',drop=new Set();const KN={desk:'Cả màn hình',...NAMES},key=n=>kind==='desk'?n:n+':'+kind;
+try{drop=new Set(JSON.parse(localStorage.getItem('mau50-bo')||'[]'))}catch{}
+const fit=()=>{const w=box.clientWidth,h=box.clientHeight,k=Math.min(w/1600,h/900);st.style.transform=`translate(${(w-1600*k)/2}px,${(h-900*k)/2}px) scale(${k})`};
+new ResizeObserver(fit).observe(box);
+$('kinds').innerHTML=Object.entries(KN).map(([k,t])=>`<button data-k="${k}">${t}</button>`).join('');
+$('grid').innerHTML=SC.map((s,i)=>`<button data-i="${i}"><i style="background-position:${i%5*25}% ${(i/5|0)*100/9}%"></i><span>${s.n}. ${s.ten}</span></button>`).join('');
+function marks(){SC.forEach((s,i)=>{const b=$('grid').children[i];b.classList.toggle('no',drop.has(key(s.n)));b.setAttribute('aria-current',i===cur);b.firstChild.style.backgroundImage=`url(t/${kind}.jpg)`});for(const b of $('kinds').children)b.setAttribute('aria-pressed',b.dataset.k===kind);
+const d=SC.filter(s=>drop.has(key(s.n))).length,on=drop.has(key(SC[cur].n)),w=kind==='desk'?'cảnh':'kiểu';$('tua').textContent=kind==='desk'?'50 cảnh đầy đủ':`${KN[kind]}: 50 kiểu`;$('dem').textContent=`Giữ ${50-d}, bỏ ${d}`;$('bo').setAttribute('aria-pressed',on);$('bo').textContent=on?'Đã bỏ, bấm để giữ':`Bỏ ${w} này`}
+const ready={};function load(n){const p=PL[n].t;return ready[n]??=Promise.all([[p.w,p.f],[p.wt,p.ft]].map(([w,f])=>document.fonts.load(`${w} 40px "${f}"`,'Thứ năm ắềộ 0123 abc'))).catch(()=>{})}
+function draw(){const n=SC[cur].n,go=()=>{if(SC[cur].n===n)view(st,SC[cur],kind,{bare:raw})};go();load(n).then(go)}
+function show(i,hash=true){cur=(i+50)%50;const s=SC[cur];$('ten').textContent=`${s.n}. ${s.ten}`;$('y').textContent=s.y+'.';$('why').textContent=kind==='desk'?'Taskbar: '+s.tb.why:`Đang xem: ${KN[kind]}.`;$('cu').textContent=s.cu.length?`Thay bộ cũ: ${s.cu.join(', ')}.`:'Bộ mới, không thay bộ nào.';iconPx=null;$('icon').value=s.tb.icon;$('px').textContent=s.tb.icon+' px';draw();marks();if(hash)history.replaceState(null,'','#canh-'+s.n+(kind==='desk'?'':'-'+kind));for(const j of[cur+1,cur-1]){const n=SC[(j+50)%50].n;new Image().src=`img/${n}.jpg`;}}
+$('prev').onclick=()=>show(cur-1);$('next').onclick=()=>show(cur+1);
+addEventListener('keydown',e=>{if(e.target.id==='icon'||e.target.id==='out')return;if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+$('raw').onclick=()=>{raw=!raw;$('raw').setAttribute('aria-pressed',raw);draw()};
+$('icon').oninput=e=>{iconPx=+e.target.value;$('px').textContent=iconPx+' px';draw()};
+$('full').onclick=()=>box.requestFullscreen?.().catch(()=>{});
+$('bo').onclick=()=>{const n=key(SC[cur].n);drop.has(n)?drop.delete(n):drop.add(n);try{localStorage.setItem('mau50-bo',JSON.stringify([...drop]))}catch{}marks()};
+$('chep').onclick=async()=>{const ds=Object.entries(KN).map(([k,t])=>{const l=SC.filter(s=>drop.has(k==='desk'?s.n:s.n+':'+k)).map(s=>s.n);return l.length?`${k==='desk'?'Cảnh':t}: bỏ ${l.join(', ')}`:''}).filter(Boolean),t='Chốt mẫu. '+(ds.length?ds.join('. ')+'. Còn lại giữ hết.':'Giữ hết 50 cảnh và mọi kiểu widget.');$('out').hidden=false;$('out').value=t;$('out').select();try{await navigator.clipboard.writeText(t);$('chep').textContent='Đã chép'}catch{$('chep').textContent='Bấm Ctrl+C để chép'}setTimeout(()=>$('chep').textContent='Chép lựa chọn',2500)};
+$('grid').onclick=e=>{const b=e.target.closest('button');if(b){show(+b.dataset.i);scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}};
+$('kinds').onclick=e=>{const b=e.target.closest('button');if(b){kind=b.dataset.k;show(cur)}};
+const from=()=>{const[,n,k]=location.hash.match(/^#canh-(\d\d)(?:-(\w+))?$/)||[];kind=KN[k]?k:'desk';return Math.max(0,SC.findIndex(s=>s.n===n))};
+addEventListener('hashchange',()=>show(from(),false));
+show(location.hash?from():7,false);fit();
+let last=now().m;setInterval(()=>{if(now().m!==last){last=now().m;draw()}},1000);
+}</script></body></html>

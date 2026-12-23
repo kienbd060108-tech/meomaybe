@@ -48,6 +48,7 @@
       {#if store.limits.length}<p class="hint" role="status">Windows 10 không làm được: {store.limits.join(' ')}</p>{/if}
       <Segment ptr="{T}align" label="Dãy icon" options={{ left: upright ? 'Trên' : 'Trái', center: 'Giữa', right: upright ? 'Dưới' : 'Phải' }} onset={v => { set(T + 'align', v); set(T + 'offset', 0) }} value={t.align} />
       <Slider ptr="{T}height" label="Chiều cao" min={30} max={80} step={1} unit="px" />
+      <Segment label="Cỡ icon" options={{ '': 'Thường, 24', nho: 'Nhỏ, 16' }} value={t.smallIcons ? 'nho' : ''} onset={v => set(T + 'smallIcons', v === 'nho')} />
       <Slider ptr="{T}material/opacity" label="Độ đậm nền" disabled={m.kind === 'clear'} why="Chất liệu trong suốt không có nền để chỉnh." />
       <Switch ptr="{T}hug" label="Ôm vừa dãy icon" hint={t.shape === 'full' ? 'Dáng tràn cạnh luôn chạy hết chiều ngang.' : 'Phần nền thừa biến mất, mở thêm app thì thanh tự dài ra.'} disabled={t.shape === 'full'} />
     {:else}
@@ -57,19 +58,19 @@
   {/snippet}
   {#snippet rows()}
     {#if t.enabled}
-    <Row id="place" title="Vị trí" value={barPlace(t)} keys={['edge', 'align', 'offset', 'centerStart', 'monitors'].map(k => T + k)}>
-      <Segment ptr="{T}edge" label="Nằm ở cạnh" options={edges} />
+    <Row id="place" title="Vị trí" value={barPlace(t)} keys={['edge', 'edgeOwn', 'align', 'offset', 'centerStart', 'monitors'].map(k => T + k)}>
+      <Segment label="Nằm ở cạnh" options={{ '': 'Như cũ', ...edges }} value={t.edgeOwn ? t.edge : ''} onset={v => act('patches', { items: v ? [{ ptr: T + 'edge', value: v }, { ptr: T + 'edgeOwn', value: true }] : [{ ptr: T + 'edgeOwn', value: false }] })} />
+      <p class="hint">Đổi cạnh thì Windows phải mở lại thanh tác vụ, biểu tượng trên màn hình mất vài giây rồi hiện lại. Bộ cảnh không bao giờ tự đổi cạnh.</p>
       <Slider ptr="{T}offset" label="Xê dịch" min={-600} max={600} step={1} unit="px" />
       <Switch ptr="{T}centerStart" label="Nút Start đi cùng dãy icon" hint="Như Windows 11. Tắt thì Start nằm riêng ở đầu thanh." />
       <Segment ptr="{T}monitors" label="Hiện trên" options={{ all: 'Mọi màn hình', primary: 'Màn chính' }} />
     </Row>
-    <Row id="shape" title="Hình dáng" value={barShape(t)} keys={['shape', 'radius', 'gap', 'hug', 'height', 'smallIcons'].map(k => T + k)}>
+    <Row id="shape" title="Hình dáng" value={barShape(t)} keys={['shape', 'radius', 'gap', 'hug', 'height'].map(k => T + k)}>
       <Choices label="Hình dáng" columns={4} ratio={1.9} items={list(shapes)} value={t.shape} onset={v => set(T + 'shape', v)}>
         {#snippet draw(s)}<BarPrint bar={asShape(s.id)} thumb={wall} span={380} zoom={1.5} />{/snippet}
       </Choices>
       <Slider ptr="{T}radius" label="Bo góc" min={0} max={40} step={1} unit="px" disabled={t.shape === 'full' || t.shape === 'triple-pill'} why={t.shape === 'full' ? 'Thanh tràn cạnh không có góc để bo.' : 'Ba viên luôn bo tròn hết cỡ.'} />
       <Slider ptr="{T}gap" label="Cách mép" min={0} max={30} step={1} unit="px" disabled={flat} why="Dáng này dính vào mép màn hình." />
-      <Switch ptr="{T}smallIcons" label="Icon nhỏ" />
       <Slider label="Khoảng cách icon" value={48} min={30} max={80} step={1} unit="px" disabled why="Windows 10 cố định khoảng cách giữa các icon, app không đổi được mà vẫn an toàn." />
     </Row>
     <Row id="stuff" title="Chất liệu" value={barStuff(t)} keys={[T + 'material', T + 'syncStartMenu']}>

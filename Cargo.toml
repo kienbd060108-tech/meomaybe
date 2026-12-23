@@ -1,10 +1,10 @@
 [workspace]
 resolver = "2"
-members = ["crates/core", "crates/paint", "crates/win", "app", "dev"]
+members = ["crates/core", "crates/paint", "crates/win", "crates/lumen", "app", "dev"]
 default-members = ["crates/core", "crates/paint", "dev"]
 
 [workspace.package]
-version = "7.0.0"
+version = "7.1.0"
 edition = "2021"
 publish = false
 

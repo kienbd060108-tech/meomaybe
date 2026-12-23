@@ -10,9 +10,9 @@
   <div class="tg spec">{#each facts(w) as p}<p class="tg-txt tg-hot">{p.label}</p><p class="tg-ttl">{p.value}</p>{/each}</div>
 {:else if w.kind === 'habit'}
   <div class="tg habit"><p class="tg-num">{h.streak}</p><div><p class="tg-ttl"><Edit value={h.name} {edit} onset={t => set({ name: t })} hint="Tên thói quen" /></p><p class="tg-txt tg-dim">ngày liền</p></div>
-    <div class="run">{#each h.days as d}<button data-live disabled={!edit} class={{ done: d.done, today: d.today }} aria-label="{d.label}, {d.done ? 'đã làm' : 'chưa làm'}" onclick={() => set(toggleDay(w, d.key))}><i></i><span class="tg-txt">{d.label}</span></button>{/each}</div></div>
+    <div class="run">{#each h.days as d}<button data-live class={{ done: d.done, today: d.today }} aria-label="{d.label}, {d.done ? 'đã làm' : 'chưa làm'}" onclick={() => set(toggleDay(w, d.key))}><i></i><span class="tg-txt">{d.label}</span></button>{/each}</div></div>
 {:else}
-  <ul class="tg">{#each items as t, i}<li class={{ done: t.done }}><button data-live disabled={!edit} aria-label={t.done ? 'Đánh dấu chưa xong' : 'Đánh dấu xong'} onclick={() => put(i, { done: !t.done })}>{#if t.done}<svg viewBox="0 0 30 30" aria-hidden="true"><path d="M5 16L12 23L27 4" /></svg>{/if}</button><span class="tg-ttl"><Edit value={t.text} {edit} onset={v => put(i, { text: v })} hint="Việc" /></span></li>{:else}<li class="tg-txt">Xe đã sẵn sàng</li>{/each}
+  <ul class="tg">{#each items as t, i}<li class={{ done: t.done }}><button data-live aria-label={t.done ? 'Đánh dấu chưa xong' : 'Đánh dấu xong'} onclick={() => put(i, { done: !t.done })}>{#if t.done}<svg viewBox="0 0 30 30" aria-hidden="true"><path d="M5 16L12 23L27 4" /></svg>{/if}</button><span class="tg-ttl"><Edit value={t.text} {edit} onset={v => put(i, { text: v })} hint="Việc" /></span></li>{:else}<li class="tg-txt">Xe đã sẵn sàng</li>{/each}
     {#if edit}<li><button data-live class="add tg-txt tg-hot" onclick={() => set({ items: [...items, { text: 'Việc mới', done: false }] })}>Thêm việc</button></li>{/if}</ul>
 {/if}
 <style>

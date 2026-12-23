@@ -1,13 +1,13 @@
 import { call } from '../lib/api'
 import type { IconName } from './parts/icons'
 
-export type Field = { key: string; label: string; type: 'text' | 'long' | 'date' | 'image' | 'zones' | 'number' | 'todos' | 'days' }
+export type Field = { key: string; label: string; type: 'text' | 'long' | 'date' | 'image' | 'zones' | 'number' | 'todos' | 'days' | 'dock' | 'parts' }
 /** How the HUD files each kind; names, first contents and fields come from the core's `widget_kinds`. */
 const shelf: Record<string, [string, IconName]> = {
   clock: ['Thời gian', 'clock'], worldclock: ['Thời gian', 'globe'], date: ['Thời gian', 'calendar-blank'], month: ['Thời gian', 'squares-four'], lunar: ['Thời gian', 'moon'], countdown: ['Thời gian', 'hourglass-medium'], year: ['Thời gian', 'chart-line-up'],
-  media: ['Âm nhạc', 'music-notes'], vinyl: ['Âm nhạc', 'vinyl-record'], lyrics: ['Âm nhạc', 'microphone-stage'], visualizer: ['Âm nhạc', 'waveform'],
+  media: ['Âm nhạc', 'music-notes'], vinyl: ['Âm nhạc', 'vinyl-record'], lyrics: ['Âm nhạc', 'microphone-stage'], visualizer: ['Âm nhạc', 'waveform'], coverflow: ['Âm nhạc', 'cards'],
   weather: ['Thời tiết', 'cloud-sun'], forecast: ['Thời tiết', 'sun-horizon'],
-  system: ['Máy', 'cpu'], network: ['Máy', 'wifi-high'], disks: ['Máy', 'hard-drives'], battery: ['Máy', 'battery-high'], peripherals: ['Máy', 'mouse'],
+  system: ['Máy', 'cpu'], network: ['Máy', 'wifi-high'], disks: ['Máy', 'hard-drives'], battery: ['Máy', 'battery-high'], peripherals: ['Máy', 'mouse'], dock: ['Máy', 'squares-four'], controls: ['Máy', 'sliders-horizontal'],
   text: ['Của bạn', 'text-t'], image: ['Của bạn', 'image'], note: ['Của bạn', 'note'], todo: ['Của bạn', 'list-checks'], habit: ['Của bạn', 'fire'], pomodoro: ['Của bạn', 'timer'], quote: ['Của bạn', 'quotes'],
   compass: ['Trang trí', 'compass'], status: ['Trang trí', 'identification-badge'],
 }
@@ -24,7 +24,7 @@ export async function loadKinds() {
 export const kindOf = (id: string) => all.list.find(k => k.id === id)
 export const kindName = (id: string) => kindOf(id)?.name ?? id
 /** Kinds whose content row holds settings that live outside the widget. */
-export const shared = ['weather', 'forecast', 'media', 'vinyl', 'lyrics']
+export const shared = ['weather', 'forecast', 'media', 'vinyl', 'lyrics', 'coverflow']
 
 export const cities: { name: string; tz: string }[] = [
   ['Hà Nội', 'Asia/Ho_Chi_Minh'], ['Tokyo', 'Asia/Tokyo'], ['Seoul', 'Asia/Seoul'], ['Bắc Kinh', 'Asia/Shanghai'], ['Hồng Kông', 'Asia/Hong_Kong'], ['Đài Bắc', 'Asia/Taipei'], ['Singapore', 'Asia/Singapore'], ['Bangkok', 'Asia/Bangkok'], ['Dubai', 'Asia/Dubai'],

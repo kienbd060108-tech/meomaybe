@@ -12,7 +12,7 @@
   import { addWidget, applyBar, applyWind, wind, type Wind } from '../acts.svelte'
   import { kinds, styleName } from '../words'
   import BarPrint from './BarPrint.svelte'
-  import FacePrint from './FacePrint.svelte'
+  import Paper from './Paper.svelte'
   import Icon from './Icon.svelte'
   import { lift } from './motion'
   import Prints from './Prints.svelte'
@@ -114,7 +114,7 @@
 {#snippet bar(b: Bar)}<BarPrint bar={dress(b, snap.look.taskbar)} thumb={wall} />{/snippet}
 {#snippet hawk(t: Wind)}<BarPrint bar={t.bar} thumb={wall} />{/snippet}
 {#snippet sort(x: Kind)}
-  <span class="sort" style:background={face.bg}><FacePrint face={face.id} kind={x.id} ink={face.ink} ground={face.bg} accent={face.accent} fill={0.8} most={0.9} /></span>
+  <Paper family={face} kind={x.id} fill={0.8} most={0.9} />
 {/snippet}
 
 <div class="sheet" role="dialog" aria-label={title} tabindex="-1" transition:lift>

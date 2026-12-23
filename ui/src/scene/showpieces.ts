@@ -15,7 +15,7 @@ export const widget = (kind: string, face: string, part: Partial<Widget> = {}): 
 type Part<T> = { [K in keyof T]?: T[K] extends object ? Partial<T[K]> : T[K] }
 const wallpaper = (item: string, p: Part<Wallpaper> = {}): Wallpaper => ({ item, fit: 'fill', weather: '', weatherAmount: .5, parallax: 0, params: {}, perMonitor: {}, ...p, filter: { blur: 0, brightness: 1, contrast: 1, saturation: 1, vignette: 0, tint: '#000000', tintAmount: 0, ...p.filter } } as Wallpaper)
 const taskbar = (p: Part<Taskbar>): Taskbar => ({
-  enabled: true, edge: 'bottom', align: 'center', offset: 0, centerStart: true, shape: 'floating', height: 44, radius: 16, gap: 6, hug: true, monitors: 'all', smallIcons: false, syncStartMenu: true, visualizer: 0, ...p,
+  enabled: true, edge: 'bottom', edgeOwn: false, align: 'center', offset: 0, centerStart: true, shape: 'floating', height: 44, radius: 16, gap: 6, hug: true, monitors: 'all', smallIcons: false, syncStartMenu: true, visualizer: 0, ...p,
   material: { kind: 'glass', color: '#101216', color2: '#101216', opacity: .55, art: '', fit: 'fill', posX: .5, posY: .5, zoom: 1, brightness: 1, gaze: true, ...p.material },
   rim: { style: 'hairline', color: '#ffffff', color2: '#ffffff', width: 1, opacity: .35, glow: 0, ...p.rim },
   ornament: { kind: '', color: '#ffffff', opacity: .8, ...p.ornament }, indicator: { style: 'system', color: '#ffffff', ...p.indicator },
@@ -23,7 +23,7 @@ const taskbar = (p: Part<Taskbar>): Taskbar => ({
 } as Taskbar)
 const palette = (dark: boolean, ground: string, ink: string, muted: string, accent: string, accent2: string): Palette => ({ mode: 'fixed', dark, ground, ink, muted, accent, accent2 })
 const look = (l: Pick<Look, 'wallpaper' | 'taskbar' | 'palette'> & { layers: Widget[]; trail: string; chibi?: string[]; textScale?: number }): Look => ({
-  wallpaper: l.wallpaper, taskbar: l.taskbar, palette: l.palette, widgets: { enabled: true, textScale: l.textScale ?? 1, layers: l.layers },
+  wallpaper: l.wallpaper, taskbar: l.taskbar, palette: l.palette, widgets: { enabled: true, everywhere: false, textScale: l.textScale ?? 1, layers: l.layers },
   chibi: { enabled: !!l.chibi, cast: l.chibi ?? [], size: 64, speed: 1 }, trail: { kind: l.trail, scope: 'desktop', amount: .5, color: '' }, glass: { enabled: false, focus: .96, idle: .88 },
 })
 

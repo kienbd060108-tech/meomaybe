@@ -6,7 +6,7 @@
   import { act, applyTheme, applyWall, favourite, fold, go, item, loadWindows, remember, store, tryOn, ui, type Item, type SheetKind, type Win } from './core.svelte'
   import { applyBar, applyFace, applyWind, loadWind, wind, withFace, type Wind } from './acts.svelte'
   import { bars, dress, styleOf, type Bar } from './bars'
-  import FacePrint from './parts/FacePrint.svelte'
+  import Paper from './parts/Paper.svelte'
   import { families, type Family } from './families'
   import { kindName } from './kinds.svelte'
   import { tools } from './index'
@@ -70,7 +70,7 @@
 {#snippet bar(b: Bar)}<BarPrint bar={dress(b, look.taskbar)} thumb={wall?.thumb} />{/snippet}
 {#snippet hawk(t: Wind)}<BarPrint bar={t.bar} thumb={wall?.thumb} />{/snippet}
 {#snippet specimen(f: Family)}
-  <span class="paper" style:background={f.bg}><FacePrint face={f.id} kind={one?.kind ?? 'clock'} ink={f.ink} ground={f.bg} accent={f.accent} fill={0.78} /></span>
+  <Paper family={f} kind={one?.kind ?? 'clock'} />
 {/snippet}
 {#snippet window(w: Win & { id: string; name: string })}
   <span class={['window', { blocked: w.protection !== 'free', on: ruled(w.exe) }]}>
@@ -120,7 +120,6 @@
   .pick { width: 158px } .wide { width: 200px }
   .roll { min-height: 0 }
   .none { padding: 22px 10px; color: var(--ink2) }
-  .paper { position: absolute; inset: 0 }
   .window { position: absolute; inset: 0; background: var(--s4) }
   .pane { position: absolute; inset: 16% 12% -8%; background: #f4f5f7; color: #1c1d21; display: grid; grid-template-rows: auto 1fr; justify-items: center; align-items: center }
   .pane b { font-weight: 500; font-size: 11.5px; line-height: 14px; padding: 5px 8px; width: 100%; background: #dfe2e8 }

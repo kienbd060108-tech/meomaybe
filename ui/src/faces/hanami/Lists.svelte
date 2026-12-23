@@ -14,10 +14,10 @@
   <div class="gear">{#each facts(w) as p, i}<div><span class="ha-kj ha-hot" aria-hidden="true">{i ? '鍵' : '鼠'}</span><div><p class="ha-ttl">{p.value}</p><p class="ha-txt ha-dim">{p.label}</p></div></div>{/each}</div>
 {:else if w.kind === 'habit'}
   <div class="habit"><p class="ha-ttl"><Edit value={h.name} {edit} onset={t => set({ name: t })} hint="Tên thói quen" /></p>
-    <div class="week">{#each h.days as d, i}<button data-live disabled={!edit} aria-label="{d.label}, {d.done ? 'đã làm' : 'chưa làm'}" onclick={() => set(toggleDay(w, d.key))}><svg viewBox="-30 -30 60 60" aria-hidden="true"><Flower r={28} open={d.done} turn={i * 23} /></svg><span class={['ha-txt', d.today ? 'ha-hot' : 'ha-dim']}>{d.label}</span></button>{/each}</div>
+    <div class="week">{#each h.days as d, i}<button data-live aria-label="{d.label}, {d.done ? 'đã làm' : 'chưa làm'}" onclick={() => set(toggleDay(w, d.key))}><svg viewBox="-30 -30 60 60" aria-hidden="true"><Flower r={28} open={d.done} turn={i * 23} /></svg><span class={['ha-txt', d.today ? 'ha-hot' : 'ha-dim']}>{d.label}</span></button>{/each}</div>
     <p class="ha-txt">{h.streak ? `${h.streak} ngày liền` : 'Bắt đầu từ hôm nay'}</p></div>
 {:else}
-  <ul>{#each items as t, i}<li class={{ done: t.done }}><button data-live disabled={!edit} aria-label={t.done ? 'Đánh dấu chưa xong' : 'Đánh dấu xong'} onclick={() => put(i, { done: !t.done })}><svg viewBox="-30 -30 60 60" aria-hidden="true"><Flower r={28} open={t.done} turn={i * 31} /></svg></button><span class="ha-ttl"><Edit value={t.text} {edit} onset={v => put(i, { text: v })} hint="Việc" /></span></li>{:else}<li class="ha-txt">Xong hết rồi</li>{/each}
+  <ul>{#each items as t, i}<li class={{ done: t.done }}><button data-live aria-label={t.done ? 'Đánh dấu chưa xong' : 'Đánh dấu xong'} onclick={() => put(i, { done: !t.done })}><svg viewBox="-30 -30 60 60" aria-hidden="true"><Flower r={28} open={t.done} turn={i * 31} /></svg></button><span class="ha-ttl"><Edit value={t.text} {edit} onset={v => put(i, { text: v })} hint="Việc" /></span></li>{:else}<li class="ha-txt">Xong hết rồi</li>{/each}
     {#if edit}<li><button data-live class="add ha-txt ha-hot" onclick={() => set({ items: [...items, { text: 'Việc mới', done: false }] })}>Thêm việc</button></li>{/if}</ul>
 {/if}
 <style>

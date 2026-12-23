@@ -1,0 +1,352 @@
+[
+ {
+  "n": "01",
+  "id": "anime-01",
+  "ten": "Vệt bình minh",
+  "y": "Giờ mảnh như sợi sáng, nằm đúng trên đường chân trời xanh, người chạy che mất một nét",
+  "src": "/home/claude/meomaybe-rs/data/wallpapers/styles/anime/style-anime-01.jpg"
+ },
+ {
+  "n": "02",
+  "id": "anime-03",
+  "ten": "Bụi đỏ",
+  "y": "Số tan trong khói đỏ sau ngọn đồi, bóng người ngồi trước con số",
+  "src": "/home/claude/meomaybe-rs/data/wallpapers/styles/anime/style-anime-03.jpg"
+ },
+ {
+  "n": "03",
+  "id": "anime-04",
+  "ten": "Gương trời",
+  "y": "Vòng đồng hồ quanh mặt trời, soi ngược dưới mặt nước",
+  "src": "/home/claude/meomaybe-rs/data/wallpapers/styles/anime/style-anime-04.jpg"
+ },
+ {
+  "n": "04",
+  "id": "anime-05",
+  "ten": "Cực quang",
+  "y": "Chữ dệt bằng dải cực quang, chìm sau dãy núi tuyết",
+  "src": "/home/claude/meomaybe-rs/data/wallpapers/styles/anime/style-anime-05.jpg"
+ },
+ {
+  "n": "05",
+  "id": "anime-06",
+  "ten": "Ba tháp",
+  "y": "Giờ sơn dọc lên thân tháp trắng, phút ở tháp bên cạnh",
+  "src": "/home/claude/meomaybe-rs/data/wallpapers/styles/anime/style-anime-06.jpg"
+ },
+ {
+  "n": "06",
+  "id": "anime-10",
+  "ten": "Mây hồng",
+  "y": "Số khổng lồ nằm sau đám mây tích, tán cây che góc",
+  "src": "/home/claude/meomaybe-rs/data/wallpapers/styles/anime/style-anime-10.jpg"
+ },
+ {
+  "n": "07",
+  "id": "anime-12",
+  "ten": "Khắc thép",
+  "y": "Giờ khắc chìm vào lưỡi kiếm, nghiêng đúng theo lưỡi",
+  "src": "/home/claude/meomaybe-rs/data/wallpapers/styles/anime/style-anime-12.jpg"
+ },
+ {
+  "n": "08",
+  "id": "cars-jdm-03",
+  "ten": "Trời Phú Sĩ",
+  "y": "Số in kiểu poster du lịch cũ, núi đứng trước con số",
+  "src": "/home/claude/meomaybe-rs/data/wallpapers/styles/cars-jdm/style-cars-jdm-03.jpg"
+ },
+ {
+  "n": "09",
+  "id": "cars-jdm-08",
+  "ten": "Vệt đèn đỏ",
+  "y": "Ống neon đỏ treo trong bãi xe, bóng loang trên nền ướt",
+  "src": "/home/claude/meomaybe-rs/data/wallpapers/styles/cars-jdm/style-cars-jdm-08.jpg"
+ },
+ {
+  "n": "10",
+  "id": "cars-jdm-12",
+  "ten": "Mặt trời đỏ",
+  "y": "Giờ khoét trong mặt trời, chiếc xe đứng chắn phía trước",
+  "src": "/home/claude/meomaybe-rs/data/wallpapers/styles/cars-jdm/style-cars-jdm-12.jpg"
+ },
+ {
+  "n": "11",
+  "id": "cars-jdm-17",
+  "ten": "Bốn đèn hậu",
+  "y": "Bốn vòng đèn hậu thành bốn đồng hồ đo CPU, RAM, pin, mạng",
+  "src": "/home/claude/meomaybe-rs/data/wallpapers/styles/cars-jdm/style-cars-jdm-17.jpg"
+ },
+ {
+  "n": "12",
+  "id": "cars-jdm-20",
+  "ten": "Trần hầm",
+  "y": "Giờ chạy theo vòm hầm, cùng phối cảnh với dãy đèn",
+  "src": "/home/claude/meomaybe-rs/data/wallpapers/styles/cars-jdm/style-cars-jdm-20.jpg"
+ },
+ {
+  "n": "13",
+  "id": "cars-jdm-10",
+  "ten": "Khói lốp",
+  "y": "Số hiện ra trong khói trắng, xe drift phía trước",
+  "src": "/home/claude/meomaybe-rs/data/wallpapers/styles/cars-jdm/style-cars-jdm-10.jpg"
+ },
+ {
+  "n": "14",
+  "id": "cars-jdm-15",
+  "ten": "Sơn mặt đường",
+  "y": "Giờ sơn trên nhựa đường ướt theo phối cảnh, ngả màu tím",
+  "src": "/home/claude/meomaybe-rs/data/wallpapers/styles/cars-jdm/style-cars-jdm-15.jpg"
+ },
+ {
+  "n": "15",
+  "id": "cyberpunk-08",
+  "ten": "Hộp đèn cao tầng",
+  "y": "Biển hộp đèn dựng đứng trên mặt tòa nhà",
+  "src": "/home/claude/meomaybe-rs/data/wallpapers/styles/cyberpunk/style-cyberpunk-08.jpg"
+ },
+ {
+  "n": "16",
+  "id": "cyberpunk-14",
+  "ten": "Khắc bê tông",
+  "y": "Chữ khắc trên trụ bê tông bên trái, cùng sắc xám",
+  "src": "/home/claude/meomaybe-rs/data/wallpapers/styles/cyberpunk/style-cyberpunk-14.jpg"
+ },
+ {
+  "n": "17",
+  "id": "cyberpunk-18",
+  "ten": "Qua ô cửa vỡ",
+  "y": "Số nằm ngoài trời, nhìn qua khung cửa tối",
+  "src": "/home/claude/meomaybe-rs/data/wallpapers/styles/cyberpunk/style-cyberpunk-18.jpg"
+ },
+ {
+  "n": "18",
+  "id": "cyberpunk-21",
+  "ten": "Bảng quảng cáo",
+  "y": "Giờ và thời tiết thay vào đúng tấm biển trong đường hầm",
+  "src": "/home/claude/meomaybe-rs/data/wallpapers/styles/cyberpunk/style-cyberpunk-21.jpg"
+ },
+ {
+  "n": "19",
+  "id": "cyberpunk-22",
+  "ten": "Đào neon",
+  "y": "Giờ neon hồng đổ bóng xuống mặt hồ, hoa che mép chữ",
+  "src": "/home/claude/meomaybe-rs/data/wallpapers/styles/cyberpunk/style-cyberpunk-22.jpg"
+ },
+ {
+  "n": "20",
+  "id": "cyberpunk-23",
+  "ten": "Trong sương",
+  "y": "Số xám nhạt dần xuống chân sương, đèn xe hắt vàng một góc",
+  "src": "/home/claude/meomaybe-rs/data/wallpapers/styles/cyberpunk/style-cyberpunk-23.jpg"
+ },
+ {
+  "n": "21",
+  "id": "dark-03",
+  "ten": "Trăng quỷ tướng",
+  "y": "Vành khắc giờ quanh mặt trăng, tướng quân đứng che nửa dưới",
+  "src": "/home/claude/meomaybe-rs/data/wallpapers/styles/dark/style-dark-03.jpg"
+ },
+ {
+  "n": "22",
+  "id": "fantasy-01",
+  "ten": "Mặt trời tím",
+  "y": "Giờ nằm trong đĩa mặt trời hồng, vệt sáng kéo xuống mặt đất",
+  "src": "/home/claude/meomaybe-rs/data/wallpapers/styles/fantasy/style-fantasy-01.jpg"
+ },
+ {
+  "n": "23",
+  "id": "fantasy-02",
+  "ten": "Mây hạ",
+  "y": "Số trắng lẫn vào mây, người đội nón đi phía trước",
+  "src": "/home/claude/meomaybe-rs/data/wallpapers/styles/fantasy/style-fantasy-02.jpg"
+ },
+ {
+  "n": "24",
+  "id": "fantasy-03",
+  "ten": "Tường nắng",
+  "y": "Số nhà sơn trên mặt tường trắng, có bóng nắng",
+  "src": "/home/claude/meomaybe-rs/data/wallpapers/styles/fantasy/style-fantasy-03.jpg"
+ },
+ {
+  "n": "25",
+  "id": "fantasy-08",
+  "ten": "Đèn trên hồ",
+  "y": "Giờ như đèn lồng thả, ánh vàng loang trên nước",
+  "src": "/home/claude/meomaybe-rs/data/wallpapers/styles/fantasy/style-fantasy-08.jpg"
+ },
+ {
+  "n": "26",
+  "id": "fantasy-09",
+  "ten": "Tháp nguội",
+  "y": "Số sơn cong theo thân tháp, bạc màu",
+  "src": "/home/claude/meomaybe-rs/data/wallpapers/styles/fantasy/style-fantasy-09.jpg"
+ },
+ {
+  "n": "27",
+  "id": "fantasy-17",
+  "ten": "Cột trời",
+  "y": "Giờ khắc dọc theo cột đá giữa trời",
+  "src": "/home/claude/meomaybe-rs/data/wallpapers/styles/fantasy/style-fantasy-17.jpg"
+ },
+ {
+  "n": "28",
+  "id": "fantasy-21",
+  "ten": "Chòm sao",
+  "y": "Giờ nối bằng các ngôi sao trên vòm trời",
+  "src": "/home/claude/meomaybe-rs/data/wallpapers/styles/fantasy/style-fantasy-21.jpg"
+ },
+ {
+  "n": "29",
+  "id": "fantasy-22",
+  "ten": "Rừng bạch dương",
+  "y": "Số nằm sau các thân cây, chỉ thấy qua kẽ",
+  "src": "/home/claude/meomaybe-rs/data/wallpapers/styles/fantasy/style-fantasy-22.jpg"
+ },
+ {
+  "n": "30",
+  "id": "gothic-03",
+  "ten": "Ô kính",
+  "y": "Giờ hắt thành vệt sáng dưới ba ô kính nhà thờ",
+  "src": "/home/claude/meomaybe-rs/data/wallpapers/styles/gothic/style-gothic-03.jpg"
+ },
+ {
+  "n": "31",
+  "id": "gothic-08",
+  "ten": "Vòng quay gãy",
+  "y": "Vành vòng quay thành mặt đồng hồ",
+  "src": "/home/claude/meomaybe-rs/data/wallpapers/styles/gothic/style-gothic-08.jpg"
+ },
+ {
+  "n": "32",
+  "id": "gothic-12",
+  "ten": "Tượng trên mây",
+  "y": "Chữ didone lớn nằm sau vai bức tượng",
+  "src": "/home/claude/meomaybe-rs/data/wallpapers/styles/gothic/style-gothic-12.jpg"
+ },
+ {
+  "n": "33",
+  "id": "japanese-lofi-03",
+  "ten": "Biển gỗ Gion",
+  "y": "Biển gỗ dọc treo trước hiên nhà, ánh đèn vàng",
+  "src": "/home/claude/meomaybe-rs/data/wallpapers/styles/japanese-lofi/style-japanese-lofi-03.jpg"
+ },
+ {
+  "n": "34",
+  "id": "japanese-lofi-05",
+  "ten": "Băng VHS",
+  "y": "Chữ OSD của đầu băng, nhiễu và lệch màu",
+  "src": "/home/claude/meomaybe-rs/data/wallpapers/styles/japanese-lofi/style-japanese-lofi-05.jpg"
+ },
+ {
+  "n": "35",
+  "id": "japanese-lofi-08",
+  "ten": "Quảng cáo phai",
+  "y": "Biển vẽ tay đã phai trên tường gạch bên phải",
+  "src": "/home/claude/meomaybe-rs/data/wallpapers/styles/japanese-lofi/style-japanese-lofi-08.jpg"
+ },
+ {
+  "n": "36",
+  "id": "japanese-lofi-17",
+  "ten": "Tiệm góc phố",
+  "y": "Giờ thắp sáng trên biển hiệu cửa tiệm",
+  "src": "/home/claude/meomaybe-rs/data/wallpapers/styles/japanese-lofi/style-japanese-lofi-17.jpg"
+ },
+ {
+  "n": "37",
+  "id": "japanese-lofi-22",
+  "ten": "Vạch qua đường",
+  "y": "Giờ sơn trên mặt đường trước vạch trắng, nắng hồng",
+  "src": "/home/claude/meomaybe-rs/data/wallpapers/styles/japanese-lofi/style-japanese-lofi-22.jpg"
+ },
+ {
+  "n": "38",
+  "id": "japanese-lofi-19",
+  "ten": "Trên dây điện",
+  "y": "Con số treo trên dây điện giữa trời xanh",
+  "src": "/home/claude/meomaybe-rs/data/wallpapers/styles/japanese-lofi/style-japanese-lofi-19.jpg"
+ },
+ {
+  "n": "39",
+  "id": "japanese-lofi-24",
+  "ten": "Quán ven biển",
+  "y": "Số sơn lên tường quán, bóng cây dừa vắt ngang",
+  "src": "/home/claude/meomaybe-rs/data/wallpapers/styles/japanese-lofi/style-japanese-lofi-24.jpg"
+ },
+ {
+  "n": "40",
+  "id": "minimal-abstract-04",
+  "ten": "Nửa vầng",
+  "y": "Giờ nằm trong lòng quả cầu, sáng dần về đáy",
+  "src": "/home/claude/meomaybe-rs/data/wallpapers/styles/minimal-abstract/style-minimal-abstract-04.jpg"
+ },
+ {
+  "n": "41",
+  "id": "minimal-abstract-12",
+  "ten": "Bạc lỏng",
+  "y": "Chữ kim loại chảy theo dải lụa",
+  "src": "/home/claude/meomaybe-rs/data/wallpapers/styles/minimal-abstract/style-minimal-abstract-12.jpg"
+ },
+ {
+  "n": "42",
+  "id": "minimal-abstract-15",
+  "ten": "Sau dãy núi",
+  "y": "Số khổng lồ mọc lên sau núi trong nắng nâu",
+  "src": "/home/claude/meomaybe-rs/data/wallpapers/styles/minimal-abstract/style-minimal-abstract-15.jpg"
+ },
+ {
+  "n": "43",
+  "id": "minimal-abstract-21",
+  "ten": "Chìm trong mây",
+  "y": "Chân chữ chìm vào biển mây, viền trên bắt nắng",
+  "src": "/home/claude/meomaybe-rs/data/wallpapers/styles/minimal-abstract/style-minimal-abstract-21.jpg"
+ },
+ {
+  "n": "44",
+  "id": "nature-landscape-02",
+  "ten": "Núi soi hồ",
+  "y": "Giờ trên trời, bản soi ngược run trong nước hồ",
+  "src": "/home/claude/meomaybe-rs/data/wallpapers/styles/nature-landscape/style-nature-landscape-02.jpg"
+ },
+ {
+  "n": "45",
+  "id": "nature-landscape-04",
+  "ten": "Cột điện tuyết",
+  "y": "Ngày giờ treo như nốt nhạc trên dây điện",
+  "src": "/home/claude/meomaybe-rs/data/wallpapers/styles/nature-landscape/style-nature-landscape-04.jpg"
+ },
+ {
+  "n": "46",
+  "id": "nature-landscape-05",
+  "ten": "Thành phố số",
+  "y": "Giờ ghép bằng những chấm đèn của thành phố",
+  "src": "/home/claude/meomaybe-rs/data/wallpapers/styles/nature-landscape/style-nature-landscape-05.jpg"
+ },
+ {
+  "n": "47",
+  "id": "nature-landscape-17",
+  "ten": "Vết trên tuyết",
+  "y": "Số ấn xuống mặt tuyết, có bóng lõm",
+  "src": "/home/claude/meomaybe-rs/data/wallpapers/styles/nature-landscape/style-nature-landscape-17.jpg"
+ },
+ {
+  "n": "48",
+  "id": "space-cosmic-03",
+  "ten": "Poster tên lửa",
+  "y": "Poster không gian thập niên 60, tên lửa đứng giữa con số",
+  "src": "/home/claude/meomaybe-rs/data/wallpapers/styles/space-cosmic/style-space-cosmic-03.jpg"
+ },
+ {
+  "n": "49",
+  "id": "space-cosmic-04",
+  "ten": "Tám hành tinh",
+  "y": "Mỗi hành tinh mang một thông tin",
+  "src": "/home/claude/meomaybe-rs/data/wallpapers/styles/space-cosmic/style-space-cosmic-04.jpg"
+ },
+ {
+  "n": "50",
+  "id": "space-cosmic-17",
+  "ten": "Vành đai",
+  "y": "Chữ chạy theo vành đai nghiêng của hành tinh",
+  "src": "/home/claude/meomaybe-rs/data/wallpapers/styles/space-cosmic/style-space-cosmic-17.jpg"
+ }
+]

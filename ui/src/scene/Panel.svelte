@@ -82,7 +82,7 @@
     </div>
     <label class="field"><span>Phông</span><select value={w.font} onchange={e => onchange({ font: e.currentTarget.value })}><option value="">Của phong cách</option>{#each FONTS as f}<option>{f}</option>{/each}</select></label>
     <label class="field"><span>Hiệu ứng</span><select value={w.effect} onchange={e => onchange({ effect: e.currentTarget.value })}>{#each Object.entries(EFFECTS) as [id, name]}<option value={id}>{name}</option>{/each}</select></label>
-    <label class="field"><span>Nền sau chữ</span><select value={w.plate} onchange={e => onchange({ plate: e.currentTarget.value as Widget['plate'] })}><option value="none">Chỉ khi khó đọc</option><option value="veil">Quầng mờ</option><option value="glass">Kính mờ</option></select></label>
+    <label class="field"><span>Nền sau chữ</span><select value={w.plate} onchange={e => onchange({ plate: e.currentTarget.value as Widget['plate'] })}><option value="none">Chỉ khi khó đọc</option><option value="veil">Quầng mờ</option><option value="glass">Kính mờ</option><option value="fused">Kính lỏng</option></select></label>
   </div>{/if}
 
   {@render row('place', 'Hướng và độ mờ', w.rot ? `Xoay ${w.rot} độ` : '')}

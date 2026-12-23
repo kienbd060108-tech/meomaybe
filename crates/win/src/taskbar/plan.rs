@@ -110,6 +110,15 @@ pub fn stuck_edge(e: Edge) -> u8 {
     }
 }
 
+/// Where the bar should be. Unless the person chose an edge it stays put, or goes back to `original` (a stuck edge) after they did.
+pub fn wanted_edge(tb: &Taskbar, bar: &Bar, original: Option<u8>) -> Edge {
+    if tb.edge_own {
+        return tb.edge;
+    }
+    let all = [Edge::Bottom, Edge::Top, Edge::Left, Edge::Right];
+    original.and_then(|o| all.into_iter().find(|e| stuck_edge(*e) == o)).unwrap_or_else(|| bar.edge())
+}
+
 pub fn shape_code(s: Shape) -> i32 {
     match s {
         Shape::Full => 0,
@@ -466,6 +475,18 @@ mod tests {
     }
     fn cx(b: Bar) -> Context<'static> {
         Context { tray: 7, bar: b, fullscreen: false, surface: Surface { max: surface_max(&b), seq: 3, generation: 1 }, out: None, list: (144, 1600) }
+    }
+
+    #[test]
+    fn a_theme_never_moves_the_bar() {
+        let m = Rect::new(0, 0, 1920, 1080);
+        let top = Bar { rect: Rect::new(0, 0, 1920, 40), monitor: m, dpi: 96 };
+        let theme = Taskbar { edge: Edge::Bottom, ..Default::default() };
+        assert_eq!(wanted_edge(&theme, &top, None), Edge::Top);
+        let own = Taskbar { edge_own: true, ..theme.clone() };
+        assert_eq!(wanted_edge(&own, &top, None), Edge::Bottom);
+        // Chosen once, then reset: back to where Windows had it.
+        assert_eq!(wanted_edge(&theme, &Bar { rect: Rect::new(0, 1040, 1920, 1080), ..top }, Some(stuck_edge(Edge::Top))), Edge::Top);
     }
 
     #[test]

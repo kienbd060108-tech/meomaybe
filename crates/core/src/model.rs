@@ -38,7 +38,7 @@ choice! {
     Monitors { All, Primary }
     Anchor { TopLeft, Top, TopRight, Left, Center, Right, BottomLeft, Bottom, BottomRight }
     Orient { Horizontal, Vertical }
-    Plate { None, Veil, Glass }
+    Plate { None, Veil, Glass, Fused }
     Scope { Desktop, Everywhere }
     PaletteMode { Wallpaper, Fixed }
     Tone { Auto, Dark, Light }
@@ -79,6 +79,8 @@ model! {
     Taskbar {
         enabled: bool = false,
         edge: Edge = Edge::Bottom,
+        /// The person asked for `edge`. Otherwise the bar stays where Windows has it: moving it restarts Explorer.
+        edge_own: bool = false,
         align: Align = Align::Center,
         /// Pixels from the aligned position at 96 dpi. Used by every align mode.
         offset: f32 = 0.0,
@@ -124,6 +126,8 @@ model! {
 
     Widgets {
         enabled: bool = false,
+        /// On every monitor, not only the main one.
+        everywhere: bool = false,
         /// Global text size on top of each widget's own.
         text_scale: f32 = 1.0,
         layers: Vec<Widget> = Vec::new(),
@@ -179,6 +183,9 @@ model! {
         keep_palette: bool = false,
         favourites: Vec<String> = Vec::new(),
         welcomed: bool = false,
+        /// To-dos, notes, habits and dock items, by widget kind: they follow the person from set to set.
+        #[ts(type = "Record<string, any>")]
+        mine: BTreeMap<String, serde_json::Value> = BTreeMap::new(),
     }
     Hud { tone: Tone = Tone::Auto, background: String = String::new(), background_dim: f32 = 0.55 }
     PauseRules { fullscreen: Pause = Pause::Freeze, game: Pause = Pause::Keep, battery: Pause = Pause::Freeze, locked: Pause = Pause::Freeze }

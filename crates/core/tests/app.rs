@@ -376,7 +376,7 @@ fn weather_media_lyrics_and_playlist() {
     assert_eq!(call(&app, "state", json!({}))["canUndo"], false, "scheduled changes are not undo steps");
 
     assert_eq!(call(&app, "lunar", json!({"date": "2026-02-17"}))["yearName"], "Bính Ngọ");
-    assert_eq!(call(&app, "widget_kinds", json!({})).as_array().unwrap().len(), 27);
+    assert_eq!(call(&app, "widget_kinds", json!({})).as_array().unwrap().len(), 30);
     assert!(app.call("nope", json!({})).is_err());
 }
 
