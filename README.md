@@ -12,6 +12,12 @@ Wallpaper, widgets, taskbar, a light around the screen and a Start menu of your 
 
 The app's interface is in Vietnamese. This page is in English first, Vietnamese below.
 
+## Preview
+
+Full desktop with a drawn taskbar blending into the wallpaper, weather, clock, quote, music player with cover art, and screen-edge light:
+
+![Full desktop preview](docs/previews/screenshot-desktop-full.jpg)
+
 ## What it does
 
 | Part | What you get |
@@ -84,6 +90,12 @@ The app dock and the control panel use code from [Lumen](https://github.com/nhat
 Hình nền, widget, taskbar, viền sáng quanh màn hình và menu Start riêng — một lần bấm, 141 bộ cảnh có sẵn cho Windows 10. Giờ mỗi bộ có taskbar vẽ riêng hoà vào hình nền.
 
 ![Dock và bảng điều khiển](docs/previews/dock-va-dieu-khien.jpg)
+
+## Xem trước
+
+Màn hình đầy đủ tính năng: taskbar vẽ riêng hoà vào hình nền, widget thời tiết, đồng hồ, trích dẫn, trình phát nhạc kèm ảnh bìa và viền sáng quanh màn hình:
+
+![Màn hình đầy đủ tính năng](docs/previews/screenshot-desktop-full.jpg)
 
 ## Có gì
 
