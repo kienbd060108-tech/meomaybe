@@ -46,7 +46,7 @@ choice! {
     PlaylistMode { Off, Interval, Daypart }
     AuraShape { Glow, Line, Flame, Wave, Bolt, Ribbon, Brush, Dots, Scan, Smoke, Frost, Drip, Pixel, Bars, Petals, Thorn }
     AuraFlow { Still, Breathe, Run, Chase, Shimmer, Swap, Pulse, Sound }
-    AuraSides { All, Ends, Sides, Corners, Bottom, Top }
+    AuraSides { All, Ends, Sides, Corners, Bottom, Top, Arch }
     StartLayout { List, Grid, Split, Search, Poster }
 }
 
@@ -108,6 +108,11 @@ model! {
         sync_start_menu: bool = true,
         /// Bars of sound across the bar, 0 = off.
         visualizer: f32 = 0.0,
+        /// A bar drawn into the wallpaper itself (`ui/src/bar`), for the bottom edge. Windows' own bar is then clear glass in front
+        /// of it, and everything about shape, material, rim and marks above waits until this is empty again.
+        draw: String = String::new(),
+        /// The drawing is pale where Windows writes: Start and the tray turn black.
+        draw_pale: bool = false,
     }
     Material {
         kind: MaterialKind = MaterialKind::Glass,

@@ -24,7 +24,7 @@
       ['Thêm widget', 'add widget mới', () => { go('widgets'); ui.sheet = { kind: 'kinds' } }], ['Trả lại Windows như cũ', 'restore khôi phục', () => jump('machine', 'restore')]] as [string, string, () => void][]).map(([name, more, run]) => ({ group: 'Làm ngay', name, words: fold(`${name} ${more}`), run })),
     ...tools.map(([id, name]) => ({ group: 'Làm ngay', name: `Mở ${name}`, note: 'Windows', words: fold(`mở ${name} ${id}`), run: () => act('tools_open', { id }) })),
     ...store.themes.map(t => ({ group: 'Bộ cảnh', name: t.name, note: t.collection, thumb: item(t.look.wallpaper.item)?.thumb, words: fold(`${t.name} ${t.collection} ${t.note}`), run: () => void applyTheme(t) })),
-    ...bars.map(b => ({ group: 'Kiểu taskbar', name: b.name, note: b.note, words: fold(`${b.name} ${b.note} taskbar`), run: () => { go('taskbar'); void applyBar(b) } })),
+    ...bars().map(b => ({ group: 'Kiểu taskbar', name: b.name, note: b.note, words: fold(`${b.name} ${b.note} taskbar`), run: () => { go('taskbar'); void applyBar(b) } })),
     ...kindList().map(k => ({ group: 'Thêm widget', name: k.name, note: k.group, words: fold(`${k.name} ${k.group} thêm widget`), run: () => void addWidget(k, app.snap!.look.widgets.layers.at(-1)?.face ?? 'editorial') })),
   ])
   function score(h: Hit, words: string[]) {

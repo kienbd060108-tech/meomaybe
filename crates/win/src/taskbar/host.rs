@@ -96,6 +96,7 @@ pub struct Host {
     drag: Option<f32>,
     edge_asked: Option<Edge>,
     edge_tries: usize,
+    told: Value,
     panel: Option<Rect>,
     due: Due,
 }
@@ -132,6 +133,7 @@ impl Host {
             drag: None,
             edge_asked: None,
             edge_tries: 0,
+            told: Value::Null,
             panel: None,
             due: Due::default(),
         }
@@ -165,6 +167,16 @@ impl Host {
     // ------------------------------------------------------------ apply and restore
 
     pub fn apply(&mut self, tb: &Taskbar, pal: &Palette) -> Result<Value, String> {
+        // Drawings are made for the bottom of the screen; elsewhere the bar keeps its other look.
+        let low = win::main_tray().and_then(win::bar).is_none_or(|b| plan::wanted_edge(tb, &b, self.journal.as_ref().and_then(|j| j.edge)) == Edge::Bottom);
+        let own = if tb.draw.is_empty() {
+            tb.clone()
+        } else if low {
+            plan::cleared(tb)
+        } else {
+            Taskbar { draw: String::new(), ..tb.clone() }
+        };
+        let tb = &own;
         if !tb.enabled {
             let r = self.restore();
             self.tb = tb.clone();
@@ -239,6 +251,10 @@ impl Host {
     }
 
     pub fn restore(&mut self) -> Result<(), String> {
+        if self.told["on"] == true {
+            self.told = json!({ "on": false });
+            (self.emit)("buttons", self.told.clone());
+        }
         self.on = false;
         self.live = false;
         self.due = Due::default();
@@ -435,6 +451,7 @@ impl Host {
         }
         self.strip_at = self.bridge.as_ref().and_then(|b| icon_strip(b.tray));
         self.look_at(&out);
+        self.tell_buttons();
         self.paint(resized);
         self.arm_frame();
     }
@@ -449,6 +466,27 @@ impl Host {
                 let flat = |r: &Rect| [r.left, r.top, r.right, r.bottom];
                 (self.emit)("islands", json!({ "bar": flat(&s.bar.rect), "edge": s.bar.edge(), "scale": s.bar.scale(), "islands": s.islands.iter().map(flat).collect::<Vec<_>>() }));
             }
+        }
+    }
+
+    /// Where the icons stand and which are open, for the bar that is drawn in the wallpaper.
+    fn tell_buttons(&mut self) {
+        let told = match (&self.bridge, &self.bar) {
+            (Some(b), Some(bar)) if self.on && !self.tb.draw.is_empty() => {
+                let x = |v: i32| v - bar.monitor.left;
+                let seen = |class| win::children(Some(b.tray), class).into_iter().filter(|h| win::visible(*h)).filter_map(win::rect);
+                let mut icons: Vec<[i32; 3]> = seen(w!("Start")).chain(seen(w!("TrayButton"))).map(|r| [x(r.left), x(r.right), 0]).collect();
+                let list = win::descendants(b.tray).into_iter().find(|h| class_name(*h) == "MSTaskListWClass");
+                icons.extend(list.map(icon_buttons).unwrap_or_default().into_iter().map(|(l, r, s)| [x(l), x(r), s]));
+                icons.sort();
+                let tray = seen(w!("TrayNotifyWnd")).next().map(|r| [x(r.left), x(r.right)]);
+                json!({ "on": true, "monitor": [bar.monitor.left, bar.monitor.top, bar.monitor.right, bar.monitor.bottom], "height": bar.thickness(), "icons": icons, "tray": tray })
+            }
+            _ => json!({ "on": false }),
+        };
+        if self.told != told {
+            (self.emit)("buttons", told.clone());
+            self.told = told;
         }
     }
 
@@ -740,12 +778,16 @@ impl Host {
         } else {
             let out = b.telemetry();
             let bar = win::bar(b.tray);
+            let drawn = !self.tb.draw.is_empty();
             let (w, h) = self.bar.map_or((0, 0), |b| (b.rect.w(), b.rect.h()));
             // The hook lays out silently on Explorer's own changes, for instance when a tray icon appears.
             if bar != self.bar || plan::islands(&out, w, h) != self.islands {
                 self.refresh(false);
             } else if icon_strip(b.tray) != self.strip_at {
                 self.refresh(true);
+            }
+            if drawn {
+                self.tell_buttons();
             }
         }
     }
@@ -795,27 +837,40 @@ fn icon_strip(tray: HWND) -> Option<Rect> {
 
 /// Length of the buttons on a secondary bar, asked from outside.
 fn icon_span(list: HWND) -> Option<i32> {
+    let all = icon_buttons(list);
+    let (lo, hi) = all.iter().fold((i32::MAX, i32::MIN), |(lo, hi), b| (lo.min(b.0), hi.max(b.1)));
+    (hi > lo).then(|| hi - lo)
+}
+
+/// Every button as left, right and 0 closed, 1 open, 2 in front. Windows names one "Chrome - 2 running windows", in its own
+/// language but always with the number.
+fn icon_buttons(list: HWND) -> Vec<(i32, i32, i32)> {
     const OBJID_CLIENT_ID: u32 = 0xFFFF_FFFC;
     const WHITESPACE: i32 = 59;
     const SEPARATOR: i32 = 21;
+    /// Selected, focused, pressed, checked.
+    const FRONT: i32 = 0x2 | 0x4 | 0x8 | 0x10;
     use windows::core::Interface;
     let mut raw = std::ptr::null_mut();
     // SAFETY: on success `raw` is an owned IAccessible.
     let acc = unsafe {
-        AccessibleObjectFromWindow(list, OBJID_CLIENT_ID, &IAccessible::IID, &mut raw).ok()?;
+        if AccessibleObjectFromWindow(list, OBJID_CLIENT_ID, &IAccessible::IID, &mut raw).is_err() {
+            return vec![];
+        }
         IAccessible::from_raw(raw)
     };
-    let (mut lo, mut hi) = (i32::MAX, i32::MIN);
-    for i in 1..=unsafe { acc.accChildCount() }.ok()?.min(256) {
+    let mut v = vec![];
+    for i in 1..=unsafe { acc.accChildCount() }.unwrap_or(0).min(256) {
         let child = VARIANT::from(i);
         let role = unsafe { acc.get_accRole(&child) }.ok().and_then(|v| number(&v));
         let (mut x, mut y, mut w, mut h) = (0, 0, 0, 0);
-        if matches!(role, Some(WHITESPACE | SEPARATOR)) || unsafe { acc.accLocation(&mut x, &mut y, &mut w, &mut h, &child) }.is_err() {
+        if matches!(role, Some(WHITESPACE | SEPARATOR)) || unsafe { acc.accLocation(&mut x, &mut y, &mut w, &mut h, &child) }.is_err() || w < 16 {
             continue;
         }
-        if w >= 16 {
-            (lo, hi) = (lo.min(x), hi.max(x + w));
-        }
+        let name = unsafe { acc.get_accName(&child) }.map(|n| n.to_string()).unwrap_or_default();
+        let open = name.rsplit_once(" - ").is_some_and(|(_, last)| last.contains(|c: char| c.is_ascii_digit()));
+        let front = unsafe { acc.get_accState(&child) }.ok().and_then(|v| number(&v)).is_some_and(|s| s & FRONT != 0);
+        v.push((x, x + w, if front { 2 } else { i32::from(open) }));
     }
-    (hi > lo).then(|| hi - lo)
+    v
 }

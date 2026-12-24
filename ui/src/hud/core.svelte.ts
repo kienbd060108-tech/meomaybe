@@ -166,7 +166,7 @@ export function listen() {
 
 /* ---------- actions used from more than one place ---------- */
 
-export const applyTheme = (t: Theme) => { settle(); return act('theme_apply', { id: t.id }, `Đã dùng bộ “${t.name}”.`, true) }
+export const applyTheme = (t: Theme) => { settle(); return act('theme_apply', { id: t.id }, `Đã dùng bộ “${t.name}”.${t.look.taskbar?.draw && at('/look/taskbar/edge') !== 'bottom' ? ' Taskbar của bộ này vẽ cho cạnh dưới: vào mục Taskbar để chuyển.' : ''}`, true) }
 export const applyWall = (i: Item) => { settle(); return act('patch', { ptr: '/look/wallpaper/item', value: i.id }, `Đã đổi hình nền sang “${i.name}”.`, true) }
 
 export function favourite(id: string) {

@@ -1,8 +1,8 @@
 <div align="center">
 
-# meomaybe 7.2
+# meomaybe 7.3
 
-Wallpaper, widgets, taskbar, a light around the screen and a Start menu of your own — one click, 141 ready-made looks for Windows 10.
+Wallpaper, widgets, taskbar, a light around the screen and a Start menu of your own — one click, 141 ready-made looks for Windows 10. Every set now has its own drawn taskbar that blends into the wallpaper.
 
 **[Download the latest release](https://github.com/kienbd060108-tech/meomaybe/releases/latest)** · [Tiếng Việt](#tiếng-việt)
 
@@ -22,7 +22,7 @@ The app's interface is in Vietnamese. This page is in English first, Vietnamese 
 | **Desktop you can click** | App dock (6 styles, plus lock and playback buttons), a control panel (4 styles) for volume, per-app volume, microphone, audio device and monitor brightness, and a music coverflow (5 styles) you can click to seek, with the lyric line underneath. |
 | **Screen-edge light** (Viền sáng) | 133 ready styles from 16 shapes, 8 motions and 6 edges, 48 motifs that drift along the border, up to 6 colours blended. Two modes: always on top of your apps, or only while the desktop is visible. It hides itself during games and fullscreen video, and the mouse goes straight through it. |
 | **Window** | Your own Start menu and search instead of the Windows 10 one: 5 layouts, 55 styles, and a mode that copies your taskbar's material, border and ornament. It finds apps, 45 Windows settings pages, files in your personal folders, and does arithmetic. Vietnamese typed without accents still matches. Hold `Shift` while clicking Start for the real Windows menu. |
-| **Taskbar** | Floating islands, pills, glass, pictures, anime eyes that follow the pointer, small or normal icons, a music visualiser inside the bar, hidden tray parts, and 94 Windhawk-inspired shapes. Icons stay where Windows put them; the bar can hug just its icons. |
+| **Taskbar** | 141 drawn taskbars — one per set — that blend into the wallpaper: trains crossing snow, lantern rows, neon cats, sword fields and more, each with scene-matching indicators for open apps. The real Windows bar goes transparent; its icons and tray stay. Also: floating islands, pills, glass, pictures, anime eyes that follow the pointer, small or normal icons, a music visualiser inside the bar, hidden tray parts, and 94 Windhawk-inspired shapes. |
 | **Apps** | Optional glass on app windows, pop-out notes that live on the desktop, and a YouTube Music window. |
 
 Anti-cheat games (League of Legends, VALORANT and friends) are never touched: no hooks, no memory, no window changes.
@@ -81,7 +81,7 @@ The app dock and the control panel use code from [Lumen](https://github.com/nhat
 
 # Tiếng Việt
 
-Hình nền, widget, taskbar, viền sáng quanh màn hình và menu Start riêng — một lần bấm, 141 bộ cảnh có sẵn cho Windows 10.
+Hình nền, widget, taskbar, viền sáng quanh màn hình và menu Start riêng — một lần bấm, 141 bộ cảnh có sẵn cho Windows 10. Giờ mỗi bộ có taskbar vẽ riêng hoà vào hình nền.
 
 ![Dock và bảng điều khiển](docs/previews/dock-va-dieu-khien.jpg)
 
@@ -95,7 +95,7 @@ Hình nền, widget, taskbar, viền sáng quanh màn hình và menu Start riên
 | **Bấm thẳng trên màn hình** | Dock ứng dụng 6 kiểu (kèm nút khoá máy và nút nhạc), bảng điều khiển 4 kiểu chỉnh âm lượng, âm lượng từng app, micro, thiết bị phát và độ sáng màn hình, bìa nhạc 5 kiểu bấm để tua kèm dòng lời bài hát. |
 | **Viền sáng quanh màn hình** | 133 kiểu sẵn từ 16 hình dạng, 8 chuyển động và 6 cách nằm, 48 hình bay dọc viền, trộn tới 6 màu. Hai chế độ: luôn đè lên các app, hoặc chỉ khi thấy desktop. Tự ẩn khi chơi game hay xem toàn màn hình, bấm chuột vẫn xuyên qua. |
 | **Window** | Menu Start và ô tìm kiếm tự vẽ thay cho của Windows 10: 5 bố cục, 55 kiểu, và chế độ ăn theo chất liệu, viền, hoạ tiết của taskbar bạn đang dùng. Tìm được ứng dụng, 45 trang cài đặt Windows, tệp trong thư mục cá nhân, và làm phép tính. Gõ không dấu vẫn ra. Giữ `Shift` khi bấm nút Start để mở menu thật của Windows. |
-| **Taskbar** | Đảo rời, viên thuốc, kính, ảnh, mắt anime nhìn theo chuột, icon thường hoặc nhỏ, sóng nhạc chạy trong thanh, ẩn bớt phần khay, 94 kiểu lấy ý từ Windhawk. Icon vẫn nằm đúng chỗ Windows đặt; thanh có thể ôm vừa dãy icon. |
+| **Taskbar** | 141 taskbar vẽ riêng — mỗi bộ một cái — hoà vào hình nền: đoàn tàu trên tuyết, dãy đèn lồng, mèo neon, đồng kiếm… mỗi cái có dấu mở app theo đúng cảnh. Thanh thật của Windows trở thành trong suốt, icon và khay vẫn giữ nguyên. Ngoài ra: đảo rời, viên thuốc, kính, ảnh, mắt anime nhìn theo chuột, icon thường hoặc nhỏ, sóng nhạc chạy trong thanh, ẩn bớt phần khay, 94 kiểu lấy ý từ Windhawk. |
 | **App** | Kính cho cửa sổ ứng dụng, ghi chú tách ra nằm trên desktop, cửa sổ nhạc YouTube. |
 
 App không đụng vào game có chống gian lận (Liên Minh Huyền Thoại, VALORANT…): không hook, không đọc bộ nhớ, không đổi cửa sổ.

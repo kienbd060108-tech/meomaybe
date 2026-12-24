@@ -28,5 +28,5 @@
     if (i >= 0) for (const [k, v] of Object.entries(part)) patch(`/look/widgets/layers/${i}/${k}`, v, `widget-${id}`)
   }
 </script>
-{#if look}<Stage {look} mode={edit ? 'edit' : 'desktop'} paused={paused && !edit} onready={ready} onchange={change} onleave={() => void call('edit', { on: false }).catch(() => {})} />{/if}
+{#if look}<Stage {look} mode={edit ? 'edit' : 'desktop'} paused={paused && !edit} main={primary} onready={ready} onchange={change} onleave={() => void call('edit', { on: false }).catch(() => {})} />{/if}
 <style>:global(html, body) { margin: 0; height: 100%; overflow: hidden; background: #000; }</style>

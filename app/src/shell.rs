@@ -25,6 +25,7 @@ struct Shell {
     /// Messages nobody could see yet; shown when the control window opens.
     unsaid: Mutex<Vec<Value>>,
     /// The last `pause` event, for pages that load later.
+    buttons: Mutex<Value>,
     paused: Mutex<Value>,
     /// When the Start menu last went away: a click on the button that closed it must not open it again.
     start_shut: Mutex<std::time::Instant>,
@@ -362,6 +363,7 @@ fn start_guard(s: &Sh) {
             "start" => { let s = ev.clone(); std::thread::spawn(move || start_open(&s, &v)); }
             "display" => { let s = ev.clone(); std::thread::spawn(move || { std::thread::sleep(Duration::from_millis(700)); scenes(&s) }); }
             "offset" => {}
+            "buttons" => { *ev.buttons.lock() = v.clone(); let _ = ev.ui.emit("buttons", v); }
             other => { let _ = ev.ui.emit(other, v); }
         }, move |times| {
             // Whatever it held is put back from its journals before a new one touches anything.
@@ -490,6 +492,8 @@ async fn call(app: AppHandle, window: WebviewWindow, cmd: String, args: Value) -
         // One program's volume or silence, or just the list of them.
         "mixer" => os::mixer(args["id"].as_str().map(|id| (id, args["volume"].as_f64().map(|v| v as f32), args["mute"].as_bool()))),
         "lights" => os::lights(args["id"].as_str().map(|id| (id, args["value"].as_f64().unwrap_or(50.0) as f32))),
+        // Where the taskbar's icons stand, for a scene that opened after the guard said so.
+        "buttons" => Ok(s.buttons.lock().clone()),
         "dock_apps" => Ok(start::apps()),
         "start_data" => Ok(start::data()),
         "start_find" => Ok(start::search(args["q"].as_str().unwrap_or(""))),
@@ -644,7 +648,7 @@ pub fn run(background: bool) {
         })
         .setup(move |app| {
             let bridge = Arc::new(Bridge(OnceLock::new()));
-            let sh = Arc::new(Shell { ui: app.handle().clone(), link: Link::new(), core: OnceLock::new(), hud_hidden: AtomicU32::new(0), last: Mutex::new(None), cover: Mutex::new(None), unsaid: Mutex::new(Vec::new()), paused: Mutex::new(Value::Null), start_shut: Mutex::new(std::time::Instant::now()), placed: Mutex::new(Vec::new()),
+            let sh = Arc::new(Shell { ui: app.handle().clone(), link: Link::new(), core: OnceLock::new(), hud_hidden: AtomicU32::new(0), last: Mutex::new(None), cover: Mutex::new(None), unsaid: Mutex::new(Vec::new()), paused: Mutex::new(Value::Null), buttons: Mutex::new(Value::Null), start_shut: Mutex::new(std::time::Instant::now()), placed: Mutex::new(Vec::new()),
                 #[cfg(windows)] watches: Mutex::new(Vec::new()) });
             let _ = bridge.0.set(sh.clone());
             let _ = sh.core.set(Arc::new(App::new(dirs.clone(), bridge)));

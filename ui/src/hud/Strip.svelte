@@ -52,6 +52,8 @@
   const windows = $derived([...new Map(store.windows.map(w => [w.exe, w])).values()].filter(w => fold(`${w.exe} ${w.title}`).includes(fold(q))).map(w => ({ ...w, id: w.exe, name: w.exe })))
   const ruled = (exe: string) => snap.prefs.glass.apps.some(a => a.exe === exe && a.enabled)
 
+  const barList = $derived(bars())
+
   /* community bars */
   let group = $state('')
   $effect(() => { if (ui.section === 'windhawk' && !wind.loaded) void loadWind() })
@@ -108,7 +110,7 @@
     {:else if ui.section === 'window'}
       <Prints label={title} count={starts.list.length} get={i => starts.list[i]} pic={startMenu} current={startOf(look.start)} onpick={applyStart} ontry={s => tryOn(s?.id ?? null, s?.name, l => ({ ...l, start: { ...s!.start, enabled: true } }))} />
     {:else if ui.section === 'taskbar'}
-      <Prints label={title} count={bars.length} get={i => bars[i]} pic={bar} current={styleOf(look.taskbar)} onpick={applyBar} ontry={b => tryOn(b?.id ?? null, b?.name, l => ({ ...l, taskbar: dress(b!, l.taskbar) }))} />
+      <Prints label={title} count={barList.length} get={i => barList[i]} pic={bar} current={styleOf(look.taskbar)} onpick={applyBar} ontry={b => tryOn(b?.id ?? null, b?.name, l => ({ ...l, taskbar: dress(b!, l.taskbar) }))} />
     {:else if ui.section === 'glass'}
       {#if store.windowsError}<p class="none">{store.windowsError} <button class="link" onclick={loadWindows}>Thử lại</button></p>
       {:else if !windows.length}<p class="none">{q ? `Không có cửa sổ nào khớp “${q}”.` : 'Không có cửa sổ nào đang mở. Mở một app rồi nó sẽ hiện ở đây.'}</p>

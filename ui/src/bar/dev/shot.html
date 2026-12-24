@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><title>Taskbar vẽ</title><body style="margin:0;background:#222"><script type="module">
+import { make, show, sample, fonts, draws, pale } from '../index'
+window.ids = () => Object.keys(draws)
+// A set's own wallpaper with its bar over it, as a picture.
+window.shot = async (id, src, t, { alone = false, scale = 1 } = {}) => {
+  await fonts(); const im = new Image; im.src = src; await im.decode()
+  const c = document.createElement('canvas'); c.width = 1920; c.height = 1080; const g = c.getContext('2d'); g.drawImage(im, 0, 0, 1920, 1080)
+  const p = { ...sample(), ink: pale.has(id) ? '#000' : '#fff', date: new Date(2026, 11, 24, 10, 49) }, b = document.createElement('canvas'); b.width = 1920; b.height = 300; const h = b.getContext('2d')
+  const a = performance.now(), d = make(id, c, p); show(h, d, p, t); const m = performance.now(); for (let i = 1; i < 5; i++) show(h, d, p, t + i * .04); h.getImageData(0, 0, 1, 1); const z = performance.now()
+  const o = document.createElement('canvas'); o.width = 1920 * scale; o.height = 300 * scale; const q = o.getContext('2d'); if (!alone) q.drawImage(c, 0, 780, 1920, 300, 0, 0, o.width, o.height); q.drawImage(b, 0, 0, o.width, o.height)
+  return [o.toDataURL(alone ? 'image/webp' : 'image/jpeg', .9), Math.round(m - a), Math.round((z - m) / 4)]
+}
+// Every bar on desktops unlike the picture: no apps, one, many, to the left, wide and small screens. Returns what broke or drew nothing.
+window.odd = () => { const bad = [], w = (n, x0, W = 1920, tx = W - 180, K = 1) => ({ W, K, tx, demo: false, ink: '#fff', date: new Date(), cells: Array.from({ length: n }, (_, i) => ({ k: '', on: i % 3, i, x: x0 + i * 48 })) })
+  const forms = { none: w(0, 0, 1920, 1850), one: w(1, 960), many: w(24, 400), left: w(8, 24), wide: w(9, 1550, 3440, 3260), small: w(6, 560, 1366, 1190), dense: w(9, 768, 1920, 1740, 1.5) }
+  for (const id of Object.keys(draws)) for (const [f, p] of Object.entries(forms)) { const c = document.createElement('canvas'), b = document.createElement('canvas'); c.width = p.W; c.height = 1080; b.width = p.W * p.K; b.height = 300 * p.K; const g = b.getContext('2d', { willReadFrequently: true }); try { const d = make(id, c, p); for (const t of [0, 3.7, 811]) show(g, d, p, t); const q = g.getImageData(0, (270 * p.K) | 0, b.width, 4).data; let n = 0; for (let i = 3; i < q.length; i += 400) n += q[i] > 0; if (!n) bad.push(`${id} ${f}: empty`) } catch (e) { bad.push(`${id} ${f}: ${e.message}`) } }
+  return bad }
+window.up = true
+</script>

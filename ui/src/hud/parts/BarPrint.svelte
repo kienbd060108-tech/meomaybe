@@ -11,10 +11,12 @@
 
 <span class="shot" bind:clientWidth={w} bind:clientHeight={h}>
   {#if thumb}<img src={asset(thumb)} alt="" loading="lazy" decoding="async" style:transform="scale({zoom})" style:transform-origin={from} />{/if}
-  {#if w && bar.enabled}<span class="world" inert style:width="{span}px" style:height="{h / s}px" style:transform="scale({s})"><MiniBar {bar} tiny /></span>{/if}
+  {#if bar.enabled && bar.draw && bar.edge === 'bottom'}<img class="drawn" src={asset(`/data/bar/${bar.draw}.webp`)} alt="" loading="lazy" decoding="async" style:transform="scale({zoom})" style:transform-origin={from} />
+  {:else if w && bar.enabled}<span class="world" inert style:width="{span}px" style:height="{h / s}px" style:transform="scale({s})"><MiniBar {bar} tiny /></span>{/if}
 </span>
 
 <style>
   .shot { position: absolute; inset: 0; overflow: hidden; background: #22252a }
+  .drawn { position: absolute; left: 0; bottom: 0; width: 100%; height: auto }
   .world { position: absolute; left: 0; top: 0; transform-origin: 0 0 }
 </style>

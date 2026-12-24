@@ -94,7 +94,7 @@
               <Cast chibi={look.chibi} {floor} walk={ui.section === 'taskbar' && ui.row === 'chibi'} />
               <button class="hit" style:left="180px" style:right="180px" style:bottom="{floor}px" style:height="{look.chibi.size}px" aria-label="Chibi: {castLine(look.chibi)}" onclick={click(() => jump('taskbar', 'chibi'))}></button>
             {/if}
-            <MiniBar bar={bar.enabled ? bar : plain} {now} />
+            {#if !(bar.enabled && bar.draw && bar.edge === 'bottom')}<MiniBar bar={bar.enabled ? bar : plain} {now} />{/if}
             <button class="hit" style={zone} aria-label="Taskbar" onclick={click(() => { if (ui.section !== 'windhawk') go('taskbar') })}></button>
             {#if look.aura.enabled && look.aura.preset && !near}<img class="aura" src={asset(`/data/aura/thumbs/${look.aura.preset}.webp`)} alt="" />{/if}
             {#if ui.section === 'window' && look.start.enabled}<div class="start"><StartView {look} wall={wall?.thumb ?? ''} /></div>{/if}

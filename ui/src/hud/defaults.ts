@@ -16,7 +16,7 @@ export const LOOK: Look = {
     ornament: { kind: '', color: '#ffffff', opacity: 0.8 },
     indicator: { style: 'system', color: '#ffffff' },
     hide: { start: false, search: false, taskView: false, weather: false, tray: false, clock: false, actionCenter: false, showDesktop: false },
-    edgeOwn: false, monitors: 'all', smallIcons: false, syncStartMenu: true, visualizer: 0,
+    edgeOwn: false, monitors: 'all', smallIcons: false, syncStartMenu: true, visualizer: 0, draw: '', drawPale: false,
   },
   widgets: { enabled: false, everywhere: false, textScale: 1, layers: [] },
   chibi: { enabled: false, cast: [], size: 64, speed: 1 },

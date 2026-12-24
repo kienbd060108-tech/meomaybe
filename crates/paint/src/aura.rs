@@ -215,7 +215,7 @@ impl AuraFx {
             AuraSides::All | AuraSides::Corners => [true; 4],
             AuraSides::Ends => [true, true, false, false],
             // The short pieces of the ends that belong to the sides.
-            AuraSides::Sides => [true; 4],
+            AuraSides::Sides | AuraSides::Arch => [true; 4],
             AuraSides::Bottom => [false, true, false, false],
             AuraSides::Top => [true, false, false, false],
         };
@@ -289,6 +289,8 @@ impl AuraFx {
                 AuraSides::Sides => step(-2.0, 2.0, near(w, w + h).max(near(2.0 * w + h, all))),
                 AuraSides::Bottom => step(-2.0, 2.0, near(w + h, 2.0 * w + h)),
                 AuraSides::Top => step(-2.0, 2.0, near(0.0, w)),
+                // Dies away above a taskbar that is part of the picture.
+                AuraSides::Arch => step(24.0 * sc, 190.0 * sc, (w + h - s).max(s - (2.0 * w + h))),
                 AuraSides::Corners => {
                     let d = [0.0, w, w + h, 2.0 * w + h, all].iter().fold(f32::MAX, |m, q| m.min((s - q).abs()));
                     (1.0 - d / (h * 0.42)).clamp(0.0, 1.0).powf(1.4)
@@ -399,6 +401,7 @@ impl AuraFx {
             AuraSides::All | AuraSides::Corners => [true; 4],
             AuraSides::Ends => [true, true, false, false],
             AuraSides::Sides => [false, false, true, true],
+            AuraSides::Arch => [true, false, true, true],
             AuraSides::Bottom => [false, true, false, false],
             AuraSides::Top => [true, false, false, false],
         };

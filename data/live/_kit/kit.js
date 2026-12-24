@@ -330,7 +330,7 @@ o=vec4(.5+s/w*.95,r/w,b/w,h21(gl_FragCoord.xy));}`);
   }
   function frame(dt) { k.dt = dt; k.t += dt; senses(dt); if (def.step) def.step(k); def.draw(k); k.m.clicked = false; }
 
-  var raf = 0, last = 0, acc = 0, paused = false, ready = false;
+  var raf = 0, last = 0, acc = 0, paused = false, ready = false, snap = false;
   /* float32 time gets coarse after hours: every 2 h dissolve from the old frame into a restarted clock */
   function rewind() {
     var c = document.createElement('canvas'); c.width = k.w; c.height = k.h; c.getContext('2d').drawImage(cv, 0, 0);
@@ -347,6 +347,7 @@ o=vec4(.5+s/w*.95,r/w,b/w,h21(gl_FragCoord.xy));}`);
     frame(Math.min(acc ? (now - acc) / 1000 : 1 / 30, .08)); acc = now;
     if (q) measureEnd();
     if (!def.sim && k.t > 7200) rewind();
+    if (snap) { snap = false; createImageBitmap(cv).then(function (b) { parent.postMessage({ type: 'mm-snap', picture: b }, '*', [b]); }); }
     if (!ready) { ready = true; cv.style.opacity = 1; }
   }
   function start() { if (!raf && !paused && !k.shot && gl && !gl.isContextLost()) { acc = 0; last = 0; raf = requestAnimationFrame(loop); } }
@@ -378,6 +379,7 @@ o=vec4(.5+s/w*.95,r/w,b/w,h21(gl_FragCoord.xy));}`);
   addEventListener('message', function (e) {
     var d = e.data; if (!d || d.type !== 'mm') return;
     var redo = false, n, i;
+    if (d.snap) snap = true; /* the taskbar mirrors this picture; taken right after a frame, while it is still there */
     if ('palette' in d) { setPalette(d.palette); redo = true; }
     if (d.params) { var r0 = k.p.res; for (n in d.params) if (n in k.p && isFinite(d.params[n])) k.p[n] = +d.params[n]; if (def.params) def.params(k); if (k.p.res !== r0) layout(false); redo = true; }
     if (d.pointer) point(d.pointer.x, d.pointer.y, d.pointer.down);

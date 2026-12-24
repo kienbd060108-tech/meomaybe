@@ -29,4 +29,13 @@ hug: boolean, material: Material, rim: Rim, ornament: Ornament, indicator: Indic
 /**
  * Bars of sound across the bar, 0 = off.
  */
-visualizer: number, };
+visualizer: number, 
+/**
+ * A bar drawn into the wallpaper itself (`ui/src/bar`), for the bottom edge. Windows' own bar is then clear glass in front
+ * of it, and everything about shape, material, rim and marks above waits until this is empty again.
+ */
+draw: string, 
+/**
+ * The drawing is pale where Windows writes: Start and the tray turn black.
+ */
+drawPale: boolean, };

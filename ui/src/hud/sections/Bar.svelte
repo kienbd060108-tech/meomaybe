@@ -36,6 +36,8 @@
   }
   async function ownArt() { const [p] = await files('image'); if (p) set(T + 'material/art', `file:${p}`) }
   const flat = $derived(['full', 'rounded', 'attached-top'].includes(t.shape))
+  /** The bar is part of the wallpaper: shape, stuff, rim and marks are the drawing's own. */
+  const drawn = $derived(!!t.draw && t.edge === 'bottom')
   const upright = $derived(t.edge === 'left' || t.edge === 'right')
   function join(id: string) {
     const c = look.chibi.cast.includes(id) ? look.chibi.cast.filter(x => x !== id) : [...look.chibi.cast, id]
@@ -48,10 +50,19 @@
     {#if t.enabled}
       {#if store.limits.length}<p class="hint" role="status">Windows 10 không làm được: {store.limits.join(' ')}</p>{/if}
       <Segment ptr="{T}align" label="Dãy icon" options={{ left: upright ? 'Trên' : 'Trái', center: 'Giữa', right: upright ? 'Dưới' : 'Phải' }} onset={v => { set(T + 'align', v); set(T + 'offset', 0) }} value={t.align} />
+      {#if t.draw && !drawn}
+        <p class="hint">Bộ này có taskbar vẽ liền vào hình nền, nhưng chỉ vẽ cho cạnh dưới. Taskbar của bạn đang ở cạnh khác nên vẫn dùng dáng thường.</p>
+        <button class="button main start" onclick={() => act('patches', { items: [{ ptr: T + 'edge', value: 'bottom' }, { ptr: T + 'edgeOwn', value: true }] })}>Đưa taskbar xuống dưới</button>
+      {/if}
+      {#if drawn}
+        <p class="hint">Taskbar này được vẽ liền vào hình nền, đồng hồ cũng nằm trong tranh. Muốn tự chỉnh dáng, chất liệu, viền thì về thanh thường.</p>
+        <button class="button start" onclick={() => set(T + 'draw', '')}>Về thanh thường</button>
+      {:else}
       <Slider ptr="{T}height" label="Chiều cao" min={30} max={80} step={1} unit="px" />
       <Segment label="Cỡ icon" options={{ '': 'Thường, 24', nho: 'Nhỏ, 16' }} value={t.smallIcons ? 'nho' : ''} onset={v => set(T + 'smallIcons', v === 'nho')} />
       <Slider ptr="{T}material/opacity" label="Độ đậm nền" disabled={m.kind === 'clear'} why="Chất liệu trong suốt không có nền để chỉnh." />
       <Switch ptr="{T}hug" label="Ôm vừa dãy icon" hint={t.shape === 'full' ? 'Dáng tràn cạnh luôn chạy hết chiều ngang.' : 'Phần nền thừa biến mất, mở thêm app thì thanh tự dài ra.'} disabled={t.shape === 'full'} />
+      {/if}
     {:else}
       <p class="hint">Taskbar đang là của Windows. Bật lên để chỉnh, hoặc bấm một kiểu trên dải phim.</p>
       <button class="button main start" onclick={() => set(T + 'enabled', true)}>Bật taskbar của meomaybe</button>
@@ -66,6 +77,7 @@
       <Switch ptr="{T}centerStart" label="Nút Start đi cùng dãy icon" hint="Như Windows 11. Tắt thì Start nằm riêng ở đầu thanh." />
       <Segment ptr="{T}monitors" label="Hiện trên" options={{ all: 'Mọi màn hình', primary: 'Màn chính' }} />
     </Row>
+    {#if !drawn}
     <Row id="shape" title="Hình dáng" value={barShape(t)} keys={['shape', 'radius', 'gap', 'hug', 'height'].map(k => T + k)}>
       <Choices label="Hình dáng" columns={4} ratio={1.9} items={list(shapes)} value={t.shape} onset={v => set(T + 'shape', v)}>
         {#snippet draw(s)}<BarPrint bar={asShape(s.id)} thumb={wall} span={380} zoom={1.5} />{/snippet}
@@ -123,14 +135,17 @@
       <Segment ptr="{T}indicator/style" label="Kiểu dấu" wide options={marks} />
       {#if t.indicator.style !== 'system'}<Color ptr="{T}indicator/color" label="Màu dấu" />{/if}
     </Row>
+    {/if}
     <Row id="hide" title="Ẩn bớt" value={barHidden(t)} keys={[T + 'hide']}>
       <p class="hint">Bật là còn hiện, tắt là mất khỏi taskbar.</p>
       <div class="two">{#each Object.entries(hides) as [k, name] (k)}<Switch label={name} value={!t.hide[k as keyof typeof hides]} onset={v => set(`${T}hide/${k}`, !v)} />{/each}</div>
     </Row>
+    {#if !drawn}
     <Row id="sound" title="Sóng nhạc" value={t.visualizer ? `Cao ${pct(t.visualizer)}` : 'Không hiện'} keys={[T + 'visualizer']}>
       <Slider ptr="{T}visualizer" label="Chiều cao sóng" />
       <p class="hint">Cột sóng theo đúng âm thanh máy đang phát. Không có nhạc thì nằm yên.</p>
     </Row>
+    {/if}
     {/if}
     <Row id="chibi" title="Chibi" value={castLine(look.chibi)} keys={['/look/chibi']}>
       <Choices label="Chọn nhân vật" columns={6} ratio={1} max={232} names={false} items={cast} value={look.chibi.cast} onset={join}>

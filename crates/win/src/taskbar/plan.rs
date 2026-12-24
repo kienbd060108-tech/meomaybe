@@ -201,8 +201,22 @@ pub fn plain_accent(tb: &Taskbar) -> Accent {
     }
 }
 
+/// What Windows' bar becomes in front of a drawing in the wallpaper: nothing but its icons.
+pub fn cleared(tb: &Taskbar) -> Taskbar {
+    let mut t = Taskbar { shape: Shape::Full, hug: false, height: 40.0, radius: 0.0, gap: 0.0, small_icons: false, visualizer: 0.0, center_start: true, sync_start_menu: false, ..tb.clone() };
+    t.material.kind = MaterialKind::Clear;
+    t.rim.style = RimStyle::None;
+    t.ornament.kind.clear();
+    t.indicator.style = IndicatorStyle::System;
+    t.hide.clock = true;
+    t
+}
+
 /// Whether white text would drown on this bar. The same rule as `pale` in MiniBar.svelte, so the preview keeps its word.
 pub fn pale(tb: &Taskbar) -> bool {
+    if !tb.draw.is_empty() {
+        return tb.draw_pale;
+    }
     let c = abgr(&tb.material.color, 0);
     let part = |shift: u32| {
         let v = (c >> shift & 0xFF) as f32 / 255.0;
@@ -218,7 +232,8 @@ pub fn paint_mode(tb: &Taskbar) -> i32 {
     let ornament = !tb.ornament.kind.is_empty() && tb.ornament.opacity > 0.0;
     if tb.material.kind != MaterialKind::Clear || tb.visualizer > 0.0 {
         PAINT_IMAGE
-    } else if rim || ornament {
+    // The hook keeps Explorer's own marks away only while it has a picture, even an empty one.
+    } else if rim || ornament || !tb.draw.is_empty() {
         PAINT_HOLLOW
     } else {
         PAINT_NONE
@@ -323,6 +338,7 @@ pub fn slot(tb: &Taskbar, cx: &Context) -> SlotIn {
         paint_mode: if cx.fullscreen { PAINT_NONE } else { paint_mode(tb) },
         auto_shrink: i32::from(hugs(tb)),
         indicator_style: match tb.indicator.style {
+            _ if !tb.draw.is_empty() => 4,
             IndicatorStyle::System => 0,
             IndicatorStyle::Underline => 1,
             IndicatorStyle::Dot => 2,
@@ -483,6 +499,13 @@ pub fn panel_bounds(bgra: &[u8], w: i32, h: i32) -> Option<Rect> {
 mod tests {
     use super::*;
     use mm_core::model::Material;
+
+    #[test]
+    fn a_drawn_bar_leaves_only_the_icons() {
+        let tb = cleared(&Taskbar { draw: "canh-24".into(), draw_pale: true, visualizer: 0.5, ..Default::default() });
+        assert_eq!((paint_mode(&tb), pale(&tb), tb.shape, tb.hug), (PAINT_HOLLOW, true, Shape::Full, false));
+        assert!(tb.hide.clock && tb.visualizer == 0.0 && tb.material.kind == MaterialKind::Clear);
+    }
 
     #[test]
     fn dark_ink_only_on_pale_bars() {

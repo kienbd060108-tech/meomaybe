@@ -64,7 +64,7 @@ export const barHidden = (t: Taskbar) => {
   const off = Object.entries(t.hide).filter(([, v]) => v).map(([k]) => hides[k as keyof typeof hides])
   return off.length === 0 ? 'Hiện đủ' : off.length <= 2 ? `Ẩn ${off.map(s => s.toLowerCase()).join(', ')}` : `Ẩn ${off.length} thành phần`
 }
-export const barLine = (t: Taskbar) => t.enabled ? `${shapes[t.shape]}, ${materials[t.material.kind].toLowerCase()}` : 'Để nguyên như Windows'
+export const barLine = (t: Taskbar) => t.enabled && t.draw ? 'Vẽ liền vào hình nền' : t.enabled ? `${shapes[t.shape]}, ${materials[t.material.kind].toLowerCase()}` : 'Để nguyên như Windows'
 
 export const castLine = (c: Look['chibi']) => c.enabled && c.cast.length ? `${c.cast.length} bạn đang chạy` : 'Không có'
 export const trailLine = (t: Look['trail']) => t.kind ? `${trails[t.kind] ?? t.kind}, ${t.scope === 'desktop' ? 'chỉ trên desktop' : 'ở mọi nơi'}` : 'Không có'
@@ -72,7 +72,7 @@ export const glassLine = (g: Look['glass']) => g.enabled ? `${pct(g.focus)} khi 
 
 export const auraShapes = { glow: 'Quầng sáng', line: 'Nét mảnh', flame: 'Lửa', wave: 'Sóng', bolt: 'Tia sét', ribbon: 'Dải lụa', brush: 'Nét cọ', dots: 'Chấm sáng', scan: 'Vạch quét', smoke: 'Khói', frost: 'Băng giá', drip: 'Chảy giọt', pixel: 'Ô vuông', bars: 'Cột nhạc', petals: 'Cánh hoa', thorn: 'Gai' } as const
 export const auraFlows = { still: 'Đứng yên', breathe: 'Thở', run: 'Chạy quanh', chase: 'Vệt đuổi', shimmer: 'Lấp lánh', swap: 'Đổi màu', pulse: 'Nhịp đập', sound: 'Theo nhạc' } as const
-export const auraSides = { all: 'Bốn cạnh', ends: 'Trên và dưới', sides: 'Trái và phải', corners: 'Bốn góc', bottom: 'Dưới', top: 'Trên' } as const
+export const auraSides = { all: 'Bốn cạnh', ends: 'Trên và dưới', sides: 'Trái và phải', corners: 'Bốn góc', bottom: 'Dưới', top: 'Trên', arch: 'Trừ cạnh dưới' } as const
 export const auraLine = (a: Look['aura']) => a.enabled ? `${auraName(a.preset) || auraShapes[a.shape]}, ${a.scope === 'desktop' ? 'khi thấy desktop' : 'luôn hiện'}` : 'Không'
 export const startLayouts = { list: 'Danh sách', grid: 'Lưới', split: 'Chia đôi', search: 'Ô tìm lớn', poster: 'Tấm hình' } as const
 export const startLine = (s: Look['start']) => s.enabled ? `${startLayouts[s.layout]}, ${s.matchBar ? 'cùng kiểu taskbar' : 'kiểu riêng'}` : 'Của Windows'

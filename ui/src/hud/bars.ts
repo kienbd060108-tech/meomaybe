@@ -1,6 +1,7 @@
 import type { Taskbar } from '../lib/gen/Taskbar'
 import type { Hide } from '../lib/gen/Hide'
 import { LOOK } from './defaults'
+import { store } from './core.svelte'
 
 type Part<T> = { [K in keyof T]?: T[K] extends object ? Partial<T[K]> : T[K] }
 export type Bar = { id: string; name: string; note: string; bar: Part<Taskbar> }
@@ -8,7 +9,7 @@ export type Bar = { id: string; name: string; note: string; bar: Part<Taskbar> }
 const tidy: Partial<Hide> = { search: true, taskView: true, weather: true, showDesktop: true }
 
 // 24 bars, each a different silhouette and material, not one bar in 24 colours.
-export const bars: Bar[] = [
+const made: Bar[] = [
   { id: 'none', name: 'Vô hình', note: 'Chỉ còn icon trên hình nền', bar: { shape: 'full', height: 40, hug: false, gap: 0, radius: 0, material: { kind: 'clear', opacity: 0 }, rim: { style: 'none' }, indicator: { style: 'dot' }, hide: tidy } },
   { id: 'glass-dock', name: 'Dock kính', note: 'Dock nổi giữa màn, mép trên bắt sáng', bar: { shape: 'floating', height: 52, radius: 18, gap: 10, material: { kind: 'glass', color: '#14171c', opacity: 0.42 }, rim: { style: 'hairline', opacity: 0.42 }, indicator: { style: 'dot' }, hide: tidy } },
   { id: 'smoke-pill', name: 'Viên khói', note: 'Một viên thuốc tối, tự dài ra', bar: { shape: 'floating', height: 44, radius: 22, gap: 8, material: { kind: 'tint', color: '#0b0c0e', opacity: 0.86 }, rim: { style: 'none' }, indicator: { style: 'underline', color: '#f0f0ee' }, hide: tidy } },
@@ -35,6 +36,9 @@ export const bars: Bar[] = [
   { id: 'runes', name: 'Cổ ngữ', note: 'Vòng cổ ngữ ở hai đầu thanh đá', bar: { shape: 'rounded', height: 50, radius: 6, gap: 0, material: { kind: 'image', art: 'art:tb-gothic-01', opacity: 0.94, brightness: 0.5 }, rim: { style: 'double', color: '#c9a35a', width: 1, opacity: 0.55 }, ornament: { kind: 'rune-ring', color: '#e0bd74', opacity: 0.95 }, indicator: { style: 'glow', color: '#e0a94a' }, hide: tidy } },
 ]
 
+/** The bars drawn into a wallpaper, one per set, then the ones any wallpaper can wear. */
+export const bars = (): Bar[] => [...store.themes.filter(t => t.look.taskbar?.draw && t.id === t.look.taskbar.draw).map(t => ({ id: `draw-${t.id}`, name: t.name, note: 'Vẽ liền vào hình nền', bar: { edge: 'bottom' as const, edgeOwn: true, draw: t.look.taskbar.draw, drawPale: t.look.taskbar.drawPale } })), ...made]
+
 /** The whole bar a style stands for. What the person set for themselves (monitors, hidden parts, edge) stays unless the style is about it. */
 export function dress(style: Bar, now: Taskbar): Taskbar {
   const d = LOOK.taskbar, s = style.bar
@@ -45,7 +49,7 @@ export function dress(style: Bar, now: Taskbar): Taskbar {
   }
 }
 /** Which style the bar still is, if any: compared on what makes the style, so moving the bar does not unmark it. */
-export const styleOf = (now: Taskbar) => bars.find(b => {
+export const styleOf = (now: Taskbar) => now.draw ? now.enabled ? `draw-${now.draw}` : undefined : made.find(b => {
   const t = dress(b, now)
   return t.shape === now.shape && t.height === now.height && t.radius === now.radius && t.material.kind === now.material.kind && t.material.art === now.material.art
     && t.material.color === now.material.color && t.rim.style === now.rim.style && t.rim.color === now.rim.color && t.ornament.kind === now.ornament.kind && now.enabled

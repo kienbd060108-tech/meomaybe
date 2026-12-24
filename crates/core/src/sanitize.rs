@@ -124,6 +124,7 @@ fn taskbar(t: &mut Taskbar) {
     num(&mut t.radius, 0.0, 48.0, d.radius);
     num(&mut t.gap, 0.0, 40.0, d.gap);
     num(&mut t.visualizer, 0.0, 1.0, 0.0);
+    text(&mut t.draw, 60);
     material(&mut t.material, &d.material);
     rim(&mut t.rim, &d.rim);
     ornament(&mut t.ornament, &d.ornament);

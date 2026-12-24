@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>Mười taskbar thử cho meomaybe</title>
+<meta name="claude:search" content="Trang duyệt mười kiểu taskbar vẽ riêng cho mười bộ cảnh của app meomaybe trên Windows 10. Mỗi kiểu chạy động trên hình nền thật, có bản cỡ thật để cuộn xem, bấm vào icon để đổi app đang mở, chọn Ưng, Sửa hoặc Bỏ rồi chép nhận xét. Nền tối, chữ tiếng Việt, kiểu bảng mẫu thiết kế.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="fonts.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17130f);--ink:light-dark(#1b1613,#f6efe6);--soft:light-dark(#655b53,#b9aca0);--line:light-dark(#ddd5cc,#3a322b);--red:light-dark(#b81422,#ff6a5e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Hanken Grotesk',system-ui,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}h1{font-size:clamp(32px,5vw,50px);line-height:1.05;font-weight:800;letter-spacing:-.02em;text-wrap:balance}h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;font-weight:800;letter-spacing:-.015em}
+.in{max-width:1240px;margin:auto;padding:0 20px}a{color:var(--red)}button{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+</style></head><body>
+<style>header{padding:44px 0 36px}header .in{display:grid;gap:18px}header p{max-width:66ch;color:var(--soft)}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px 36px;margin-top:10px}.why b{display:block;color:var(--ink)}
+.old{margin:6px 0 0}.old img{display:block;width:100%;max-width:580px}.old figcaption{font-size:15px;color:var(--soft);margin-top:8px}</style>
+<header><div class="in"><h1>Mười taskbar mọc ra từ chính hình nền</h1>
+<p>Mỗi thanh được vẽ riêng cho một bộ cảnh, bằng đúng chất liệu có trong tấm hình. Nền dưới đây là màn hình thật của app ở cỡ 1920 × 1080, thanh cao 40 px như trên máy bạn. Bấm vào một icon để xem app đó khi đang mở.</p>
+<figure class="old"><img src="bg/before.jpg" alt="Taskbar hiện tại chụp từ máy"><figcaption>Taskbar hiện tại, chụp từ máy bạn sáng nay. Màu cam loang ở góc là khung của Claude lúc điều khiển máy.</figcaption></figure>
+<div class="why"><p><b>Hình vẽ bị nhốt trong 40 px</b>App đang cắt mọi nét vẽ theo khung thanh, nên hoa văn chỉ còn là vệt nhỏ. Bản mới có thêm một lớp vẽ tràn lên trên thanh, chuột bấm xuyên qua được.</p><p><b>Ảnh xem trước dùng icon giả</b>Trong app, icon được vẽ một màu cho hợp cảnh. Lên máy là icon thật nhiều màu. Mười mẫu này dùng icon nhiều màu ngay từ đầu.</p><p><b>Mọi bộ chung một công thức</b>Một nền phẳng, một viền, hai hoạ tiết ở góc rồi đổi màu. Bản mới bỏ công thức đó, mỗi bộ có cách vẽ riêng.</p></div></div></header>
+<style>article{border-top:1px solid var(--line);padding:44px 0 48px}.scene{position:relative;aspect-ratio:16/9;margin-top:22px;background:#000;overflow:hidden}.scene img{width:100%;height:100%;display:block}.scene canvas{position:absolute;left:0;bottom:0;width:100%;height:auto;display:block;cursor:pointer}
+.real{overflow-x:auto;margin-top:14px;background:#000}.real canvas{display:block;width:1920px;height:170px;cursor:pointer}.txt{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:10px 48px;align-items:end}.txt p{color:var(--soft)}.set{color:var(--soft);font-size:16px;margin-top:4px}
+.cap{font-size:15px;color:var(--soft);margin-top:8px}.vote{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.vote button{min-height:44px;padding:0 20px;background:none;border:1.5px solid var(--line);cursor:pointer}.vote button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+@media(max-width:760px){.txt{grid-template-columns:1fr}article{padding:32px 0}}</style>
+<main id="list"></main>
+<style>footer{border-top:1px solid var(--line);padding:44px 0 72px}footer .in{display:grid;gap:36px}footer li{margin:8px 0}footer ul{padding-left:20px;margin:12px 0 0;max-width:76ch}#copy{min-height:52px;padding:0 26px;background:var(--red);color:var(--bg);border:0;font-weight:700;cursor:pointer;margin-top:14px}#sum{margin-top:12px;color:var(--soft);white-space:pre-line}</style>
+<footer><div class="in"><section><h2>Gửi nhận xét</h2><p id="sum"></p><button id="copy">Chép nhận xét</button></section>
+<section><h2>Những điều cần biết trước khi duyệt</h2><ul><li>Icon app và ba ký hiệu ở khay là của Windows, nên giữ nguyên màu và nét. App vẽ phần nằm dưới và phía trên chúng.</li><li>Đồng hồ sẽ do app tự vẽ để có kiểu chữ riêng, đồng hồ của Windows được ẩn đi.</li><li>Phần tràn lên trên chỉ hiện khi thấy desktop. Mở app phóng to thì còn lại đúng thanh 40 px.</li><li>Các mẫu vẽ cho taskbar nằm dưới. Đặt ở cạnh khác thì tạm dùng kiểu cũ.</li></ul></section>
+<section><h2>Mẫu đã tham khảo</h2><ul id="refs"></ul><p class="cap">Mình lấy cách nghĩ, không chép hình nào. Hình nền thuộc về tác giả của chúng. Hai mẫu 4 và 10 chỉ bám theo hình nền, không có nguồn ngoài.</p></section></div></footer>
+<script src="kit.js"></script><script src="designs.js"></script>
+<script>{
+const R = {
+  yotei: ['Domus: chỉ đạo mỹ thuật của Ghost of Yōtei', 'https://www.domusweb.it/en/news/2025/09/30/ghost-of-yotei-videogame.html', 'thay bảng chỉ dẫn bằng thứ có sẵn trong cảnh'],
+  sumi: ['80 Level: làm game bằng nét mực sumi-e', 'https://80.lv/articles/how-okami-style-traditional-sumi-e-art-brings-this-action-rpg-to-life', 'bảng màu chỉ có đen và đỏ, nét chồng nhiều lần'],
+  move: ['PlayStation Blog: hiệu ứng của Ghost of Tsushima', 'https://blog.playstation.com/2021/01/12/how-stunning-visual-effects-bring-ghost-of-tsushima-to-life/', 'mọi thứ trong cảnh đều phải động'],
+  dead: ['Giant Bomb: giao diện của Dead Space', 'https://www.giantbomb.com/profile/gamer_152/blog/markers-i-a-deep-dive-into-dead-spaces-ui/249377/', 'giao diện là đồ vật nằm trong thế giới'],
+  hamon: ['The Met: kỹ thuật rèn kiếm Nhật', 'https://www.metmuseum.org/essays/the-japanese-blade-technology-and-manufacture', 'đường vân tôi trên lưỡi kiếm'],
+  koi: ['Koi Pond của Pirillo', 'https://arcade.pirillo.com/koi-pond.html', 'cá vẽ hoàn toàn bằng code, mỗi con một hoa văn'],
+  mosaic: ['80 Level: hồ cá dạng mảnh ghép', 'https://80.lv/articles/stunning-mosaic-like-procedural-animated-pond-shader-with-swimming-koi', 'mảnh ghép vỡ theo hình khối'],
+}
+const L = [
+  ['scarf', 'canh-71', 'Nét mực và dải khăn', 'Dải khăn đỏ', 'Thanh là một nhát bút khô kéo ngang giấy, tơ mực xơ ra ở đầu trái. Dải khăn trong hình rủ xuống, lượn sau hàng icon rồi tưa sợi. App đang mở có một nét phẩy trắng.', ['yotei', 'sumi']],
+  ['petals', 'canh-44', 'Bè hoa trên hồ', 'Núi soi hồ', 'Không có khung nào cả: mặt hồ trong hình gợn sóng thật ngay dưới icon, cánh đào rơi rồi dạt thành bè hai bên. App đang mở toả vòng nước vàng.', ['move', 'yotei']],
+  ['ridges', 'canh-42', 'Núi trong sương', 'Sau dãy núi', 'Dãy núi chạy tiếp xuống bốn lớp, sương trôi giữa các lớp, rừng thông mọc ngay trên thanh. Có ngôi tháp sáng đèn và đàn chim bay qua.', ['move', 'yotei']],
+  ['base', 'canh-48', 'Trạm trên cồn cát', 'Poster tên lửa', 'Vẽ đúng lối mảng phẳng của tấm poster: nhà vòm, chảo ăng-ten, đường ray và xe tự hành chạy dọc cồn cát. App đang mở được cắm cờ.', []],
+  ['rain', 'canh-19', 'Đường ướt sau mưa', 'Đào neon', 'Thanh là mặt đường nhựa. Vũng nước soi ngược cây đào và biển hiệu phía trên, giọt mưa rơi xuống loang vòng. App đang mở hắt màu xuống nước.', ['move', 'dead']],
+  ['blade', 'canh-07', 'Lưỡi kiếm khắc', 'Khắc thép', 'Cả taskbar là một thanh kiếm khắc gỗ, có mũi, vân tôi và chắn tay. Icon nằm trên thân kiếm, đồng hồ nằm trong chuôi quấn dây. Vệt sáng chạy dọc lưỡi.', ['hamon']],
+  ['koi', 'mm-goi-ca-len-an', 'Cá bơi dưới icon', 'Gọi cá lên ăn', 'Bốn con cá, mỗi con một hoa văn, bơi luồn dưới hàng icon. Mỗi app đang mở ngồi trên một lá sen, lá của app phía trước toả sóng.', ['koi', 'move']],
+  ['lanterns', 'mm-dem-hoa-dang', 'Đèn thả trên sông', 'Đêm hoa đăng', 'Mỗi app là một chiếc đèn giấy bập bềnh: đang mở thì thắp sáng và soi xuống nước, đóng thì tắt. Đồng hồ cũng là một chiếc đèn.', ['dead', 'move']],
+  ['glass', 'mm-kinh-mau-thanh-duong', 'Kính màu và khung chì', 'Kính màu thánh đường', 'Hàng trăm mảnh kính ghép chì, không mảnh nào giống nhau, có dải nắng quét qua làm từng mảnh sáng lên. Mỗi app đứng trong một ô cửa vòm.', ['mosaic', 'dead']],
+  ['silk', 'canh-41', 'Lụa bạc', 'Bạc lỏng', 'Tám mươi sáu sợi sáng đan thành tấm lụa, gập và duỗi theo đúng nếp lụa trong hình. Dưới app đang mở, một sợi nhô lên.', []],
+]
+const list = document.getElementById('list')
+list.innerHTML = L.map(([id, bg, name, set, say], i) => `<article id="${id}"><div class="in"><div class="txt"><div><h2>${i + 1}. ${name}</h2><p class="set" data-set></p></div><p>${say}</p></div>
+<div class="scene"><img src="bg/${bg}.jpg" alt="Màn hình với taskbar ${name}" ${i ? 'loading="lazy"' : ''}><canvas width="1920" height="300"></canvas></div>
+<div class="real" tabindex="0" aria-label="Cỡ thật, cuộn ngang"><canvas width="1920" height="170"></canvas></div><p class="cap">Dải trên là cỡ thật, cuộn ngang để xem hai đầu.</p>
+<div class="vote" role="group" aria-label="Nhận xét ${name}"><button data-v="Ưng">Ưng</button><button data-v="Sửa">Cần sửa</button><button data-v="Bỏ">Bỏ</button></div></div></article>`).join('')
+document.getElementById('refs').innerHTML = Object.entries(R).map(([k, [n, u, w]]) => `<li><a href="${u}">${n}</a>: ${w}. Dùng cho mẫu ${L.map((l, i) => l[5].includes(k) ? i + 1 : 0).filter(Boolean).join(', ')}.</li>`).join('')
+const still = matchMedia('(prefers-reduced-motion:reduce)').matches, items = L.map(([id, , , set], i) => {
+  const el = document.getElementById(id), [big, real] = el.querySelectorAll('canvas'), img = el.querySelector('img'), box = el.querySelector('.real')
+  el.querySelector('[data-set]').textContent = 'Bộ cảnh ' + set
+  box.scrollLeft = (1920 - box.clientWidth) / 2
+  const it = { id, el, img, big: big.getContext('2d'), real: real.getContext('2d'), c: big, draw: null, seen: false }
+  const hit = e => { const x = e.offsetX * 1920 / e.target.clientWidth, y = e.target === big ? e.offsetY * 300 / e.target.clientHeight : e.offsetY + 130; const c = cells.find(c => Math.abs(c.x - x) < 24); if (!c || y < 240) return; cells.forEach(o => { if (o.on > 1) o.on = 1 }); c.on = 2; for (const o of items) if (o.id === 'glass') o.draw = null; paint(it, 4) }
+  big.onclick = real.onclick = hit
+  return it
+})
+const paint = (it, t) => { if (!it.img.complete || !it.img.naturalWidth) return; it.draw ??= D[it.id](it.img); const g = it.big; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 1920, 300); g.setTransform(1, 0, 0, 1, 0, -780); it.draw(g, t); const r = it.real; r.drawImage(it.img, 0, 910, 1920, 170, 0, 0, 1920, 170); r.drawImage(it.c, 0, 130, 1920, 170, 0, 0, 1920, 170) }
+const io = new IntersectionObserver(es => es.forEach(e => { const it = items.find(i => i.el === e.target); it.seen = e.isIntersecting; if (still && it.seen) it.img.decode().then(() => paint(it, 4)) }), { rootMargin: '80px' }); items.forEach(i => io.observe(i.el))
+let last = 0; const run = n => { requestAnimationFrame(run); if (n - last < 38) return; last = n; for (const it of items) if (it.seen) paint(it, n / 1000 + 4) }
+document.fonts.load("20px Imbue").catch(() => 0).then(() => Promise.allSettled([...document.fonts].map(f => f.load()))).then(() => { if (!still) requestAnimationFrame(run) })
+const key = 'tb10', votes = (() => { try { return JSON.parse(localStorage.getItem(key)) || {} } catch { return {} } })()
+const say = () => L.map(([id, , n], i) => votes[id] ? `${i + 1}. ${n}: ${votes[id]}` : '').filter(Boolean).join('\n')
+const show = () => { items.forEach(it => it.el.querySelectorAll('.vote button').forEach(b => b.setAttribute('aria-pressed', votes[it.id] === b.dataset.v))); document.getElementById('sum').textContent = say() || 'Chọn Ưng, Cần sửa hoặc Bỏ ở từng mẫu, rồi chép và dán vào khung chat.' }
+list.addEventListener('click', e => { const b = e.target.closest('.vote button'); if (!b) return; const id = b.closest('article').id; votes[id] === b.dataset.v ? delete votes[id] : votes[id] = b.dataset.v; try { localStorage.setItem(key, JSON.stringify(votes)) } catch { } show() })
+document.getElementById('copy').onclick = async e => { const t = say(); if (!t) return; try { await navigator.clipboard.writeText(t); e.target.textContent = 'Đã chép' } catch { e.target.textContent = 'Không chép được, hãy bôi đen dòng trên' } setTimeout(() => { e.target.textContent = 'Chép nhận xét' }, 2500) }
+show()
+}</script></body></html>

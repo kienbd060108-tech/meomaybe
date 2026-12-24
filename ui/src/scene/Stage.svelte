@@ -14,10 +14,13 @@
   import { sample, type Tone } from './tone'
   import { asset } from '../lib/api'
   import { sceneOf } from '../canh/meta'
+  import Bar from '../bar/Bar.svelte'
 
   type Target = { type: 'wallpaper' } | { type: 'widget'; id: string }
-  let { look, mode, selected, onselect, onchange, paused = false, onready, onlayers = layers => patch('/look/widgets/layers', layers), onleave }: {
+  let { look, mode, selected, onselect, onchange, paused = false, main = true, onready, onlayers = layers => patch('/look/widgets/layers', layers), onleave }: {
     look: Look; mode: 'desktop' | 'edit' | 'mini'; selected?: string; onselect?: (t: Target) => void; onchange?: (id: string, part: Partial<Widget>) => void; paused?: boolean
+    /** This is the monitor with the main taskbar. */
+    main?: boolean
     /** The first picture is decoded (or known to be missing); the window may be shown. */
     onready?: () => void
     /** Edit mode only: duplicate, delete and reorder replace the whole list. Defaults to patching the live look. */
@@ -107,6 +110,9 @@
     {#if scene && picture?.item.src}
       {const m = `url(${asset(`/data/canh/fg/${scene.n}.webp`)}) 0 0 / 100% 100%`}
       <div class="fg" style:left="{pic.x}px" style:top="{pic.y}px" style:width="{pic.w}px" style:height="{pic.h}px" style:background="url({asset(picture.item.src)}) 0 0 / 100% 100%" style:mask={m} style:filter={tint}></div>
+    {/if}
+    {#if look.taskbar.enabled && look.taskbar.draw}
+      <Bar id={look.taskbar.draw} pale={look.taskbar.drawPale} edge={look.taskbar.edgeOwn ? look.taskbar.edge : 'bottom'} {width} {held} {main} mini={mode === 'mini'} {pic} item={picture?.item.id} {tint} {stage} />
     {/if}
     <Fused {plates} {s} {width} {height} />
     {#each visible.filter(w => !behind(w)) as w (w.id)}{@render frame(w)}{/each}

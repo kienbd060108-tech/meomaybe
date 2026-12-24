@@ -99,7 +99,7 @@
   let group = $state('')
   const words = (s: string) => fold(q).split(/\s+/).every(w => fold(s).includes(w))
   const themes = $derived(store.themes.filter(t => (!group || t.collection === group) && words(`${t.name} ${t.note} ${t.collection}`)))
-  const barList = $derived(bars.filter(b => words(`${b.name} ${b.note}`)))
+  const barList = $derived(bars().filter(b => words(`${b.name} ${b.note}`)))
   const kindsNow = $derived(kindList().filter(x => (!group || x.group === group) && words(`${x.name} ${x.group}`)))
   const auraList = $derived(auras.list.filter(a => (!group || a.group === group) && words(`${a.name} ${a.group}`)))
   const winds = $derived(wind.themes.filter(t => (!group || t.group === group) && words(`${t.name} ${t.author} ${t.group}`)))

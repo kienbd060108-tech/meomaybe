@@ -15,6 +15,9 @@ export type Audio = { bins: number[]; level: number; bass: number }
 export type Peripherals = { mouse: string[]; keyboard: string[] }
 export type Lunar = { day: number; month: number; year: number; leap: boolean; dayName: string; monthName: string; yearName: string; holidays: string[]; text: string }
 
+/** Where Windows' icons stand on the main taskbar, in screen pixels from the left of its monitor. State: 0 closed, 1 open, 2 in front. */
+export type Buttons = { on: boolean; monitor?: [number, number, number, number]; height?: number; icons?: [number, number, number][]; tray?: [number, number] | null }
+
 const HISTORY = 60
 
 class Feeds {
@@ -26,6 +29,7 @@ class Feeds {
   history = $state.raw<Stats[]>([])
   peripherals = $state.raw<Peripherals | null>(null)
   pointer = $state.raw<{ x: number; y: number; down: boolean } | null>(null)
+  buttons = $state.raw<Buttons | null>(null)
   /** Set by a paused desktop: clocks and karaoke stop with the picture. */
   held = $state(false)
 }
@@ -41,6 +45,8 @@ export function startFeeds() {
   on<WeatherNow>('weather', w => { feed.weather = w })
   on<Stats>('stats', s => { feed.stats = s; feed.history = [...feed.history.slice(1 - HISTORY), s] })
   on<Peripherals>('peripherals', p => { feed.peripherals = p })
+  on<Buttons>('buttons', b => { feed.buttons = b })
+  call<Buttons | null>('buttons').then(b => { feed.buttons ??= b }).catch(() => {})
   // What the core already knew before this page opened.
   call<{ media: Media | null; lyrics: Lyrics | null; weather: WeatherNow | null }>('feeds').then(f => {
     feed.media ??= f.media?.active ? f.media : null

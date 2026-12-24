@@ -2353,9 +2353,30 @@ static bool SaysRunning(IAccessible* acc, const VARIANT& child)
     return running;
 }
 
+// Explorer draws its running marks itself in the last two rows next to the screen's edge. The bar's own picture goes back over them.
+static void WipeNativeIndicators(HWND hList)
+{
+    if (!g_Enabled || !g_HasValidCfg || g_Cfg.isFullscreen || g_Cfg.paintMode == MEOMAYBE_PAINT_NONE) return;
+    HDC hdc = GetDC(hList);
+    if (!hdc) return;
+    RECT rc = {};
+    ::GetClientRect(hList, &rc);
+    int px = MulDiv(2, GetDeviceCaps(hdc, LOGPIXELSY), 96);
+    if (IsTaskbarHorizontal(g_ShellTrayWnd))
+    {
+        if (IsBottomEdge(g_ShellTrayWnd)) rc.top = rc.bottom - px; else rc.bottom = rc.top + px;
+    }
+    else
+    {
+        if (IsRightEdge(g_ShellTrayWnd)) rc.left = rc.right - px; else rc.right = rc.left + px;
+    }
+    DrawThemeParentBackground(hList, hdc, &rc);
+    ReleaseDC(hList, hdc);
+}
+
 static void PaintCustomIndicators(HWND hList)
 {
-    if (!g_Enabled || !g_HasValidCfg || g_Cfg.isFullscreen || g_Cfg.indicatorStyle == MEOMAYBE_INDICATOR_DEFAULT)
+    if (!g_Enabled || !g_HasValidCfg || g_Cfg.isFullscreen || g_Cfg.indicatorStyle == MEOMAYBE_INDICATOR_DEFAULT || g_Cfg.indicatorStyle == MEOMAYBE_INDICATOR_NONE)
     {
         return;
     }
@@ -2466,6 +2487,7 @@ static LRESULT CALLBACK SubclassTaskListProc(HWND hWnd, UINT uMsg, WPARAM wParam
         g_InTaskListPaint--;
         if (uMsg == WM_PAINT && g_Cfg.indicatorStyle != MEOMAYBE_INDICATOR_DEFAULT)
         {
+            WipeNativeIndicators(hWnd);
             PaintCustomIndicators(hWnd);
         }
         return res;

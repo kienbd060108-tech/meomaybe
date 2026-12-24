@@ -1,0 +1,4 @@
+import { D } from './ten.js'
+import { W, H, TOP, BAR, CY, TAU, cells, mid, half, tx, kx, now, out, free, left, rng, lerp, clamp, step, hash, noise, fbm, mix, hex, rgb, sheet, layer, put, grad, glow, path, smooth, text, water } from './kit.js'
+import * as P from './parts.js'
+const { all, still, slide, lit, v, css, lift, dark, pale, spots, fade, calm, pond, sea, grass, daisy, lily, hills, crag, city, roofs, clouds, smoke, road, wall, planks, steel, circuit, neonGrid, paper, brush, silk, lava, ice, star, stars, limb, halftone, rays, speed, contour, pattern, trim, filigree, rope, wires, tracks, fence, pine, bare, palm, birch, bamboo, round, trees, torii, sword, lamp, lantern, ring, crow, car, ride, fall, motes, bubbles, rain, flock, meteor, bolt, sweep, flames, levels, seats, clock } = P
