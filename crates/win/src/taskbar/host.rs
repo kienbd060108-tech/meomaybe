@@ -230,6 +230,7 @@ impl Host {
             self.start_back()?;
         }
         self.set_small_icons(tray)?;
+        self.set_ink()?;
         Ok(json!({ "enabled": true, "islands": self.islands.len(), "limits": notes }))
     }
 
@@ -275,17 +276,36 @@ impl Host {
         })
     }
 
-    /// Windows 10 only reads the edge when Explorer starts, so this ends the shell and waits for its successor.
+    /// Drags the bar over, which leaves Explorer and its icons alone. Only when that fails the edge goes into the registry
+    /// and the shell is ended: a new Explorer needs half a minute to show its icons again.
     fn move_edge(&mut self, tray: HWND, bar: &Bar, wanted: Edge) -> Result<Value, String> {
         let old = plan::stuck_edge(bar.edge());
+        let lock = win::dword(win::ADVANCED, "TaskbarSizeMove");
         self.note(|j| {
             j.edge.get_or_insert(old);
+            j.remember(win::ADVANCED, "TaskbarSizeMove", lock);
         })?;
         self.edge_asked = Some(wanted);
+        if super::bridge::unhook(tray) {
+            super::bridge::wait_unloaded(window_pid(tray), ms(2500));
+            if let Some(j) = &self.journal {
+                restore::windows_back(&j.tray, j.explorer, false);
+            }
+        }
+        self.bridge = None;
+        self.sent = None;
+        if lock != Some(1) && win::set_dword(win::ADVANCED, "TaskbarSizeMove", Some(1)) {
+            win::tray_settings_changed(tray);
+        }
+        if restore::drag_to(tray, wanted) {
+            // Its windows stand elsewhere now; the old places would be wrong on this edge.
+            self.note(|j| j.tray = restore::capture(tray))?;
+            self.islands.clear();
+            return self.put_on();
+        }
         if !win::set_stuck_edge(plan::stuck_edge(wanted)) {
             return Err("Không đổi được cạnh taskbar vì Windows chưa lưu vị trí taskbar nào.".into());
         }
-        self.bridge = None;
         restore::end_shell(tray);
         self.due.recover = Some((Instant::now() + ms(600), 0));
         Ok(json!({ "enabled": true, "pending": "explorer" }))
@@ -293,6 +313,10 @@ impl Host {
 
     /// Only a change of the number of rows is a change to Windows 10.
     fn set_rows(&mut self, tray: HWND, bar: &Bar) -> Result<bool, String> {
+        // An upright bar has a width of its own, never less than the clock needs.
+        if !bar.horizontal() {
+            return Ok(true);
+        }
         let (now, want) = (plan::rows_of(bar.thickness(), bar.scale()), plan::rows(self.tb.height));
         if now == want {
             return Ok(true);
@@ -317,6 +341,27 @@ impl Host {
             if win::set_dword(win::ADVANCED, "TaskbarSmallIcons", Some(want)) {
                 win::tray_settings_changed(tray);
                 self.refresh_in(300, true);
+            }
+        }
+        Ok(())
+    }
+
+    /// Explorer writes the clock and the signs white or black by the light mode of Windows, which only its own parts follow.
+    fn set_ink(&mut self) -> Result<(), String> {
+        const NAME: &str = "SystemUsesLightTheme";
+        let now = win::dword(win::PERSONALIZE, NAME);
+        let own = self.journal.as_ref().and_then(|j| j.registry.iter().find(|r| r.name == NAME)).map(|r| r.value);
+        // A bar that needs no dark ink gets back what the person had, and nothing is touched if it never needed any.
+        let want = match (plan::pale(&self.tb), own) {
+            (true, _) => Some(1),
+            (false, Some(old)) => old,
+            (false, None) => return Ok(()),
+        };
+        if now != want {
+            self.note(|j| j.remember(win::PERSONALIZE, NAME, now))?;
+            if win::set_dword(win::PERSONALIZE, NAME, want) {
+                win::system_theme_changed();
+                self.refresh_in(400, true);
             }
         }
         Ok(())

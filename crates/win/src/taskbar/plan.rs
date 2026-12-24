@@ -110,13 +110,16 @@ pub fn stuck_edge(e: Edge) -> u8 {
     }
 }
 
+pub fn edge_of(stuck: u8) -> Option<Edge> {
+    [Edge::Bottom, Edge::Top, Edge::Left, Edge::Right].into_iter().find(|e| stuck_edge(*e) == stuck)
+}
+
 /// Where the bar should be. Unless the person chose an edge it stays put, or goes back to `original` (a stuck edge) after they did.
 pub fn wanted_edge(tb: &Taskbar, bar: &Bar, original: Option<u8>) -> Edge {
     if tb.edge_own {
         return tb.edge;
     }
-    let all = [Edge::Bottom, Edge::Top, Edge::Left, Edge::Right];
-    original.and_then(|o| all.into_iter().find(|e| stuck_edge(*e) == o)).unwrap_or_else(|| bar.edge())
+    original.and_then(edge_of).unwrap_or_else(|| bar.edge())
 }
 
 pub fn shape_code(s: Shape) -> i32 {
@@ -141,7 +144,7 @@ fn is_split(s: Shape) -> bool {
 
 /// The hook always centres a hugging dock. When the user asked for another position, position wins and the dock spans.
 pub fn hugs(tb: &Taskbar) -> bool {
-    tb.hug && !(is_dock(tb.shape) && (matches!(tb.align, Align::Left | Align::Right) || tb.offset.abs() >= 1.0))
+    tb.hug && !(!is_split(tb.shape) && tb.shape != Shape::Full && (matches!(tb.align, Align::Left | Align::Right) || tb.offset.abs() >= 1.0))
 }
 
 pub fn visible_mask(h: &Hide) -> u32 {
@@ -196,6 +199,18 @@ pub fn plain_accent(tb: &Taskbar) -> Accent {
         MaterialKind::Acrylic => Accent { state: 4, flags: 0, abgr: abgr(&tb.material.color, a) },
         _ => Accent { state: 1, flags: 2, abgr: abgr(&tb.material.color, a) },
     }
+}
+
+/// Whether white text would drown on this bar. The same rule as `pale` in MiniBar.svelte, so the preview keeps its word.
+pub fn pale(tb: &Taskbar) -> bool {
+    let c = abgr(&tb.material.color, 0);
+    let part = |shift: u32| {
+        let v = (c >> shift & 0xFF) as f32 / 255.0;
+        if v <= 0.03928 { v / 12.92 } else { ((v + 0.055) / 1.055).powf(2.4) }
+    };
+    matches!(tb.material.kind, MaterialKind::Tint | MaterialKind::Acrylic | MaterialKind::Glass)
+        && tb.material.opacity > 0.5
+        && 0.2126 * part(0) + 0.7152 * part(8) + 0.0722 * part(16) > 0.4
 }
 
 pub fn paint_mode(tb: &Taskbar) -> i32 {
@@ -297,7 +312,8 @@ pub fn slot(tb: &Taskbar, cx: &Context) -> SlotIn {
             Shape::TriplePill => bar.thickness(),
             _ => px(tb.radius, s),
         },
-        floating_margin: px(tb.gap, s).clamp(0, 28),
+        // The shapes that rest on the edge have no gap around them.
+        floating_margin: if matches!(tb.shape, Shape::Rounded | Shape::AttachedTop) { 0 } else { px(tb.gap, s).clamp(0, 28) },
         dock_width_percent: 100,
         island_gap: px(tb.gap, s).clamp(8, 28),
         elements_mask: visible_mask(&tb.hide),
@@ -467,6 +483,15 @@ pub fn panel_bounds(bgra: &[u8], w: i32, h: i32) -> Option<Rect> {
 mod tests {
     use super::*;
     use mm_core::model::Material;
+
+    #[test]
+    fn dark_ink_only_on_pale_bars() {
+        let with = |color: &str, opacity, kind| pale(&Taskbar { material: Material { kind, color: color.into(), opacity, ..Default::default() }, ..Default::default() });
+        assert!(with("#efe6d2", 0.96, MaterialKind::Tint));
+        assert!(!with("#efe6d2", 0.3, MaterialKind::Glass));
+        assert!(!with("#101318", 0.96, MaterialKind::Tint));
+        assert!(!with("#efe6d2", 1.0, MaterialKind::Image));
+    }
 
     const MON: Rect = Rect::new(0, 0, 1920, 1080);
 

@@ -9,7 +9,8 @@
   let { bar, tiny = false, now = new Date() }: { bar: Taskbar; tiny?: boolean; now?: Date } = $props()
 
   const upright = $derived(bar.edge === 'left' || bar.edge === 'right')
-  const loose = $derived(!bar.hug || bar.shape === 'full')
+  // Windows 10 always runs an upright bar over the whole side, icons from the top, 62 px wide.
+  const loose = $derived(!bar.hug || bar.shape === 'full' || upright)
   const split = $derived(bar.shape === 'islands' || bar.shape === 'triple-pill')
   const margin = $derived(['full', 'rounded', 'attached-top'].includes(bar.shape) ? 0 : bar.gap)
   const m = $derived(bar.material)
@@ -46,7 +47,7 @@
   {#if !bar.hide.showDesktop && !tiny}<span class="peek"></span>{/if}
 {/snippet}
 
-<div class={[`taskbar e-${bar.edge} a-${bar.align}`, { upright, loose, pale }]} style:--t="{bar.height}px" style:--m="{margin}px" style:--o="{bar.offset}px" style:--gap="{Math.max(bar.gap, 4)}px">
+<div class={[`taskbar e-${bar.edge} a-${upright ? 'left' : bar.align}`, { upright, loose, pale }]} style:--t="{upright ? 62 : bar.height}px" style:--m="{margin}px" style:--o="{upright ? 0 : bar.offset}px" style:--gap="{Math.max(bar.gap, 4)}px">
   {#if split}
     {#if loose && !bar.centerStart && sys}<div class="end"><Plate {bar} ends={[true, false]}>{@render start()}</Plate></div>{:else if loose}<div class="end"></div>{/if}
     <div class="mid">

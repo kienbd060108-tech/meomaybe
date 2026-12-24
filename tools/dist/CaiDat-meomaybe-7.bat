@@ -31,7 +31,7 @@ if errorlevel 8 goto failed
 powershell -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference='Stop'; Get-ChildItem -LiteralPath $env:DEST -Recurse -File | Unblock-File; $w=New-Object -ComObject WScript.Shell; $s=$w.CreateShortcut((Join-Path ([Environment]::GetFolderPath('Desktop')) 'meomaybe 7.lnk')); $s.TargetPath=(Join-Path $env:DEST 'meomaybe.exe'); $s.WorkingDirectory=$env:DEST; $s.Save()"
 if errorlevel 1 goto failed
 echo Xong. Da tao loi tat "meomaybe 7" ngoai Desktop. Dang mo app...
-start "" "%DEST%\meomaybe.exe"
+start "" /d "%DEST%" "%DEST%\meomaybe.exe"
 timeout /t 4 >nul
 exit /b 0
 :failed

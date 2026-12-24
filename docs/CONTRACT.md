@@ -66,6 +66,9 @@ When a value is unknown it is `null` and the UI says so. **Never invent data**: 
 13. The edit hotkey is Ctrl+Alt+E (Ctrl+Shift+E collides with AMD Adrenalin on his PC). Global hotkey Ctrl+Shift+M.
 14. His PC: Win10 22H2 19045, 1920×1080, Radeon RX 580, League of Legends, Spotify, Windhawk with TranslucentTaskbar, mouse "ATK X1 SE Nearlink", "USB Keyboard".
 15. Decorative fonts without Vietnamese glyphs (Outfit, Bebas Neue, Rajdhani, Cinzel, DotGothic16, Shippori Mincho…) may only set digits, Latin decoration or kanji.
+16. The button list lays itself out again only on `WM_THEMECHANGED` (measured on 22H2; a new size, `TraySettings` and size moves do nothing). The hook compares where the buttons really are with where it wants them.
+17. The edge changes by dragging (`WM_ENTERSIZEMOVE`, pointer on the edge, `WM_MOVING`, `WM_EXITSIZEMOVE`), about 0.1 s. Ending Explorer is the fallback: its icons need half a minute to come back.
+18. After a change in `hook/`, run `hook/build.sh`: it builds the DLL and pins its hash.
 
 ## House rules
 - Smallest complete change; no abstraction nobody uses; comments only for the why; `// shortcut:` marks a known limit.

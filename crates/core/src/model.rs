@@ -173,7 +173,6 @@ model! {
         hotkey: String = "Ctrl+Shift+M".into(),
         edit_hotkey: String = "Ctrl+Alt+E".into(),
         autostart: bool = false,
-        close_to_tray: bool = true,
         hud: Hud = Hud::default(),
         pause: PauseRules = PauseRules::default(),
         playlist: Playlist = Playlist::default(),

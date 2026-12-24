@@ -403,7 +403,7 @@ async fn call(app: AppHandle, window: WebviewWindow, cmd: String, args: Value) -
                 "drag" => { let _ = window.start_dragging(); }
                 "minimise" => { let _ = window.minimize(); }
                 "maximise" => { let _ = if window.is_maximized().unwrap_or(false) { window.unmaximize() } else { window.maximize() }; }
-                "hide" => if s.core().prefs().close_to_tray { hide_hud(&s) } else { quit(&s) },
+                "hide" => hide_hud(&s),
                 "pin" => { let _ = window.set_always_on_top(args["on"].as_bool().unwrap_or(false)); }
                 "close" if window.label().starts_with("note-") => { let _ = window.destroy(); }
                 other => return Err(format!("Không có lệnh cửa sổ {other}.")),

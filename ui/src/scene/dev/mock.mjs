@@ -42,7 +42,7 @@ function lunar(date) {
   return { day: n, month: mo, year: Y, leap, dayName: `${can[(day + 9) % 10]} ${chi[(day + 1) % 12]}`, monthName: `${can[(Y * 12 + mo + 3) % 10]} ${chi[(mo + 1) % 12]}`, yearName: `${can[(Y + 6) % 10]} ${chi[(Y + 8) % 12]}`, holidays: [], text: `${n <= 10 ? 'mùng ' : 'ngày '}${n} tháng ${MO[mo - 1]}${leap ? ' nhuận' : ''}` }
 }
 
-const prefs = { hotkey: '', editHotkey: '', autostart: false, closeToTray: true, hud: {}, pause: {}, playlist: {}, weather: { city: 'Hà Nội', lat: 21.0285, lon: 105.8542, fahrenheit: false }, media: { lyrics: true, lyricsOffsetMs: 0, prefer: 'spotify' }, glass: {}, keepPalette: false, favourites: [], welcomed: true }
+const prefs = { hotkey: '', editHotkey: '', autostart: false, hud: {}, pause: {}, playlist: {}, weather: { city: 'Hà Nội', lat: 21.0285, lon: 105.8542, fahrenheit: false }, media: { lyrics: true, lyricsOffsetMs: 0, prefer: 'spotify' }, glass: {}, keepPalette: false, favourites: [], welcomed: true }
 const look = {
   wallpaper: { item: 'img:style-anime-10', fit: 'fill', filter: { blur: 0, brightness: 1, contrast: 1, saturation: 1, vignette: 0, tint: '#000000', tintAmount: 0 }, weather: '', weatherAmount: .5, parallax: 0, params: {}, perMonitor: {} },
   widgets: { enabled: true, textScale: 1, layers: [] }, taskbar: {}, chibi: {}, trail: {}, glass: {}, palette: { mode: 'fixed', dark: true, ground: '#17191d', ink: '#f1f2f4', muted: '#a7acb5', accent: '#8fb7ff', accent2: '#f0b7c6' },

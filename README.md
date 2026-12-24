@@ -1,6 +1,6 @@
 <div align="center">
 
-# meomaybe 7.1
+# meomaybe 7.1.1
 
 Làm đẹp màn hình Windows 10: hình nền, widget và thanh taskbar hợp với nhau trong một lần bấm.
 

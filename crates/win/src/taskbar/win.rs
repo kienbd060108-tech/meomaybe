@@ -14,6 +14,7 @@ use windows::Win32::UI::Shell::{SHQueryUserNotificationState, QUNS_RUNNING_D3D_F
 use windows::Win32::UI::WindowsAndMessaging::*;
 
 pub const ADVANCED: &str = r"Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced";
+pub const PERSONALIZE: &str = r"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize";
 pub const STUCK_RECTS: &str = r"Software\Microsoft\Windows\CurrentVersion\Explorer\StuckRects3";
 pub const WM_DWMCOMPOSITIONCHANGED: u32 = 0x031E;
 
@@ -120,6 +121,11 @@ pub fn tray_settings_changed(tray: HWND) {
     for h in std::iter::once(tray).chain(secondary_trays()) {
         send(h, WM_SETTINGCHANGE, 0, text.0 as isize, 600);
     }
+}
+
+/// Tells Windows its light or dark mode changed: the taskbar takes black or white text and signs.
+pub fn system_theme_changed() {
+    let _ = unsafe { SendNotifyMessageW(HWND_BROADCAST, WM_SETTINGCHANGE, WPARAM(0), LPARAM(w!("ImmersiveColorSet").0 as isize)) };
 }
 
 pub fn place(h: HWND, after: Option<HWND>, x: i32, y: i32, flags: SET_WINDOW_POS_FLAGS) -> bool {

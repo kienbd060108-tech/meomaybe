@@ -60,7 +60,7 @@
     {#if t.enabled}
     <Row id="place" title="Vị trí" value={barPlace(t)} keys={['edge', 'edgeOwn', 'align', 'offset', 'centerStart', 'monitors'].map(k => T + k)}>
       <Segment label="Nằm ở cạnh" options={{ '': 'Như cũ', ...edges }} value={t.edgeOwn ? t.edge : ''} onset={v => act('patches', { items: v ? [{ ptr: T + 'edge', value: v }, { ptr: T + 'edgeOwn', value: true }] : [{ ptr: T + 'edgeOwn', value: false }] })} />
-      <p class="hint">Đổi cạnh thì Windows phải mở lại thanh tác vụ, biểu tượng trên màn hình mất vài giây rồi hiện lại. Bộ cảnh không bao giờ tự đổi cạnh.</p>
+      <p class="hint">Đổi là chuyển ngay, con trỏ chuột chỉ nháy sang cạnh đó một thoáng. Bộ cảnh không bao giờ tự đổi cạnh.</p>
       <Slider ptr="{T}offset" label="Xê dịch" min={-600} max={600} step={1} unit="px" />
       <Switch ptr="{T}centerStart" label="Nút Start đi cùng dãy icon" hint="Như Windows 11. Tắt thì Start nằm riêng ở đầu thanh." />
       <Segment ptr="{T}monitors" label="Hiện trên" options={{ all: 'Mọi màn hình', primary: 'Màn chính' }} />

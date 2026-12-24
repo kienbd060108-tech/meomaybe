@@ -55,9 +55,9 @@
       <HotKey ptr="/prefs/editHotkey" label="Chỉnh widget trên màn hình" />
       <p class="hint">Trong cửa sổ này: Ctrl+K tìm mọi thứ, Ctrl+Z hoàn tác, Ctrl+Y làm lại, Alt+Trái quay lại, Ctrl+1 đến 6 đổi phần.</p>
     </Row>
-    <Row id="start" title="Khởi động và khay" value={prefs.autostart ? 'Mở cùng Windows' : 'Tự mở bằng tay'} keys={['/prefs/autostart', '/prefs/closeToTray']}>
+    <Row id="start" title="Khởi động và khay" value={prefs.autostart ? 'Mở cùng Windows' : 'Tự mở bằng tay'} keys={['/prefs/autostart']}>
       <Switch ptr="/prefs/autostart" label="Mở cùng Windows" hint="Chạy lặng lẽ dưới khay, không bật cửa sổ này lên." />
-      <Switch ptr="/prefs/closeToTray" label="Bấm đóng thì thu xuống khay" hint="Tắt đi thì bấm đóng là thoát hẳn và trả Windows về như cũ." />
+      <p class="hint">Bấm đóng chỉ giấu cửa sổ này, meomaybe vẫn chạy. Muốn tắt hẳn: bấm phải biểu tượng ở khay rồi chọn Tắt hẳn.</p>
     </Row>
     <Row id="face" title="Cửa sổ này" value={{ auto: 'Sáng tối theo hình nền', dark: 'Luôn tối', light: 'Luôn sáng' }[prefs.hud.tone] + (bg ? ', có ảnh nền' : '')} keys={['/prefs/hud']}>
       <Segment ptr="/prefs/hud/tone" label="Sáng tối" options={{ auto: 'Theo hình', dark: 'Tối', light: 'Sáng' }} />

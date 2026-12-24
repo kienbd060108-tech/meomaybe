@@ -66,7 +66,7 @@
 </div>
 
 <style>
-  .plate { position: relative; display: flex; align-items: stretch; flex: none }
+  .plate { position: relative; display: flex; flex-direction: inherit; align-items: stretch; flex: none }
   .plate.grow { flex: 1 1 auto; align-self: stretch }
   .stuff, .rim, .sound { position: absolute; inset: 0 }
   .stuff i, .stuff img, .eyes { position: absolute; inset: 0; width: 100%; height: 100% }

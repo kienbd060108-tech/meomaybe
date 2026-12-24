@@ -8,7 +8,7 @@ pub mod bridge;
 #[cfg(windows)]
 mod host;
 #[cfg(windows)]
-mod restore;
+pub mod restore;
 #[cfg(windows)]
 mod start;
 #[cfg(windows)]

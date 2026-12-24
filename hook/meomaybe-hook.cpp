@@ -199,6 +199,15 @@ static bool g_InAccentWrite = false;
 // Cached icon span (measured via in-process MSAA)
 static int g_CachedIconsCount = 0;
 static int g_CachedIconsSpan = 0;
+// Screen position of the first button as Explorer really laid it out; INT_MIN when it could not be measured.
+static int g_IconsFirstPos = INT_MIN;
+// Explorer asks for the client rectangle far more often than it lays its buttons out, so a new offset is only a wish
+// until the buttons are seen there.
+static bool g_IconsMisplaced = false;
+static int g_MisplacedTarget = INT_MIN;
+static int g_MisplacedTries = 0;
+// Room for the buttons between Start and the tray of a dock at its widest; 0 = no limit.
+static int g_TaskListMaxWidth = 0;
 static int g_LastTaskListOffset = 0;
 static int g_LastRegionW = 0;
 static int g_LastRegionH = 0;
@@ -411,6 +420,13 @@ static void TriggerTaskListRelayout()
     if (g_InRelayout || !g_ShellTrayWnd || !IsWindow(g_ShellTrayWnd)) return;
     g_InRelayout = true;
     SendMessageW(g_ShellTrayWnd, WM_SETTINGCHANGE, 0, reinterpret_cast<LPARAM>(L"TraySettings"));
+    // Measured on 22H2: of size changes, setting changes and this, only this makes the list lay its buttons out again.
+    bool ask = g_IconsMisplaced || !g_Enabled;
+    if (g_TaskListHwnd && IsWindow(g_TaskListHwnd) && ask)
+    {
+        g_IconsMisplaced = false;
+        SendMessageW(g_TaskListHwnd, WM_THEMECHANGED, 0, 0);
+    }
     if (g_Enabled && g_HasValidCfg)
     {
         ApplyAccentNow(g_ShellTrayWnd);
@@ -422,6 +438,7 @@ static void TriggerTaskListRelayout()
         InvalidateRect(g_TaskListHwnd, nullptr, TRUE);
     }
     g_InRelayout = false;
+    if (ask) ArmSpanCheckTimer();
 }
 
 // ============================================================================
@@ -894,6 +911,7 @@ static bool MeasureToolbarAccessible(IAccessible* pToolbar, bool horiz, int& out
     }
     if (visBtns > 0 && maxPos > minPos)
     {
+        g_IconsFirstPos = static_cast<int>(minPos);
         outSpan = static_cast<int>(maxPos - minPos);
         outCount = visBtns;
         return true;
@@ -1055,6 +1073,14 @@ static RECT MakeAxisRect(bool horiz, int pStart, int pLen, int cStart, int cLen)
     return rc;
 }
 
+// One piece that stands free of the bar's ends: the floating shapes, and those resting on the edge when they hug.
+static bool IsDockShape()
+{
+    int s = g_Cfg.barShape;
+    return s == MEOMAYBE_SHAPE_FLOATING || s == MEOMAYBE_SHAPE_BEVEL ||
+           (g_Cfg.autoShrink != 0 && (s == MEOMAYBE_SHAPE_ROUNDED || s == MEOMAYBE_SHAPE_ATTACHED_TOP));
+}
+
 static void ComputeIslands(
     HWND hTray,
     int winW,
@@ -1111,15 +1137,16 @@ static void ComputeIslands(
         bandThick = (std::max)(26, bandThick - lift - innerTrim);
     }
 
-    if (barShape == MEOMAYBE_SHAPE_FULL ||
-        barShape == MEOMAYBE_SHAPE_ATTACHED_TOP ||
-        barShape == MEOMAYBE_SHAPE_ROUNDED)
+    if (!IsDockShape() &&
+        (barShape == MEOMAYBE_SHAPE_FULL ||
+         barShape == MEOMAYBE_SHAPE_ATTACHED_TOP ||
+         barShape == MEOMAYBE_SHAPE_ROUNDED))
     {
         outIslands.push_back(MakeAxisRect(horiz, 0, totalLen, bandStart, bandThick));
         return;
     }
 
-    if (barShape == MEOMAYBE_SHAPE_FLOATING || barShape == MEOMAYBE_SHAPE_BEVEL)
+    if (IsDockShape())
     {
         int dockA = 0;
         int dockB = totalLen;
@@ -1461,6 +1488,21 @@ static void PinChild(HWND h, int x, int y, bool bringToTop)
     g_InInternalMove = false;
 }
 
+// Where Explorer itself would put a child now. The tray grows and shrinks with its icons, so its old left edge is no
+// use once that happened; what stays is that it touches the end of the bar, with the weather button right before it.
+static int HomeLeft(HWND h, const SavedChildInfo& info)
+{
+    RECT root = {}, r = {}, tray = {};
+    if ((h != g_TrayNotifyHwnd && info.group != EG_WEATHER) || !g_TrayNotifyHwnd || !IsWindow(g_TrayNotifyHwnd) ||
+        !::GetWindowRect(g_ShellTrayWnd, &root) || !::GetWindowRect(h, &r) || !::GetWindowRect(g_TrayNotifyHwnd, &tray) ||
+        root.right - root.left < root.bottom - root.top)
+    {
+        return info.origLocalRect.left;
+    }
+    int end = (root.right - root.left) - (tray.right - tray.left);
+    return h == g_TrayNotifyHwnd ? end : end - (r.right - r.left);
+}
+
 static void UnpinAndRestoreChild(HWND h)
 {
     g_PinnedPos.erase(h);
@@ -1470,7 +1512,7 @@ static void UnpinAndRestoreChild(HWND h)
 
     RECT cur = {}, rootRc = {};
     if (!::GetWindowRect(h, &cur) || !::GetWindowRect(g_ShellTrayWnd, &rootRc)) return;
-    int targetX = it->second.origLocalRect.left;
+    int targetX = HomeLeft(h, it->second);
     int targetY = it->second.origLocalRect.top;
     if (abs((cur.left - rootRc.left) - targetX) <= 1 && abs((cur.top - rootRc.top) - targetY) <= 1) return;
 
@@ -1536,6 +1578,7 @@ static int ComputeAndApplyNativeLayout(bool updateRegionAndTelemetry, int* outTa
     int prevIconsSpan = g_CachedIconsSpan;
     int prevIconsCount = g_CachedIconsCount;
     int iconsSpan = 0, iconsCount = 0;
+    g_IconsFirstPos = INT_MIN;
     if (g_TaskListHwnd && IsWindow(g_TaskListHwnd))
     {
         if (MeasureTaskListIconsMsaa(g_TaskListHwnd, g_ShellTrayWnd, horiz, iconsSpan, iconsCount))
@@ -1613,18 +1656,14 @@ static int ComputeAndApplyNativeLayout(bool updateRegionAndTelemetry, int* outTa
         (rightGroupW != g_CachedRightGroupW);
     g_CachedRightGroupW = rightGroupW;
 
-    bool needRegionFromSpanChange =
-        spanOrCountChanged &&
-        (g_Cfg.barShape == MEOMAYBE_SHAPE_ISLANDS ||
-         g_Cfg.barShape == MEOMAYBE_SHAPE_TRIPLE_PILL ||
-         ((g_Cfg.barShape == MEOMAYBE_SHAPE_FLOATING || g_Cfg.barShape == MEOMAYBE_SHAPE_BEVEL) && g_Cfg.autoShrink != 0));
+    // Every shape, also those whose outline stays: the picture keeps clear of the icons by what is reported here.
+    bool needRegionFromSpanChange = spanOrCountChanged;
 
     int totalLen = horiz ? winW : winH;
     int margin = ClampInt(g_Cfg.floatingMargin, 0, 28);
     int innerPad = (std::max)(6, (std::min)(12, g_Cfg.cornerRadius / 2));
 
-    bool isFloatingOrBevel = (g_Cfg.barShape == MEOMAYBE_SHAPE_FLOATING || g_Cfg.barShape == MEOMAYBE_SHAPE_BEVEL);
-    bool narrowedDock = horiz && isFloatingOrBevel &&
+    bool narrowedDock = horiz && IsDockShape() &&
                         (g_Cfg.autoShrink != 0 || g_Cfg.dockWidthPercent < 100 || g_Cfg.floatingMargin > 0);
     int dockLeft = 0;
     int dockRight = totalLen;
@@ -1734,6 +1773,17 @@ static int ComputeAndApplyNativeLayout(bool updateRegionAndTelemetry, int* outTa
     }
     int listLocalRight = listLocalLeft + listNaturalW;
     int safeMaxIconsRight = (std::min)(rightControlsMin - 8, listLocalRight - 4);
+    g_TaskListMaxWidth = 0;
+    if (horiz)
+    {
+        // The dock grows evenly from the middle, but the buttons can never start left of their own window.
+        int widest = narrowedDock ? (std::max)(160, totalLen - margin * 2) : totalLen;
+        int pad = narrowedDock ? innerPad : 0;
+        int gap = (g_Cfg.barShape == MEOMAYBE_SHAPE_TRIPLE_PILL) ? (std::max)(12, g_Cfg.islandGap) : 4;
+        int from = (std::max)((totalLen - widest) / 2 + pad + leftGroupW + gap, listLocalLeft);
+        int to = (totalLen + widest) / 2 - pad - rightGroupW - 8;
+        g_TaskListMaxWidth = (std::max)(48, to - from);
+    }
 
     // 5. Branch A (Win11 unified Start+Search+TaskView+Icons) vs Branch B (Classic left Start)
     int leftGroupLeftOut = 0, leftGroupRightOut = 0;
@@ -1877,6 +1927,15 @@ static int ComputeAndApplyNativeLayout(bool updateRegionAndTelemetry, int* outTa
 
     int prevOffset = g_LastTaskListOffset;
     g_LastTaskListOffset = taskListOffset;
+
+    // The list keeps a few pixels before its first button.
+    g_IconsMisplaced = horiz && iconsCount > 0 && g_IconsFirstPos != INT_MIN &&
+                       abs(g_IconsFirstPos - (rootRc.left + iconsLocalStart)) > 6;
+    if (!g_IconsMisplaced || g_MisplacedTarget != iconsLocalStart)
+    {
+        g_MisplacedTarget = iconsLocalStart;
+        g_MisplacedTries = 0;
+    }
     if (outTaskListLeftOffset) *outTaskListLeftOffset = taskListOffset;
 
     if (updateRegionAndTelemetry || needRegionFromSpanChange)
@@ -1957,7 +2016,8 @@ static int ComputeAndApplyNativeLayout(bool updateRegionAndTelemetry, int* outTa
         }
     }
 
-    if (!updateRegionAndTelemetry && spanOrCountChanged)
+    // A few tries only: should Explorer insist on another place, asking for ever would just burn time.
+    if ((!updateRegionAndTelemetry && spanOrCountChanged) || (g_IconsMisplaced && g_MisplacedTries < 8))
     {
         ArmSpanCheckTimer();
     }
@@ -1995,6 +2055,11 @@ static BOOL WINAPI Hooked_GetClientRect(HWND hWnd, LPRECT lpRect)
         {
             int maxLeft = (std::max)(0, static_cast<int>(lpRect->right - lpRect->left) - 48);
             lpRect->left = ClampInt(offset, 0, maxLeft);
+            // What does not fit is paged by Explorer instead of sliding under the tray.
+            if (g_TaskListMaxWidth > 0 && lpRect->right - lpRect->left > g_TaskListMaxWidth)
+            {
+                lpRect->right = lpRect->left + g_TaskListMaxWidth;
+            }
         }
         else
         {
@@ -2264,6 +2329,28 @@ static LRESULT CALLBACK SubclassTaskSwProc(HWND hWnd, UINT uMsg, WPARAM wParam, 
     return DefSubclassProc(hWnd, uMsg, wParam, lParam);
 }
 
+static bool IsSpacer(IAccessible* acc, const VARIANT& child)
+{
+    VARIANT role;
+    VariantInit(&role);
+    bool spacer = SUCCEEDED(acc->get_accRole(child, &role)) && role.vt == VT_I4 &&
+                  (role.lVal == ROLE_SYSTEM_WHITESPACE || role.lVal == ROLE_SYSTEM_SEPARATOR);
+    VariantClear(&role);
+    return spacer;
+}
+
+// Windows names a button "Chrome pinned" or "Chrome - 2 running windows", in its own language but always with the number.
+static bool SaysRunning(IAccessible* acc, const VARIANT& child)
+{
+    BSTR name = nullptr;
+    if (FAILED(acc->get_accName(child, &name)) || !name) return false;
+    const wchar_t* last = nullptr;
+    for (const wchar_t* p = wcsstr(name, L" - "); p; p = wcsstr(p + 3, L" - ")) last = p + 3;
+    bool running = last && wcspbrk(last, L"0123456789") != nullptr;
+    SysFreeString(name);
+    return running;
+}
+
 static void PaintCustomIndicators(HWND hList)
 {
     if (!g_Enabled || !g_HasValidCfg || g_Cfg.isFullscreen || g_Cfg.indicatorStyle == MEOMAYBE_INDICATOR_DEFAULT)
@@ -2300,9 +2387,14 @@ static void PaintCustomIndicators(HWND hList)
             RECT listClient = {};
             ::GetClientRect(hList, &listClient);
 
+            // Should this Windows word it differently, every app gets its mark rather than none.
+            bool worded = false;
+            for (LONG i = 0; i < obtained && !worded; ++i) worded = children[i].vt == VT_I4 && SaysRunning(pAcc, children[i]);
+
             for (LONG i = 0; i < obtained; ++i)
             {
-                if (children[i].vt != VT_I4) continue;
+                if (children[i].vt != VT_I4 || IsSpacer(pAcc, children[i])) continue;
+                if (worded && !SaysRunning(pAcc, children[i])) continue;
                 VARIANT stateVar;
                 VariantInit(&stateVar);
                 pAcc->get_accState(children[i], &stateVar);
@@ -2575,7 +2667,15 @@ static LRESULT CALLBACK SubclassShellTrayProc(HWND hWnd, UINT uMsg, WPARAM wPara
         {
             int prevOff = g_LastTaskListOffset;
             ComputeAndApplyNativeLayout(false, nullptr);
-            if (g_LastTaskListOffset != prevOff)
+            // A tray that lost an icon leaves its old clock behind on a picture that does not move.
+            static int shownRightGroupW = 0;
+            if (g_CachedRightGroupW != shownRightGroupW)
+            {
+                shownRightGroupW = g_CachedRightGroupW;
+                RedrawWindow(hWnd, nullptr, nullptr, RDW_INVALIDATE | RDW_ALLCHILDREN | RDW_ERASE);
+            }
+            if (g_IconsMisplaced) g_MisplacedTries++;
+            if (g_LastTaskListOffset != prevOff || g_IconsMisplaced)
             {
                 TriggerTaskListRelayout();
                 RedrawWindow(hWnd, nullptr, nullptr, RDW_INVALIDATE | RDW_ALLCHILDREN | RDW_ERASE);
@@ -2940,7 +3040,7 @@ static void DoUnhookAndRestore()
             {
                 SetWindowPos(
                     h, nullptr,
-                    it->second.origLocalRect.left,
+                    HomeLeft(h, it->second),
                     it->second.origLocalRect.top,
                     0, 0,
                     SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE | SWP_NOSENDCHANGING);
@@ -3079,24 +3179,24 @@ static void InitializeOnTaskbarThread(HWND hwndTray, DWORD enginePid)
 
     // Install IAT hooks into explorer.exe (regular + delay-load imports verified by dumpbin)
     HMODULE hExplorer = GetModuleHandleW(nullptr);
-    g_HookSHFillRectClr = SetIatHook(hExplorer, "api-ms-win-shlwapi-winrt-storage-l1-1-1.dll", MAKEINTRESOURCEA(197), Hooked_SHFillRectClr);
+    g_HookSHFillRectClr = SetIatHook(hExplorer, "api-ms-win-shlwapi-winrt-storage-l1-1-1.dll", MAKEINTRESOURCEA(197), reinterpret_cast<void*>(Hooked_SHFillRectClr));
     if (!g_HookSHFillRectClr)
     {
-        g_HookSHFillRectClr = SetIatHook(hExplorer, "shlwapi.dll", MAKEINTRESOURCEA(197), Hooked_SHFillRectClr);
+        g_HookSHFillRectClr = SetIatHook(hExplorer, "shlwapi.dll", MAKEINTRESOURCEA(197), reinterpret_cast<void*>(Hooked_SHFillRectClr));
     }
 
-    g_HookSWCA = SetIatHook(hExplorer, "USER32.dll", "SetWindowCompositionAttribute", Hooked_SetWindowCompositionAttribute);
+    g_HookSWCA = SetIatHook(hExplorer, "USER32.dll", "SetWindowCompositionAttribute", reinterpret_cast<void*>(Hooked_SetWindowCompositionAttribute));
 
-    g_HookGetClientRect = SetIatHook(hExplorer, "ext-ms-win-rtcore-ntuser-window-ext-l1-1-0.dll", "GetClientRect", Hooked_GetClientRect);
+    g_HookGetClientRect = SetIatHook(hExplorer, "ext-ms-win-rtcore-ntuser-window-ext-l1-1-0.dll", "GetClientRect", reinterpret_cast<void*>(Hooked_GetClientRect));
     if (!g_HookGetClientRect)
     {
-        g_HookGetClientRect = SetIatHook(hExplorer, "USER32.dll", "GetClientRect", Hooked_GetClientRect);
+        g_HookGetClientRect = SetIatHook(hExplorer, "USER32.dll", "GetClientRect", reinterpret_cast<void*>(Hooked_GetClientRect));
     }
 
-    g_HookStretchDIBits = SetIatHook(hExplorer, "ext-ms-win-gdi-draw-l1-1-0.dll", "StretchDIBits", Hooked_StretchDIBits);
+    g_HookStretchDIBits = SetIatHook(hExplorer, "ext-ms-win-gdi-draw-l1-1-0.dll", "StretchDIBits", reinterpret_cast<void*>(Hooked_StretchDIBits));
     if (!g_HookStretchDIBits)
     {
-        g_HookStretchDIBits = SetIatHook(hExplorer, "GDI32.dll", "StretchDIBits", Hooked_StretchDIBits);
+        g_HookStretchDIBits = SetIatHook(hExplorer, "GDI32.dll", "StretchDIBits", reinterpret_cast<void*>(Hooked_StretchDIBits));
     }
 
     ScanAndAttachAll(hwndTray);

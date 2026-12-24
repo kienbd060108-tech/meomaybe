@@ -4,7 +4,7 @@ members = ["crates/core", "crates/paint", "crates/win", "crates/lumen", "app", "
 default-members = ["crates/core", "crates/paint", "dev"]
 
 [workspace.package]
-version = "7.1.0"
+version = "7.1.1"
 edition = "2021"
 publish = false
 

@@ -21,11 +21,27 @@ use windows::Win32::UI::Accessibility::*;
 use windows::Win32::UI::WindowsAndMessaging::*;
 
 const SET_BUTTONS: u32 = WM_APP + 1;
+/// Screen x where the buttons really start, and where the last one that fits ends.
+const FIRST_X: u32 = WM_APP + 2;
+const LAST_X: u32 = WM_APP + 3;
 
 // ---------------------------------------------------------------- the stand-in Explorer
 
 thread_local! {
     static BUTTONS: Cell<i32> = const { Cell::new(4) };
+    static LAID: Cell<(i32, i32)> = const { Cell::new((0, i32::MAX)) };
+}
+
+/// Like Explorer, buttons only move when one comes or goes or the theme changes: not whenever somebody asks for the
+/// client rectangle, and not for a new size or a settings broadcast either. Measured on Windows 10 22H2.
+fn lay_out(list: HWND) {
+    let mut c = RECT::default();
+    let _ = unsafe { GetClientRect(list, &mut c) };
+    LAID.set((c.left + 3, c.right));
+}
+
+fn fitting() -> i32 {
+    BUTTONS.get().min((LAID.get().1 - LAID.get().0) / 48)
 }
 
 fn number(v: &VARIANT) -> i32 {
@@ -103,10 +119,10 @@ impl IAccessible_Impl for Buttons_Impl {
         let mut r = RECT::default();
         unsafe {
             GetWindowRect(self.0, &mut r)?;
-            // Explorer draws its buttons from the (hooked) client rectangle.
-            let mut c = RECT::default();
-            GetClientRect(self.0, &mut c)?;
-            *x = r.left + c.left + (number(child) - 1) * 48;
+            if number(child) > fitting() {
+                return Err(E_FAIL.into());
+            }
+            *x = r.left + LAID.get().0 + (number(child) - 1) * 48;
             *y = r.top;
             *w = 48;
             *h = r.bottom - r.top;
@@ -139,6 +155,26 @@ unsafe extern "system" fn fake_proc(h: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -
             }
             SET_BUTTONS => {
                 BUTTONS.set(wp.0 as i32);
+                lay_out(h);
+                return LRESULT(1);
+            }
+            FIRST_X | LAST_X => {
+                let mut r = RECT::default();
+                let _ = GetWindowRect(h, &mut r);
+                return LRESULT((r.left + LAID.get().0 + if msg == LAST_X { fitting() * 48 } else { 0 }) as isize);
+            }
+            WM_THEMECHANGED if class(h) == "MSTaskListWClass" => lay_out(h),
+            WM_PAINT if class(h) == "MSTaskListWClass" => {
+                let mut c = RECT::default();
+                let _ = GetClientRect(h, &mut c);
+            }
+            // The bar follows the pointer, not the rectangle it is offered.
+            WM_MOVING => {
+                let mut p = POINT::default();
+                let _ = GetCursorPos(&mut p);
+                let (w, sh) = (GetSystemMetrics(SM_CXSCREEN), GetSystemMetrics(SM_CYSCREEN));
+                let top = p.y < sh / 2;
+                *(lp.0 as *mut RECT) = if top { RECT { left: 0, top: 0, right: w, bottom: 40 } } else { RECT { left: 0, top: sh - 40, right: w, bottom: sh } };
                 return LRESULT(1);
             }
             // Whole rows of 40 pixels, like Explorer.
@@ -549,6 +585,79 @@ fn an_opened_app_widens_the_bar_at_once() {
     assert!(begin.elapsed() < Duration::from_millis(600), "{:?}", begin.elapsed());
     let r: Vec<i64> = ev["data"]["islands"][0].as_array().unwrap().iter().map(|v| v.as_i64().unwrap()).collect();
     assert_eq!(r[2] - r[0], old as i64 + 3 * 48);
+    g.call("quit", Value::Null);
+}
+
+#[test]
+fn another_edge_without_a_new_explorer() {
+    let s = Stage::new("edge");
+    let before = s.picture();
+    let mut g = s.guard(std::process::id());
+    let mut tb = look();
+    assert_eq!(g.call("taskbar", tb.clone())["ok"]["enabled"], true);
+    let pid = s.pid();
+    for (edge, y) in [("top", 0), ("bottom", win::rect(s.tray()).unwrap().top)] {
+        (tb["edge"], tb["edgeOwn"]) = (json!(edge), json!(true));
+        let begin = Instant::now();
+        let r = g.call("taskbar", tb.clone());
+        println!("{edge} after {:?}", begin.elapsed());
+        assert!(r["ok"]["islands"].as_i64().unwrap() > 0, "{r}");
+        assert_eq!((win::rect(s.tray()).unwrap().top, pid_of(s.tray())), (y, pid));
+        assert!(win::has_module(pid, bridge::DLL_NAME));
+    }
+    tb["edge"] = json!("top");
+    g.call("taskbar", tb);
+    assert_eq!(g.call("quit", Value::Null)["ok"]["restored"], true);
+    s.expect(&before);
+}
+
+#[test]
+fn a_hugging_dock_never_covers_its_icons() {
+    let s = Stage::new("hug");
+    let mut g = s.guard(std::process::id());
+    let mut buttons = 4;
+    for (shape, center_start) in [("floating", true), ("bevel", false), ("islands", true), ("triple-pill", true), ("rounded", true), ("attached-top", true)] {
+        let mut tb = look();
+        (tb["shape"], tb["centerStart"], tb["hug"], tb["smallIcons"]) = (json!(shape), json!(center_start), json!(true), json!(false));
+        let r = g.call("taskbar", tb);
+        assert_eq!(r["ok"]["enabled"], true, "{shape} {r}");
+        let (list, notify) = (s.child("MSTaskListWClass"), s.child("TrayNotifyWnd"));
+        let ask = |m| unsafe { SendMessageW(list, m, None, None) }.0 as i32;
+        let screen = win::rect(s.tray()).unwrap().w();
+        // First with nothing but the new shape: switching the look has to move the icons as well.
+        for (now, tray) in [(0, 0), (1, 160), (9, 240), (9, 420), (3, 200), (40, 300), (5, 240)] {
+            if now > 0 {
+                buttons = now;
+            }
+            unsafe {
+                let r = win::rect(notify).unwrap();
+                if now > 0 {
+                    let _ = SetWindowPos(notify, None, screen - tray, 0, tray, r.h(), SWP_NOZORDER | SWP_NOACTIVATE);
+                    SendMessageW(list, SET_BUTTONS, Some(WPARAM(buttons)), None);
+                }
+                // Hovering and painting ask for the client rectangle too, long before anything is laid out again.
+                let _ = RedrawWindow(Some(list), None, None, RDW_INVALIDATE | RDW_UPDATENOW);
+            }
+            let state = || {
+                let t = telemetry();
+                let (first, last) = (ask(FIRST_X), ask(LAST_X));
+                let (start, right) = (win::rect(s.child("Start")).unwrap(), win::rect(notify).unwrap());
+                let shown = (last - first) / 48;
+                let ok = (first - { t.icons_left }).abs() <= 3 && last - first == { t.icons_right } - { t.icons_left } && first >= { t.left_group_end } && last <= { t.right_group_start } && right.right <= screen
+                    && (shown == buttons as i32 || buttons == 40 && shown >= 8)
+                    && (!["floating", "rounded", "attached-top"].contains(&shape) || first - start.right <= 60 && { t.island_count } == 1 && ({ t.islands }[2] - { t.islands }[0] < screen || buttons == 40));
+                (ok, format!("{shape} {buttons} {tray}: icons {first}..{last}, start {start:?}, tray {right:?}, {t:?}"))
+            };
+            let begin = Instant::now();
+            while !state().0 {
+                assert!(begin.elapsed() < Duration::from_secs(4), "{}", state().1);
+                std::thread::sleep(Duration::from_millis(20));
+            }
+            std::thread::sleep(Duration::from_millis(1300));
+            assert!(state().0, "moved away again: {}", state().1);
+            println!("{} after {:?}", state().1, begin.elapsed());
+        }
+    }
     g.call("quit", Value::Null);
 }
 

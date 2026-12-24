@@ -3,10 +3,11 @@ use super::journal::{Journal, Tray, Win};
 use super::plan::{self, Accent, Bar, Rect};
 use super::{bridge, start, win};
 use crate::shell::{class_name, processes, window_pid};
+use mm_core::model::Edge;
 use std::path::Path;
 use std::time::{Duration, Instant};
 use windows::core::w;
-use windows::Win32::Foundation::{CloseHandle, HWND, LPARAM, RECT, WPARAM};
+use windows::Win32::Foundation::{CloseHandle, HWND, LPARAM, POINT, RECT, WPARAM};
 use windows::Win32::System::Threading::{OpenProcess, TerminateProcess, PROCESS_TERMINATE};
 use windows::Win32::UI::Shell::ShellExecuteW;
 use windows::Win32::UI::WindowsAndMessaging::*;
@@ -42,6 +43,41 @@ pub fn resize(tray: HWND, bar: &Bar, thickness: i32) {
         let _ = SetWindowPos(tray, None, rc.left, rc.top, rc.right - rc.left, rc.bottom - rc.top, SWP_NOZORDER | SWP_NOACTIVATE | SWP_FRAMECHANGED);
     }
     win::send(tray, WM_EXITSIZEMOVE, 0, 0, 600);
+}
+
+/// Moves the bar to another edge the way a user drags it there, so Explorer and every icon stay alive. Explorer goes by
+/// the pointer, which is lent for a moment. The bar must be unlocked and our hook gone. `false`: it did not go.
+pub fn drag_to(tray: HWND, edge: Edge) -> bool {
+    let Some(bar) = win::bar(tray) else { return false };
+    let (m, t) = (bar.monitor, bar.thickness());
+    let (mut rc, to) = match edge {
+        Edge::Left => (RECT { left: m.left, top: m.top, right: m.left + t, bottom: m.bottom }, (m.left + 2, m.top + m.h() / 2)),
+        Edge::Right => (RECT { left: m.right - t, top: m.top, right: m.right, bottom: m.bottom }, (m.right - 3, m.top + m.h() / 2)),
+        Edge::Top => (RECT { left: m.left, top: m.top, right: m.right, bottom: m.top + t }, (m.left + m.w() / 2, m.top + 2)),
+        Edge::Bottom => (RECT { left: m.left, top: m.bottom - t, right: m.right, bottom: m.bottom }, (m.left + m.w() / 2, m.bottom - 3)),
+    };
+    let mut back = POINT::default();
+    unsafe {
+        let _ = GetCursorPos(&mut back);
+        win::send(tray, WM_ENTERSIZEMOVE, 0, 0, 600);
+        let _ = SetCursorPos(to.0, to.1);
+        // The position Explorer asks for may be the one of the last message it took from its queue.
+        win::post(tray, WM_NULL, 0, 0);
+        std::thread::sleep(Duration::from_millis(30));
+        // SAFETY: WM_MOVING is marshalled by the system; `rc` outlives the synchronous call. 9 is what Windows sends for a move.
+        SendMessageTimeoutW(tray, WM_MOVING, WPARAM(9), LPARAM(&raw mut rc as isize), SMTO_ABORTIFHUNG, 600, None);
+        let _ = SetWindowPos(tray, None, rc.left, rc.top, rc.right - rc.left, rc.bottom - rc.top, SWP_NOZORDER | SWP_NOACTIVATE);
+        win::send(tray, WM_EXITSIZEMOVE, 0, 0, 1500);
+        let _ = SetCursorPos(back.x, back.y);
+    }
+    let begin = Instant::now();
+    while begin.elapsed() < Duration::from_millis(500) {
+        if win::bar(tray).is_some_and(|b| b.edge() == edge && b.rect.w().min(b.rect.h()) < 200) {
+            return true;
+        }
+        std::thread::sleep(Duration::from_millis(20));
+    }
+    false
 }
 
 /// Ends the shell process. Winlogon starts it again; when it does not, `start_shell` has to.
@@ -140,6 +176,10 @@ pub fn put_back(j: &Journal, unload: Duration) -> Result<(), String> {
         for s in &j.secondary {
             bar_back(s, j.explorer);
         }
+        // Before the registry: that may lock the bar again.
+        if let Some(e) = j.edge.and_then(plan::edge_of).filter(|e| win::bar(t).is_some_and(|b| b.edge() != *e)) {
+            drag_to(t, e);
+        }
         if let (Some(want), Some(bar)) = (j.thickness, win::bar(t)) {
             if bar.thickness() != want {
                 resize(t, &bar, want);
@@ -154,12 +194,16 @@ pub fn put_back(j: &Journal, unload: Duration) -> Result<(), String> {
     for r in &j.registry {
         if win::dword(&r.key, &r.name) != r.value {
             dirty |= win::set_dword(&r.key, &r.name, r.value);
+            if r.key == win::PERSONALIZE {
+                win::system_theme_changed();
+            }
         }
     }
     if let Some(t) = tray {
         if dirty {
             win::tray_settings_changed(t);
         }
+        // It would not be dragged, so Explorer has to read the edge anew.
         if j.edge.is_some_and(|e| win::bar(t).is_some_and(|b| plan::stuck_edge(b.edge()) != e) && win::set_stuck_edge(e)) {
             end_shell(t);
             let begin = Instant::now();

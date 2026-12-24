@@ -26,7 +26,7 @@ export const LOOK: Look = {
 }
 
 export const PREFS: Prefs = {
-  hotkey: 'Ctrl+Shift+M', editHotkey: 'Ctrl+Alt+E', autostart: false, closeToTray: true,
+  hotkey: 'Ctrl+Shift+M', editHotkey: 'Ctrl+Alt+E', autostart: false,
   hud: { tone: 'auto', background: '', backgroundDim: 0.55 },
   pause: { fullscreen: 'freeze', game: 'keep', battery: 'freeze', locked: 'freeze' },
   playlist: { mode: 'off', minutes: 30, shuffle: true, items: [], dayparts: { morning: '', noon: '', evening: '', night: '' } },
