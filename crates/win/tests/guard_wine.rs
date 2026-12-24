@@ -154,8 +154,14 @@ unsafe extern "system" fn fake_proc(h: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -
                 return LresultFromObject(&IAccessible::IID, wp, &acc);
             }
             SET_BUTTONS => {
+                // Late: the buttons turn up after the last question for the client rectangle.
+                if lp.0 == 1 {
+                    lay_out(h);
+                }
                 BUTTONS.set(wp.0 as i32);
-                lay_out(h);
+                if lp.0 == 0 {
+                    lay_out(h);
+                }
                 return LRESULT(1);
             }
             FIRST_X | LAST_X => {
@@ -169,6 +175,11 @@ unsafe extern "system" fn fake_proc(h: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -
                 let _ = GetClientRect(h, &mut c);
             }
             // The bar follows the pointer, not the rectangle it is offered.
+            // Busy, it stays where it is.
+            WM_MOVING if !GetPropW(h, w!("busy")).is_invalid() => {
+                let _ = GetWindowRect(h, lp.0 as *mut RECT);
+                return LRESULT(1);
+            }
             WM_MOVING => {
                 let mut p = POINT::default();
                 let _ = GetCursorPos(&mut p);
@@ -269,7 +280,7 @@ fn role_guard() {
 #[test]
 #[ignore = "a role started by the other tests"]
 fn role_restore() {
-    std::process::exit(mm_win::guard::restore_all());
+    std::process::exit(mm_win::guard::restore_all(std::env::var_os("MM_UPDATE").is_some()));
 }
 
 #[test]
@@ -588,6 +599,78 @@ fn an_opened_app_widens_the_bar_at_once() {
     g.call("quit", Value::Null);
 }
 
+/// The Start button asks us while our own menu is on, and Windows again as soon as it is off or the guard is gone.
+#[test]
+fn the_start_button_asks_us() {
+    let s = Stage::new("start");
+    let mut g = s.guard(std::process::id());
+    let start = s.child("Start");
+    let click = || unsafe {
+        let _ = PostMessageW(Some(start), WM_LBUTTONDOWN, WPARAM(1), LPARAM(0));
+        let _ = PostMessageW(Some(start), WM_LBUTTONUP, WPARAM(0), LPARAM(0));
+    };
+    assert!(g.call("start", json!({ "on": true }))["err"].is_null());
+    click();
+    let ev = g.until("start", |v| v["ev"] == "start");
+    assert_eq!((&ev["data"]["search"], &ev["data"]["edge"]), (&json!(false), &json!("bottom")));
+    assert_eq!(ev["data"]["button"].as_array().map(Vec::len), Some(4));
+    assert!(g.call("start", json!({ "on": false }))["err"].is_null());
+    g.seen.clear();
+    click();
+    std::thread::sleep(Duration::from_millis(400));
+    while let Ok(v) = g.rx.try_recv() {
+        assert_ne!(v["ev"], "start", "still asked after it was switched off");
+    }
+    g.call("quit", Value::Null);
+}
+
+/// Every kind of light runs on a real screen, hides nothing and goes with the guard.
+#[test]
+fn light_along_the_edges() {
+    let s = Stage::new("aura");
+    let mut g = s.guard(std::process::id());
+    let strips = || unsafe {
+        let (mut n, mut h) = (0, HWND::default());
+        while let Ok(x) = FindWindowExW(None, Some(h).filter(|h| !h.is_invalid()), w!("meomaybe-sprite"), None) {
+            h = x;
+            // Over every app, also when the taskbar itself is not on top.
+            n += i32::from(IsWindowVisible(h).as_bool() && GetWindowLongPtrW(h, GWL_EXSTYLE) as u32 & WS_EX_TOPMOST.0 != 0);
+        }
+        n
+    };
+    for (sides, shape, n) in [("all", "glow", 4), ("top", "flame", 1), ("ends", "line", 2), ("corners", "bolt", 4)] {
+        let r = g.call("aura", json!({ "enabled": true, "sides": sides, "shape": shape, "flow": "run", "colors": ["#ff0000", "#0000ff"] }));
+        assert_eq!(r["ok"]["on"], true, "{r}");
+        std::thread::sleep(Duration::from_millis(1300));
+        assert_eq!(strips(), n, "{sides} {shape}");
+    }
+    assert_eq!(g.call("aura", json!({ "enabled": false }))["ok"]["on"], false);
+    assert_eq!(strips(), 0);
+    g.call("quit", Value::Null);
+}
+
+/// A new Explorer fills its taskbar late, and nothing is painted on a bar that hugs no icons.
+#[test]
+fn icons_that_come_late_are_found() {
+    let s = Stage::new("late");
+    let list = s.child("MSTaskListWClass");
+    let buttons = |n| unsafe { SendMessageW(list, SET_BUTTONS, Some(WPARAM(n)), Some(LPARAM(1))) };
+    buttons(0);
+    let mut g = s.guard(std::process::id());
+    let mut tb = look();
+    (tb["shape"], tb["hug"]) = (json!("bevel"), json!(true));
+    assert_eq!(g.call("taskbar", tb)["ok"]["enabled"], true);
+    std::thread::sleep(Duration::from_millis(1500));
+    assert_eq!({ telemetry().icons_count }, 0);
+    buttons(5);
+    let begin = Instant::now();
+    while { telemetry().icons_count } != 5 {
+        assert!(begin.elapsed() < Duration::from_secs(2), "{:?}", telemetry());
+        std::thread::sleep(Duration::from_millis(20));
+    }
+    g.call("quit", Value::Null);
+}
+
 #[test]
 fn another_edge_without_a_new_explorer() {
     let s = Stage::new("edge");
@@ -734,6 +817,46 @@ fn a_killed_guard_is_cleaned_up_from_the_journal() {
     g.child.0.wait().unwrap();
     let st = role_of(&me(), "role_restore", &s.home, 0).stdout(Stdio::null()).status().unwrap();
     assert_eq!(st.code(), Some(0));
+    s.expect(&before);
+}
+
+/// Ending Explorer to change the edge cost his taskbar its icons for minutes.
+#[test]
+fn a_bar_that_will_not_move_is_asked_again_later() {
+    let s = Stage::new("stubborn");
+    let (pid, bottom) = (s.pid(), win::rect(s.tray()).unwrap().top);
+    unsafe { SetPropW(s.tray(), w!("busy"), Some(windows::Win32::Foundation::HANDLE(1 as _))) }.unwrap();
+    let mut g = s.guard(std::process::id());
+    let mut tb = look();
+    (tb["edge"], tb["edgeOwn"]) = (json!("top"), json!(true));
+    let r = g.call("taskbar", tb);
+    assert!(r["ok"]["islands"].as_i64().unwrap() > 0 && !r["ok"]["limits"].as_array().unwrap().is_empty(), "{r}");
+    assert_eq!((win::rect(s.tray()).unwrap().top, pid_of(s.tray())), (bottom, pid));
+    let _ = unsafe { RemovePropW(s.tray(), w!("busy")) };
+    wait("the bar moved", || win::rect(s.tray()).filter(|r| r.top == 0));
+    assert_eq!(pid_of(s.tray()), pid);
+    g.call("quit", Value::Null);
+}
+
+/// Every move of the bar is a risk for Explorer, so an update leaves it where the next version wants it.
+#[test]
+fn an_update_keeps_the_edge_and_the_memory_of_the_old_one() {
+    let s = Stage::new("update");
+    let before = s.picture();
+    let bottom = win::rect(s.tray()).unwrap().top;
+    let mut tb = look();
+    (tb["edge"], tb["edgeOwn"]) = (json!("top"), json!(true));
+    let mut g = s.guard(std::process::id());
+    assert_eq!(g.call("taskbar", tb.clone())["ok"]["enabled"], true);
+    g.child.0.kill().unwrap();
+    g.child.0.wait().unwrap();
+    let st = role_of(&me(), "role_restore", &s.home, 0).env("MM_UPDATE", "1").stdout(Stdio::null()).status().unwrap();
+    assert_eq!(st.code(), Some(0));
+    assert_ne!(win::rect(s.tray()).unwrap().top, bottom);
+    let mut g = s.guard(std::process::id());
+    assert_ne!(win::rect(s.tray()).unwrap().top, bottom);
+    assert_eq!(g.call("taskbar", tb)["ok"]["enabled"], true);
+    assert_eq!(g.call("quit", Value::Null)["ok"]["restored"], true);
     s.expect(&before);
 }
 

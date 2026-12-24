@@ -1,8 +1,9 @@
 <script lang="ts">
   import { call } from '../../lib/api'
-  import { icon, type DockItem } from '../../extra/dock'
+  import { deeds, icon, type DockItem } from '../../extra/dock'
   import { act } from '../core.svelte'
   import Icon from './Icon.svelte'
+  import Select from './Select.svelte'
   // What stands in a dock: pick from the Start menu or from disk, order, group, remove.
   let { items, onset }: { items: DockItem[]; onset: (v: DockItem[]) => void } = $props()
   let apps = $state.raw<DockItem[] | null>(null), q = $state(''), open = $state(false)
@@ -21,11 +22,11 @@
 
 <ul>
   {#each items as it, i (it.target)}
-    <li><img src={icon(it.target)} alt="" /><span class="cut" title={it.target}>{it.name}</span>
+    <li>{#if deeds[it.target]}<Icon name={deeds[it.target][1]} size={22} />{:else}<img src={icon(it.target)} alt="" />{/if}<span class="cut" title={it.target}>{it.name}</span>
       <input class="field" value={it.group ?? ''} placeholder="Nhóm" aria-label="Nhóm của {it.name}" onchange={e => group(i, e.currentTarget.value)} />
       <button class="ghost" aria-label="Đưa {it.name} lên trước" disabled={!i} onclick={() => move(i, -1)}><Icon name="caret-up" /></button>
       <button class="ghost" aria-label="Đưa {it.name} ra sau" disabled={i === items.length - 1} onclick={() => move(i, 1)}><Icon name="caret-down" /></button>
-      <button class="ghost" aria-label="Mở nơi chứa {it.name}" onclick={() => act('dock_do', { target: it.target, do: it.target.startsWith('shell:') ? 'open' : 'reveal' })}><Icon name="folder-open" /></button>
+      <button class="ghost" aria-label="Mở nơi chứa {it.name}" disabled={!!deeds[it.target]} onclick={() => act('dock_do', { target: it.target, do: it.target.startsWith('shell:') ? 'open' : 'reveal' })}><Icon name="folder-open" /></button>
       <button class="ghost" aria-label="Bỏ {it.name} khỏi dock" onclick={() => onset(plain().filter((_, n) => n !== i))}><Icon name="x" /></button></li>
   {:else}<li class="hint">Dock còn trống. Thêm ứng dụng bạn hay mở.</li>{/each}
 </ul>
@@ -36,6 +37,7 @@
   {#if !items.some(i => i.target === bin.target)}<button class="button" onclick={() => onset([...plain(), bin])}><Icon name="trash" />Thùng rác</button>{/if}
   {#if items.length > 1}<button class="link" onclick={() => onset(plain().sort((a, b) => (a.group ?? '').localeCompare(b.group ?? '', 'vi') || a.name.localeCompare(b.name, 'vi')))}>Xếp theo tên</button>{/if}
 </div>
+<Select label="Thêm nút bấm" options={{ '': 'Phát nhạc, khoá máy…', ...Object.fromEntries(Object.entries(deeds).filter(([t]) => !items.some(i => i.target === t)).map(([t, d]) => [t, d[0]])) }} value="" onset={t => { if (t) onset([...plain(), { name: deeds[t][0], target: t }]) }} />
 {#if open}
   <input class="field" type="search" bind:value={q} placeholder="Tìm ứng dụng" aria-label="Tìm ứng dụng" />
   <div class="apps" role="list">{#each found as a (a.target)}<button role="listitem" onclick={() => onset([...plain(), { name: a.name, target: a.target }])}><img src={icon(a.target)} alt="" loading="lazy" /><span class="cut">{a.name}</span></button>{:else}<p class="hint">{apps ? 'Không thấy ứng dụng nào khớp.' : 'Đang đọc danh sách ứng dụng.'}</p>{/each}</div>

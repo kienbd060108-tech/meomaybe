@@ -72,6 +72,13 @@ import play from '@phosphor-icons/core/regular/play.svg?raw'
 import arrowUp from '@phosphor-icons/core/regular/arrow-up.svg?raw'
 import arrowDown from '@phosphor-icons/core/regular/arrow-down.svg?raw'
 import filmStrip from '@phosphor-icons/core/regular/film-strip.svg?raw'
+import power from '@phosphor-icons/core/regular/power.svg?raw'
+import pushPin from '@phosphor-icons/core/regular/push-pin.svg?raw'
+import pushPinSlash from '@phosphor-icons/core/regular/push-pin-slash.svg?raw'
+import signOut from '@phosphor-icons/core/regular/sign-out.svg?raw'
+import calculator from '@phosphor-icons/core/regular/calculator.svg?raw'
+import file from '@phosphor-icons/core/regular/file.svg?raw'
+import sparkle from '@phosphor-icons/core/regular/sparkle.svg?raw'
 import heartFill from '@phosphor-icons/core/fill/heart-fill.svg?raw'
 import windowsLogoFill from '@phosphor-icons/core/fill/windows-logo-fill.svg?raw'
 import folderFill from '@phosphor-icons/core/fill/folder-fill.svg?raw'
@@ -156,6 +163,13 @@ export const icons = {
   'arrow-up': arrowUp,
   'arrow-down': arrowDown,
   'film-strip': filmStrip,
+  'power': power,
+  'push-pin': pushPin,
+  'push-pin-slash': pushPinSlash,
+  'sign-out': signOut,
+  'calculator': calculator,
+  'file': file,
+  'sparkle': sparkle,
   'heart-fill': heartFill,
   'windows-logo-fill': windowsLogoFill,
   'folder-fill': folderFill,

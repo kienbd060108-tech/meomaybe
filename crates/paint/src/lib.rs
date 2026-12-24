@@ -18,6 +18,7 @@
 //! * Eyes: `pos_x` is the place along the bar, `zoom` the size. On a wide bar with centred icons, 0 to 0.5 runs over
 //!   the free space left of them and the rest over the space on the right.
 //! * The visualizer is a wave under flowing rims (glow, gradient, brush, filigree) and separate bars otherwise.
+mod aura;
 mod canvas;
 mod chibi;
 mod color;
@@ -29,6 +30,7 @@ mod rim;
 mod shape;
 mod skin;
 mod trail;
+pub use aura::{motifs, AuraFx, Motif};
 pub use chibi::{Chibis, Pose, Sprite};
 pub use eyes::{Blink, IDS as EYES};
 pub use ornament::IDS as ORNAMENTS;

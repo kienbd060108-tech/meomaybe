@@ -166,12 +166,16 @@ impl Fade {
 // ---------------------------------------------------------------- windows
 
 /// What a person would call an open window.
-fn app_window(h: HWND) -> bool {
+pub(crate) fn app_window(h: HWND) -> bool {
     unsafe {
         if !IsWindowVisible(h).as_bool() || GetAncestor(h, GA_ROOT) != h || window_pid(h) == std::process::id() {
             return false;
         }
         let ex = GetWindowLongPtrW(h, GWL_EXSTYLE) as u32;
+        // Overlays the mouse passes through (recorders, game counters) lie over everything all day and are no app.
+        if ex & WS_EX_TRANSPARENT.0 != 0 {
+            return false;
+        }
         let app = ex & WS_EX_APPWINDOW.0 != 0;
         let owned = GetWindow(h, GW_OWNER).is_ok_and(|o| !o.is_invalid());
         if !app && (ex & WS_EX_TOOLWINDOW.0 != 0 || owned) {

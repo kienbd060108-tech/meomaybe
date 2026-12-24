@@ -44,6 +44,10 @@ choice! {
     Tone { Auto, Dark, Light }
     Pause { Freeze, Keep }
     PlaylistMode { Off, Interval, Daypart }
+    AuraShape { Glow, Line, Flame, Wave, Bolt, Ribbon, Brush, Dots, Scan, Smoke, Frost, Drip, Pixel, Bars, Petals, Thorn }
+    AuraFlow { Still, Breathe, Run, Chase, Shimmer, Swap, Pulse, Sound }
+    AuraSides { All, Ends, Sides, Corners, Bottom, Top }
+    StartLayout { List, Grid, Split, Search, Poster }
 }
 
 model! {
@@ -55,6 +59,8 @@ model! {
         trail: Trail = Trail::default(),
         glass: Glass = Glass::default(),
         palette: Palette = Palette::default(),
+        aura: Aura = Aura::default(),
+        start: Start = Start::default(),
     }
 
     Wallpaper {
@@ -160,6 +166,41 @@ model! {
     Chibi { enabled: bool = false, cast: Vec<String> = Vec::new(), size: f32 = 64.0, speed: f32 = 1.0 }
     Trail { kind: String = String::new(), scope: Scope = Scope::Desktop, amount: f32 = 0.5, color: String = String::new() }
     Glass { enabled: bool = false, focus: f32 = 0.94, idle: f32 = 0.82 }
+
+    /// Light, fire, ink… along the edges of the screen, under the pointer and over the windows.
+    Aura {
+        enabled: bool = false,
+        /// The entry of `data/aura/aura.json` it came from; only the picker cares.
+        preset: String = String::new(),
+        shape: AuraShape = AuraShape::Glow,
+        flow: AuraFlow = AuraFlow::Breathe,
+        sides: AuraSides = AuraSides::All,
+        /// One to six, they run into each other along the edge.
+        colors: Vec<String> = vec!["#ff8a5c".into(), "#ffc27a".into()],
+        width: f32 = 64.0, strength: f32 = 0.8, speed: f32 = 0.6,
+        /// Little pictures of `data/aura/motifs.json` that live in it.
+        motif: String = String::new(), motif_amount: f32 = 0.5,
+        /// `desktop` keeps it behind the windows.
+        scope: Scope = Scope::Everywhere,
+    }
+
+    /// Our own Start menu with search, in place of the one of Windows 10.
+    Start {
+        enabled: bool = false,
+        layout: StartLayout = StartLayout::List,
+        /// Material, rim, corners and ornament are those of the taskbar.
+        match_bar: bool = true,
+        material: Material = Material::default(),
+        rim: Rim = Rim::default(),
+        ornament: Ornament = Ornament::default(),
+        radius: f32 = 16.0,
+        /// Library id of a picture behind it, as for the wallpaper; `wall` is the wallpaper itself.
+        image: String = String::new(), image_dim: f32 = 0.45, image_blur: f32 = 0.0,
+        /// What moves inside: a key of the overlays (`petals`, `snow`…) or empty.
+        effect: String = String::new(), effect_amount: f32 = 0.4,
+        font: String = String::new(),
+        scale: f32 = 1.0,
+    }
 
     Palette {
         mode: PaletteMode = PaletteMode::Wallpaper,

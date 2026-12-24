@@ -90,6 +90,7 @@ pub fn attach(hwnd: isize, rect: [i32; 4]) -> Result<(), String> {
     if !alive(h) {
         return Err("Cửa sổ hình nền không còn nữa.".into());
     }
+    let _turn = shell::Turn::take();
     let host = find_host()?;
     let (style, ex_style) = match known(hwnd) {
         Some(a) => (a.style, a.ex_style),
@@ -133,6 +134,7 @@ pub fn attach(hwnd: isize, rect: [i32; 4]) -> Result<(), String> {
 pub fn detach(hwnd: isize) {
     let Some(a) = ATTACHED.lock().as_mut().and_then(|m| m.remove(&hwnd)) else { return };
     let h = handle(hwnd);
+    let _turn = shell::Turn::take();
     if alive(h) {
         unsafe {
             let _ = ShowWindow(h, SW_HIDE);

@@ -1,6 +1,7 @@
 //! The product's logic. Everything a UI can do goes through [`App::call`].
 mod app;
 mod feeds;
+pub mod find;
 mod library;
 pub mod lrc;
 pub mod lunar;

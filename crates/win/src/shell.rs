@@ -9,8 +9,8 @@ use std::sync::mpsc::{self, Sender};
 use std::sync::Arc;
 use std::thread::JoinHandle;
 use std::time::Duration;
-use windows::core::{BOOL, HSTRING, PCWSTR, PWSTR};
-use windows::Win32::Foundation::{HWND, LPARAM, RECT};
+use windows::core::{w, BOOL, HSTRING, PCWSTR, PWSTR};
+use windows::Win32::Foundation::{CloseHandle, HANDLE, HWND, LPARAM, RECT};
 use windows::Win32::Graphics::Dwm::{DwmGetWindowAttribute, DWMWA_CLOAKED};
 use windows::Win32::Graphics::Gdi::{
     EnumDisplayMonitors, GetMonitorInfoW, MonitorFromWindow, HDC, HMONITOR, MONITORINFO, MONITORINFOEXW,
@@ -21,6 +21,7 @@ use windows::Win32::System::Registry::*;
 use windows::Win32::System::RemoteDesktop::{
     WTSFreeMemory, WTSQuerySessionInformationW, WTSSessionInfoEx, WTSINFOEXW, WTS_CURRENT_SESSION,
 };
+use windows::Win32::System::Threading::{CreateMutexW, ReleaseMutex, WaitForSingleObject};
 use windows::Win32::System::SystemInformation::{GetNativeSystemInfo, OSVERSIONINFOW, SYSTEM_INFO};
 use windows::Win32::UI::HiDpi::{GetDpiForMonitor, MDT_EFFECTIVE_DPI};
 use windows::Win32::UI::Shell::{SHQueryUserNotificationState, ShellExecuteW, QUNS_RUNNING_D3D_FULL_SCREEN};
@@ -122,6 +123,34 @@ pub(crate) fn is_cloaked(hwnd: HWND) -> bool {
     let mut v = 0u32;
     let r = unsafe { DwmGetWindowAttribute(hwnd, DWMWA_CLOAKED, (&raw mut v).cast(), 4) };
     r.is_ok() && v != 0
+}
+
+/// One of our processes at a time changes Explorer's furniture: twice Explorer ended inside its desktop code (SHELL32) when its
+/// bar was dragged to another edge while the wallpaper's window was being put behind the icons.
+pub(crate) struct Turn(Option<HANDLE>);
+
+impl Turn {
+    pub(crate) fn take() -> Turn {
+        let h = unsafe { CreateMutexW(None, false, w!("Local\\meomaybe-explorer")) }.ok();
+        if let Some(h) = h {
+            // Late is better than never: a hung process must not keep the desktop.
+            let _ = unsafe { WaitForSingleObject(h, 4000) };
+        }
+        Turn(h)
+    }
+}
+
+impl Drop for Turn {
+    fn drop(&mut self) {
+        if let Some(h) = self.0 {
+            // Explorer lays the desktop out anew after the last message has returned.
+            std::thread::sleep(std::time::Duration::from_millis(300));
+            unsafe {
+                let _ = ReleaseMutex(h);
+                let _ = CloseHandle(h);
+            }
+        }
+    }
 }
 
 pub(crate) fn top_windows() -> Vec<HWND> {
@@ -442,6 +471,25 @@ fn restart_explorer() -> Result<(), String> {
         }
     });
     Ok(())
+}
+
+/// A page of Windows Settings or a web address; the callers build it, never a person's raw text.
+pub fn open_uri(uri: &str) -> Result<(), String> {
+    if uri.starts_with("ms-settings:") || uri.starts_with("https://") { shell_open(uri, "") } else { Err("Không mở được địa chỉ này.".into()) }
+}
+
+/// What the Start menu's power button offers.
+pub fn power(what: &str) -> Result<(), String> {
+    let (exe, args): (&str, &[&str]) = match what {
+        "lock" => ("rundll32.exe", &["user32.dll,LockWorkStation"]),
+        "sleep" => ("rundll32.exe", &["powrprof.dll,SetSuspendState", "0,1,0"]),
+        "signout" => ("shutdown.exe", &["/l"]),
+        "restart" => ("shutdown.exe", &["/r", "/t", "0"]),
+        "off" => ("shutdown.exe", &["/s", "/t", "0"]),
+        _ => return Err("Không có lệnh nguồn này.".into()),
+    };
+    use std::os::windows::process::CommandExt;
+    std::process::Command::new(exe).args(args).creation_flags(0x0800_0000).spawn().map(|_| ()).map_err(|_| "Windows không làm được việc này.".into())
 }
 
 pub fn open_tool(id: &str) -> Result<(), String> {

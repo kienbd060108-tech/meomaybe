@@ -4,7 +4,7 @@ import json, os, sys, time, urllib.request
 from playwright.sync_api import sync_playwright, expect
 URL = os.environ.get('HUD_URL', 'http://127.0.0.1:5711/hud.html')
 BASE = URL.rsplit('/', 1)[0]
-SECTIONS = ['Bộ cảnh', 'Hình nền', 'Widget', 'Taskbar', 'Kính app', 'Windhawk']
+SECTIONS = ['Bộ cảnh', 'Hình nền', 'Widget', 'Taskbar', 'Window', 'Kính app', 'Windhawk']
 # Refusals the dev server is meant to give: tests that cause one say so.
 errors, allow = [], [False]
 

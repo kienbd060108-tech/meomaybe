@@ -17,4 +17,4 @@ pub mod win;
 #[cfg(windows)]
 pub use host::{Emit, Host, Strip};
 #[cfg(windows)]
-pub use restore::restore_file;
+pub use restore::{only_edge, restore_file, restore_for_update};

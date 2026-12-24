@@ -1,0 +1,4 @@
+design/** linguist-documentation
+ui/src/canh/net-*.js linguist-generated
+ui/src/canh/scenes.js linguist-generated
+ui/src/canh/draw.js linguist-generated

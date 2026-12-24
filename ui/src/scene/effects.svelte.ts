@@ -1,4 +1,4 @@
-// Fourteen quiet effects any widget can wear. Ambient ones are CSS (see effects.css); the reveal ones play
+// Fifteen quiet effects any widget can wear. Ambient ones are CSS (see effects.css); the reveal ones play
 // once when the widget appears and again on just the piece of text that changed.
 import type { Attachment } from 'svelte/attachments'
 import { audio, feed } from '../lib/data.svelte'
@@ -6,7 +6,7 @@ import './effects.css'
 
 export const EFFECTS: Record<string, string> = {
   '': 'Không', sheen: 'Ánh lướt', decrypt: 'Giải mã', 'blur-reveal': 'Hiện từ sương', 'gradient-flow': 'Dòng màu', spotlight: 'Đèn rọi', glitch: 'Nhiễu nhẹ', scanline: 'Dòng quét',
-  ember: 'Tàn lửa', 'audio-pulse': 'Nhịp nhạc', breathe: 'Hơi thở', 'ink-bleed': 'Loang mực', flicker: 'Đèn chập chờn', 'type-on': 'Gõ chữ', float: 'Trôi nhẹ',
+  ember: 'Tàn lửa', 'audio-pulse': 'Nhịp nhạc', breathe: 'Hơi thở', 'ink-bleed': 'Loang mực', flicker: 'Đèn chập chờn', 'type-on': 'Gõ chữ', float: 'Trôi nhẹ', mono: 'Đơn sắc',
 }
 
 const leaves = (root: Node) => {

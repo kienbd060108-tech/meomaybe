@@ -10,6 +10,7 @@
   import Cast from './Cast.svelte'
   import MiniBar from './MiniBar.svelte'
   import MiniWindow from './MiniWindow.svelte'
+  import StartView from './StartView.svelte'
   import Trail from './Trail.svelte'
 
   const snap = $derived(app.snap!)
@@ -21,7 +22,7 @@
 
   /* The camera moves in on the bar while the bar is the subject; drag to look along it. */
   const barWork = $derived(ui.section === 'taskbar' || ui.section === 'windhawk')
-  const near = $derived(ui.close ?? barWork)
+  const near = $derived(ui.close ?? (barWork && ui.row !== 'aura'))
   const zoom = $derived(near ? 2 : 1)
   let pan = $state(0.5), drag: { x: number; y: number; pan: number } | null = null, moved = false
   const rest = $derived(bar.align === 'left' ? 0.18 : bar.align === 'right' ? 0.82 : 0.5)
@@ -72,7 +73,7 @@
       : ui.section === 'wallpaper' ? wall ? `${wall.name}, ${low(wall.styleLabel || styleName(wall.style))}` : 'Đang để nguyên hình nền của Windows'
       : ui.section === 'glass' ? 'Cửa sổ mẫu để xem độ trong, không phải cửa sổ thật'
       : barWork ? near ? 'Kéo ngang trên hình để xem dọc theo thanh' : 'Bấm vào thứ gì trên màn hình để chỉnh thứ đó'
-      : 'Bấm vào thứ gì trên màn hình để chỉnh thứ đó')
+      : ui.section === 'window' ? 'Bấm phím Windows để mở menu thật' : 'Bấm vào thứ gì trên màn hình để chỉnh thứ đó')
   const bg = $derived(snap.prefs.hud.background)
   const paper = $derived(bg ? bg.startsWith('file:') || !bg.includes(':') ? bg.replace('file:', '') : item(bg)?.src ?? '' : '')
 </script>
@@ -95,6 +96,8 @@
             {/if}
             <MiniBar bar={bar.enabled ? bar : plain} {now} />
             <button class="hit" style={zone} aria-label="Taskbar" onclick={click(() => { if (ui.section !== 'windhawk') go('taskbar') })}></button>
+            {#if look.aura.enabled && look.aura.preset && !near}<img class="aura" src={asset(`/data/aura/thumbs/${look.aura.preset}.webp`)} alt="" />{/if}
+            {#if ui.section === 'window' && look.start.enabled}<div class="start"><StartView {look} wall={wall?.thumb ?? ''} /></div>{/if}
             {#if look.trail.kind && ui.section !== 'glass'}
               <button class="hit trail" aria-label="Vệt chuột" onclick={click(() => jump('taskbar', 'trail'))}><Trail kind={look.trail.kind} amount={look.trail.amount} color={look.trail.color} /></button>
             {/if}
@@ -124,6 +127,8 @@
   .hit:hover { background: rgb(255 255 255 / .05) }
   .hit:focus-visible { outline-width: 5px; outline-offset: -5px }
   .near .hit { cursor: inherit }
+  .aura { position: absolute; inset: 0; width: 100%; height: 100% }
+  .start { position: absolute; left: 0; right: 0; top: 0; bottom: 56px; display: grid; justify-items: center; align-items: end }
   .trail { left: 1290px; top: 560px; width: 190px; height: 90px }
   .caption { position: relative; width: 100%; display: flex; align-items: center; gap: 8px; color: var(--ink2); min-height: 40px; flex: none }
   .paper ~ .caption { padding: 0 10px; background: var(--s1) }

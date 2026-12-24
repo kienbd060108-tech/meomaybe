@@ -15,7 +15,7 @@
   let q = $state(''), at = $state(0), found = $state.raw<Item[]>([])
   let input: HTMLInputElement, listEl: HTMLElement
   const last = document.activeElement as HTMLElement | null
-  const sections = { themes: 'Bộ cảnh', wallpaper: 'Hình nền', widgets: 'Widget', taskbar: 'Taskbar', glass: 'Kính app', windhawk: 'Windhawk', machine: 'Máy và cài đặt' }
+  const sections = { themes: 'Bộ cảnh', wallpaper: 'Hình nền', widgets: 'Widget', window: 'Window', taskbar: 'Taskbar', glass: 'Kính app', windhawk: 'Windhawk', machine: 'Máy và cài đặt' }
 
   const all: Hit[] = $derived([
     ...rows.map(([s, r, name, more]) => ({ group: 'Chỉnh', name, note: r ? sections[s] : '', words: fold(`${name} ${more} ${sections[s]}`), run: () => r ? jump(s, r) : go(s) })),

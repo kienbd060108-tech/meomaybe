@@ -52,6 +52,8 @@ struct Due {
     start: Option<(Instant, HWND, u8)>,
     recover: Option<(Instant, u32)>,
     drag: Option<Instant>,
+    /// Ask once more for another edge.
+    edge: Option<Instant>,
     beat: Option<Instant>,
 }
 
@@ -93,6 +95,7 @@ pub struct Host {
     live: bool,
     drag: Option<f32>,
     edge_asked: Option<Edge>,
+    edge_tries: usize,
     panel: Option<Rect>,
     due: Due,
 }
@@ -128,6 +131,7 @@ impl Host {
             live: false,
             drag: None,
             edge_asked: None,
+            edge_tries: 0,
             panel: None,
             due: Due::default(),
         }
@@ -155,7 +159,7 @@ impl Host {
 
     pub fn next_due(&self) -> Option<Instant> {
         let d = &self.due;
-        [d.frame, d.refresh, d.start.map(|s| s.0), d.recover.map(|r| r.0), d.drag, d.beat].into_iter().flatten().min()
+        [d.frame, d.refresh, d.start.map(|s| s.0), d.recover.map(|r| r.0), d.drag, d.edge, d.beat].into_iter().flatten().min()
     }
 
     // ------------------------------------------------------------ apply and restore
@@ -205,11 +209,11 @@ impl Host {
         let mut notes = plan::limits(&self.tb, &bar, self.tb.monitors == Monitors::All && !win::secondary_trays().is_empty());
         let wanted = plan::wanted_edge(&self.tb, &bar, self.journal.as_ref().and_then(|j| j.edge));
         if bar.edge() == wanted {
-            self.edge_asked = None;
+            (self.edge_asked, self.edge_tries, self.due.edge) = (None, 0, None);
         } else if self.edge_asked != Some(wanted) {
             return self.move_edge(tray, &bar, wanted);
         } else {
-            notes.push("Windows không cho chuyển taskbar sang cạnh này. Có thể một phần mềm khác đang khoá vị trí taskbar.");
+            notes.push("Windows chưa cho chuyển taskbar sang cạnh này. meomaybe sẽ tự thử lại; nếu vẫn không được thì có phần mềm khác đang khoá vị trí taskbar.");
         }
 
         if !self.set_rows(tray, &bar)? {
@@ -243,7 +247,8 @@ impl Host {
         self.shown.clear();
         let Some(j) = self.journal.take() else {
             self.bridge = None;
-            return Ok(());
+            // Updated while the bar stood on another edge, and now it is not wanted.
+            return restore::only_edge(&self.path).map_or(Ok(()), |_| restore::restore_file(&self.path).map(|_| ()));
         };
         let r = restore::put_back(&j, ms(1500));
         // Only now: the hook reads this memory until it is gone.
@@ -255,7 +260,7 @@ impl Host {
     }
 
     fn note(&mut self, f: impl FnOnce(&mut Journal)) -> Result<(), String> {
-        let mut j = self.journal.clone().unwrap_or_default();
+        let mut j = self.journal.clone().or_else(|| restore::only_edge(&self.path)).unwrap_or_default();
         f(&mut j);
         if self.journal.as_ref() != Some(&j) {
             j.save(&self.path)?;
@@ -276,8 +281,8 @@ impl Host {
         })
     }
 
-    /// Drags the bar over, which leaves Explorer and its icons alone. Only when that fails the edge goes into the registry
-    /// and the shell is ended: a new Explorer needs half a minute to show its icons again.
+    /// Drags the bar over, which leaves Explorer and its icons alone. Never by ending Explorer: a new one can need minutes to
+    /// show its icons again, and a bar on the other edge for a while is the smaller harm.
     fn move_edge(&mut self, tray: HWND, bar: &Bar, wanted: Edge) -> Result<Value, String> {
         let old = plan::stuck_edge(bar.edge());
         let lock = win::dword(win::ADVANCED, "TaskbarSizeMove");
@@ -303,12 +308,12 @@ impl Host {
             self.islands.clear();
             return self.put_on();
         }
-        if !win::set_stuck_edge(plan::stuck_edge(wanted)) {
-            return Err("Không đổi được cạnh taskbar vì Windows chưa lưu vị trí taskbar nào.".into());
+        // The look goes on the edge it has. Later Explorer is less busy, or the mouse is still.
+        if let Some(wait) = [4, 20, 90].get(self.edge_tries) {
+            self.edge_tries += 1;
+            self.due.edge = Some(Instant::now() + Duration::from_secs(*wait));
         }
-        restore::end_shell(tray);
-        self.due.recover = Some((Instant::now() + ms(600), 0));
-        Ok(json!({ "enabled": true, "pending": "explorer" }))
+        self.put_on()
     }
 
     /// Only a change of the number of rows is a change to Windows 10.
@@ -683,6 +688,10 @@ impl Host {
         if past(self.due.recover.map(|r| r.0)) {
             self.recover();
         }
+        if past(self.due.edge) {
+            (self.due.edge, self.edge_asked) = (None, None);
+            let _ = self.put_on();
+        }
         if past(self.due.refresh) {
             self.refresh(self.due.force);
         }
@@ -808,5 +817,5 @@ fn icon_span(list: HWND) -> Option<i32> {
             (lo, hi) = (lo.min(x), hi.max(x + w));
         }
     }
-    (hi > lo).then_some(hi - lo)
+    (hi > lo).then(|| hi - lo)
 }

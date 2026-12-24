@@ -14,3 +14,7 @@ rm -r "$tmp"
 sha=$(sha256sum meomaybe-hook.dll | cut -d' ' -f1)
 sed -i "s/DLL_SHA256: &str = \"[0-9a-f]*\"/DLL_SHA256: \&str = \"$sha\"/" ../crates/win/src/taskbar/protocol.rs
 echo "$sha"
+# The Start key's own little DLL, in Rust.
+cd ..
+cargo build -q --release -p mm-startkey --target x86_64-pc-windows-gnu
+cp "${CARGO_TARGET_DIR:-target}/x86_64-pc-windows-gnu/release/mm_startkey.dll" hook/meomaybe-start.dll

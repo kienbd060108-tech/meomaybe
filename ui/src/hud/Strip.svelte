@@ -9,6 +9,10 @@
   import Paper from './parts/Paper.svelte'
   import { families, type Family } from './families'
   import { kindName } from './kinds.svelte'
+  import { applyAura, auras, type Preset } from './auras.svelte'
+  import AuraPrint from './parts/AuraPrint.svelte'
+  import StartPrint from './parts/StartPrint.svelte'
+  import { starts, applyStart, startOf, type StartKind } from './starts.svelte'
   import { tools } from './index'
   import type { IconName } from './parts/icons'
   import BarPrint from './parts/BarPrint.svelte'
@@ -59,15 +63,17 @@
   const one = $derived(ui.widget ? look.widgets.layers.find(l => l.id === ui.widget) : undefined)
   const title = $derived({
     themes: 'Các bộ cảnh', wallpaper: nearStyle ? `Cùng phong cách ${low(wall?.styleLabel || styleName(nearStyle))}` : 'Hình trong kho', widgets: one ? `Kiểu cho ${kindName(one.kind).toLowerCase()}` : 'Kiểu cho cả bộ widget',
-    taskbar: 'Kiểu taskbar', glass: 'Cửa sổ đang mở', windhawk: 'Kiểu của cộng đồng', machine: 'Mở nhanh công cụ Windows',
+    taskbar: ui.row === 'aura' ? 'Kiểu viền sáng' : 'Kiểu taskbar', window: 'Kiểu menu Start', glass: 'Cửa sổ đang mở', windhawk: 'Kiểu của cộng đồng', machine: 'Mở nhanh công cụ Windows',
   }[ui.section])
-  const more = $derived(({ themes: ['themes', `Mở kho ${store.themes.length || ''} bộ`], wallpaper: ['library', 'Mở kho hình'], taskbar: ['bars', 'Xem cả bảng'], windhawk: ['windhawk', 'Xem cả bảng'] } as Partial<Record<typeof ui.section, [SheetKind, string]>>)[ui.section])
+  const more = $derived(ui.section === 'taskbar' && ui.row === 'aura' ? ['auras', `Xem cả ${auras.list.length} kiểu`] as [SheetKind, string] : ({ themes: ['themes', `Mở kho ${store.themes.length || ''} bộ`], wallpaper: ['library', 'Mở kho hình'], taskbar: ['bars', 'Xem cả bảng'], windhawk: ['windhawk', 'Xem cả bảng'] } as Partial<Record<typeof ui.section, [SheetKind, string]>>)[ui.section])
   const face = $derived(one?.face ?? (new Set(look.widgets.layers.map(l => l.face)).size === 1 ? look.widgets.layers[0].face : ''))
 </script>
 
 {#snippet set(t: Theme)}<ThemePrint theme={t} />{/snippet}
 {#snippet photo(i: Item)}<img src={asset(i.thumb)} alt="" loading="lazy" decoding="async" />{/snippet}
 {#snippet bar(b: Bar)}<BarPrint bar={dress(b, look.taskbar)} thumb={wall?.thumb} />{/snippet}
+{#snippet aura(a: Preset)}<AuraPrint preset={a} thumb={wall?.thumb} />{/snippet}
+{#snippet startMenu(s: StartKind)}<StartPrint kind={s} {look} thumb={wall?.thumb ?? ''} />{/snippet}
 {#snippet hawk(t: Wind)}<BarPrint bar={t.bar} thumb={wall?.thumb} />{/snippet}
 {#snippet specimen(f: Family)}
   <Paper family={f} kind={one?.kind ?? 'clock'} />
@@ -97,6 +103,10 @@
         ontry={t => tryOn(t?.id ?? null, t?.name, l => ({ ...l, wallpaper: { ...l.wallpaper, item: t!.id } }))} />
     {:else if ui.section === 'widgets'}
       <Prints label={title} count={families.length} get={i => families[i]} pic={specimen} current={face} onpick={f => applyFace(f.id)} ontry={f => tryOn(f?.id ?? null, f?.name, l => withFace(l, f!.id, ui.widget))} />
+    {:else if ui.section === 'taskbar' && ui.row === 'aura'}
+      <Prints label={title} count={auras.list.length} get={i => auras.list[i]} pic={aura} current={look.aura.enabled ? look.aura.preset : ''} onpick={applyAura} ontry={a => tryOn(a?.id ?? null, a?.name, l => ({ ...l, aura: { ...l.aura, ...a!.aura, enabled: true } }))} />
+    {:else if ui.section === 'window'}
+      <Prints label={title} count={starts.list.length} get={i => starts.list[i]} pic={startMenu} current={startOf(look.start)} onpick={applyStart} ontry={s => tryOn(s?.id ?? null, s?.name, l => ({ ...l, start: { ...s!.start, enabled: true } }))} />
     {:else if ui.section === 'taskbar'}
       <Prints label={title} count={bars.length} get={i => bars[i]} pic={bar} current={styleOf(look.taskbar)} onpick={applyBar} ontry={b => tryOn(b?.id ?? null, b?.name, l => ({ ...l, taskbar: dress(b!, l.taskbar) }))} />
     {:else if ui.section === 'glass'}

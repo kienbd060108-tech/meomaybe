@@ -11,6 +11,8 @@
   import { kindList, type Kind } from '../kinds.svelte'
   import { addWidget, applyBar, applyWind, wind, type Wind } from '../acts.svelte'
   import { kinds, styleName } from '../words'
+  import { applyAura, auras, type Preset } from '../auras.svelte'
+  import AuraPrint from './AuraPrint.svelte'
   import BarPrint from './BarPrint.svelte'
   import Paper from './Paper.svelte'
   import Icon from './Icon.svelte'
@@ -99,19 +101,21 @@
   const themes = $derived(store.themes.filter(t => (!group || t.collection === group) && words(`${t.name} ${t.note} ${t.collection}`)))
   const barList = $derived(bars.filter(b => words(`${b.name} ${b.note}`)))
   const kindsNow = $derived(kindList().filter(x => (!group || x.group === group) && words(`${x.name} ${x.group}`)))
+  const auraList = $derived(auras.list.filter(a => (!group || a.group === group) && words(`${a.name} ${a.group}`)))
   const winds = $derived(wind.themes.filter(t => (!group || t.group === group) && words(`${t.name} ${t.author} ${t.group}`)))
-  const groups = $derived(sheet.kind === 'themes' ? [...new Set(store.themes.map(t => t.collection))] : sheet.kind === 'kinds' ? [...new Set(kindList().map(x => x.group))] : sheet.kind === 'windhawk' ? wind.groups : [])
+  const groups = $derived(sheet.kind === 'themes' ? [...new Set(store.themes.map(t => t.collection))] : sheet.kind === 'kinds' ? [...new Set(kindList().map(x => x.group))] : sheet.kind === 'windhawk' ? wind.groups : sheet.kind === 'auras' ? [...new Set(auras.list.map(a => a.group))] : [])
   const face = $derived(familyOf(snap.look.widgets.layers.at(-1)?.face ?? '') ?? families[0])
 
-  const title = $derived(sheet.pick?.title ?? { themes: 'Tất cả bộ cảnh', library: 'Kho hình nền', kinds: 'Thêm widget', bars: 'Kiểu taskbar', windhawk: 'Kiểu Windhawk' }[sheet.kind])
-  const count = $derived({ themes: themes.length, library: total, kinds: kindsNow.length, bars: barList.length, windhawk: winds.length }[sheet.kind])
-  const unit = $derived({ themes: 'bộ', library: 'hình', kinds: 'loại', bars: 'kiểu', windhawk: 'kiểu' }[sheet.kind])
+  const title = $derived(sheet.pick?.title ?? { themes: 'Tất cả bộ cảnh', library: 'Kho hình nền', kinds: 'Thêm widget', bars: 'Kiểu taskbar', auras: 'Viền sáng quanh màn hình', windhawk: 'Kiểu Windhawk' }[sheet.kind])
+  const count = $derived({ themes: themes.length, library: total, kinds: kindsNow.length, bars: barList.length, auras: auraList.length, windhawk: winds.length }[sheet.kind])
+  const unit = $derived({ themes: 'bộ', library: 'hình', kinds: 'loại', bars: 'kiểu', auras: 'kiểu', windhawk: 'kiểu' }[sheet.kind])
   const reset = () => { q = ''; style = ''; kind = ''; group = '' }
 </script>
 
 {#snippet photo(i: Item)}<img src={asset(i.thumb)} alt="" loading="lazy" decoding="async" />{/snippet}
 {#snippet set(t: Theme)}<ThemePrint theme={t} />{/snippet}
 {#snippet bar(b: Bar)}<BarPrint bar={dress(b, snap.look.taskbar)} thumb={wall} />{/snippet}
+{#snippet aura(a: Preset)}<AuraPrint preset={a} thumb={wall} />{/snippet}
 {#snippet hawk(t: Wind)}<BarPrint bar={t.bar} thumb={wall} />{/snippet}
 {#snippet sort(x: Kind)}
   <Paper family={face} kind={x.id} fill={0.8} most={0.9} />
@@ -160,6 +164,8 @@
       <Prints dir="grid" min={232} label={title} {count} get={i => themes[i]} pic={set} current={snap.theme} onpick={t => { ui.sheet = null; void applyTheme(t) }} sub={t => t.note || t.collection} />
     {:else if sheet.kind === 'bars'}
       <Prints dir="grid" min={232} ratio={0.42} label={title} {count} get={i => barList[i]} pic={bar} current={styleOf(snap.look.taskbar)} onpick={applyBar} sub={b => b.note} />
+    {:else if sheet.kind === 'auras'}
+      <Prints dir="grid" min={232} label={title} {count} get={i => auraList[i]} pic={aura} current={snap.look.aura.enabled ? snap.look.aura.preset : ''} onpick={applyAura} sub={a => a.group} />
     {:else if sheet.kind === 'windhawk'}
       <Prints dir="grid" min={232} ratio={0.42} label={title} {count} get={i => winds[i]} pic={hawk} current={wind.current} onpick={applyWind} sub={t => t.author ? `của ${t.author}` : t.group} />
     {:else}

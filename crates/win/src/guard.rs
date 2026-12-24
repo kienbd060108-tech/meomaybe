@@ -1,7 +1,7 @@
 //! The guard process: the only part of meomaybe that touches other processes' windows. It outlives a crash of the main
 //! program just long enough to put everything back.
 #![cfg_attr(not(windows), allow(dead_code))]
-use mm_core::model::{Chibi, Glass, GlassRules, Palette, Taskbar, Trail};
+use mm_core::model::{Aura, Chibi, Glass, GlassRules, Palette, Taskbar, Trail};
 use serde::{de::DeserializeOwned, Deserialize};
 use serde_json::{json, Value};
 use std::collections::VecDeque;
@@ -14,6 +14,9 @@ enum Cmd {
     Taskbar(Box<Taskbar>),
     Chibi(Chibi),
     Trail(Trail),
+    Aura(Aura),
+    /// Our Start menu takes the place of the one of Windows.
+    Start(bool),
     Glass(Glass, GlassRules),
     Palette(Palette),
     Windows,
@@ -49,6 +52,8 @@ fn parse(line: &str) -> Result<(Value, Cmd), (Value, String)> {
         "taskbar" => data(&mut v).map(Cmd::Taskbar),
         "chibi" => data(&mut v).map(Cmd::Chibi),
         "trail" => data(&mut v).map(Cmd::Trail),
+        "aura" => data(&mut v).map(Cmd::Aura),
+        "start" => on(&v).map(Cmd::Start),
         "glass" => data::<GlassData>(&mut v).map(|g| Cmd::Glass(g.look, g.rules)),
         "palette" => data(&mut v).map(Cmd::Palette),
         "windows" => Ok(Cmd::Windows),
@@ -96,6 +101,7 @@ fn reply(id: &Value, result: Result<Value, String>) -> Value {
 mod live {
     use super::*;
     use crate::sprites::Sprites;
+    use crate::startkey::{StartKey, ASKED};
     use crate::taskbar::{self, bridge, journal, win, Emit, Host};
     use crate::{audio::Loopback, glass, shell};
     use parking_lot::Mutex;
@@ -130,6 +136,7 @@ mod live {
         Locked(bool),
         ScreenOff(bool),
         SessionEnds,
+        Start(usize),
     }
 
     thread_local! {
@@ -151,6 +158,7 @@ mod live {
         match msg {
             _ if msg == created && msg != 0 => notice(Notice::TaskbarCreated),
             _ if msg == hook && msg != 0 => notice(Notice::Hook(wp.0)),
+            ASKED => notice(Notice::Start(wp.0)),
             WM_DISPLAYCHANGE => notice(Notice::Display),
             WM_WTSSESSION_CHANGE if wp.0 == WTS_LOCK || wp.0 == WTS_UNLOCK => notice(Notice::Locked(wp.0 == WTS_LOCK)),
             WM_POWERBROADCAST if wp.0 == PBT_POWERSETTINGCHANGE as usize && lp.0 != 0 => {
@@ -185,7 +193,7 @@ mod live {
             let inst: HINSTANCE = GetModuleHandleW(None).map_err(|e| e.message())?.into();
             RegisterClassW(&WNDCLASSW { lpfnWndProc: Some(window_proc), hInstance: inst, lpszClassName: class, ..Default::default() });
             let h = CreateWindowExW(WS_EX_TOOLWINDOW, class, w!("meomaybe"), WS_POPUP, 0, 0, 0, 0, None, None, Some(inst), None).map_err(|e| e.message())?;
-            for m in [created, hook] {
+            for m in [created, hook, ASKED] {
                 // Explorer runs with fewer rights when meomaybe was started as administrator.
                 let _ = ChangeWindowMessageFilterEx(h, m, MSGFLT_ALLOW, None);
             }
@@ -302,6 +310,7 @@ mod live {
         emit: Emit,
         host: Host,
         sprites: Sprites,
+        keys: StartKey,
         glass: Arc<glass::Glass>,
         ears: Ears,
         palette: Palette,
@@ -332,6 +341,8 @@ mod live {
                 }
                 Cmd::Chibi(c) => self.sprites.set_chibi(&c),
                 Cmd::Trail(t) => self.sprites.set_trail(&t),
+                Cmd::Aura(a) => self.sprites.set_aura(&a),
+                Cmd::Start(on) => self.keys.set(on).map(|()| Value::Null),
                 Cmd::Glass(look, rules) => {
                     self.glass.apply(&look, &rules);
                     Ok(Value::Null)
@@ -374,6 +385,7 @@ mod live {
         fn put_back(&mut self) -> Result<(), String> {
             self.taskbar.enabled = false;
             self.sprites.clear();
+            let _ = self.keys.set(false);
             let r = self.host.restore();
             self.glass.restore();
             r
@@ -387,6 +399,8 @@ mod live {
 
         fn see(&mut self) {
             self.look = Instant::now() + Duration::from_millis(if self.sprites.shown() { 400 } else { 1000 });
+            // A new Explorer has new threads; a failure was told when it was switched on.
+            let _ = self.keys.look();
             let film = win::fullscreen_monitor(&self.ours);
             if film != self.film {
                 self.film = film;
@@ -400,6 +414,12 @@ mod live {
             match n {
                 Notice::Hook(code) => self.host.on_hook(code),
                 Notice::TaskbarCreated => self.host.on_taskbar_created(),
+                Notice::Start(what) => {
+                    let bar = win::main_tray().and_then(win::bar);
+                    let button = win::main_tray().and_then(|t| win::children(Some(t), w!("Start")).into_iter().next()).filter(|h| win::visible(*h)).and_then(win::rect);
+                    let flat = |r: taskbar::plan::Rect| json!([r.left, r.top, r.right, r.bottom]);
+                    (self.emit)("start", json!({ "search": what == 2, "bar": bar.map(|b| flat(b.rect)), "monitor": bar.map(|b| flat(b.monitor)), "edge": bar.map(|b| b.edge()), "dpi": bar.map(|b| b.dpi), "button": button.map(flat), "islands": self.host.strip().map(|s| s.islands.into_iter().map(flat).collect::<Vec<_>>()) }));
+                }
                 Notice::Display => {
                     (self.emit)("display", Value::Null);
                     self.host.on_display_changed();
@@ -475,6 +495,7 @@ mod live {
         let mut g = Guard {
             host: Host::new(window, journal::journal_path(), data.join("taskbar"), emit.clone()),
             sprites: Sprites::new(&data),
+            keys: StartKey::default(),
             glass: Arc::new(glass::Glass::new(glass_journal(), move |v| tell("glass", v))),
             ears: Ears { shared: Arc::default(), heard: Arc::default(), device: None, retry: None, wake },
             emit,
@@ -525,6 +546,7 @@ mod live {
             let bins = g.ears.heard.lock().bins.take();
             if let Some(b) = bins {
                 g.host.set_sound(&b);
+                g.sprites.set_sound(&b);
             }
             if Instant::now() >= g.look {
                 g.see();
@@ -532,7 +554,7 @@ mod live {
             g.host.tick();
             let strip = g.host.strip();
             g.sprites.tick(strip);
-            let wanted = g.ears.shared.load(SeqCst) || g.host.wants_sound();
+            let wanted = g.ears.shared.load(SeqCst) || g.host.wants_sound() || g.sprites.wants_sound();
             g.ears.listen(wanted, &g.emit);
         }
         for h in hooks {
@@ -553,7 +575,8 @@ mod live {
     /// `meomaybe.exe --guard <pid>`: returns the exit code after everything has been put back.
     pub fn run(parent_pid: u32) -> i32 {
         physical_pixels();
-        if let Err(e) = taskbar::restore_file(&journal::journal_path()) {
+        let left = journal::journal_path();
+        if let Err(e) = if taskbar::only_edge(&left).is_some() { Ok(true) } else { taskbar::restore_file(&left) } {
             emitter()("error", json!({ "text": e }));
         }
         match catch_unwind(AssertUnwindSafe(|| serve(parent_pid))) {
@@ -565,7 +588,7 @@ mod live {
                 1
             }
             Err(_) => {
-                restore_all();
+                restore_all(false);
                 emitter()("error", json!({ "text": "Bộ gác gặp lỗi và đã trả taskbar về như cũ." }));
                 1
             }
@@ -573,10 +596,10 @@ mod live {
     }
 
     /// `meomaybe.exe --restore`, in a process of its own: works from the journals on disk.
-    pub fn restore_all() -> i32 {
+    pub fn restore_all(update: bool) -> i32 {
         physical_pixels();
         let windows = glass::restore_journal(glass_journal());
-        let bar = taskbar::restore_file(&journal::journal_path());
+        let bar = if update { taskbar::restore_for_update(&journal::journal_path()) } else { taskbar::restore_file(&journal::journal_path()) };
         crate::wallpaper::refresh_desktop();
         i32::from(windows != 0 || bar.is_err())
     }

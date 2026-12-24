@@ -12,6 +12,21 @@ function take(p: Panel) {
   for (const d of p.displays) d.sources.length ? inputs.set(d.id, d.sources) : d.sources = inputs.get(d.id) ?? []
   now = p; wrong = ''
 }
+export interface Prog { id: string; name: string; volume: number; muted: boolean; playing: boolean }
+export interface Lamp { id: string; name: string; value: number }
+let progs = $state.raw<Prog[]>([]), lamps = $state.raw<Lamp[] | null>(null)
+const mixing = createSubscriber(() => {
+  const ask = () => { if (!busy && !feed.held) void call<Prog[]>('mixer').then(l => { if (!busy) progs = l }).catch(() => {}) }
+  ask()
+  const id = setInterval(ask, 2500)
+  return () => clearInterval(id)
+})
+export const programs = () => { mixing(); return progs }
+/** Asking takes the monitor a moment, so only once. */
+const lighting = createSubscriber(() => { if (!lamps) void call<Lamp[]>('lights').then(l => { lamps = l }).catch(() => { lamps = [] }) })
+export const lights = () => { lighting(); return lamps ?? [] }
+export async function mix(id: string, to: { volume?: number; mute?: boolean }) { busy++; try { progs = await call('mixer', { id, ...to }) } catch (e) { wrong = String(e) } finally { busy-- } }
+export async function shine(id: string, value: number) { lamps = lights().map(l => l.id === id ? { ...l, value } : l); try { lamps = await call('lights', { id, value }) } catch (e) { wrong = String(e) } }
 let busy = 0
 async function read(sources = false) { if (busy) return; busy++; try { take(await call<Panel>('controls', { sources })) } catch (e) { wrong = String(e) } finally { busy-- } }
 /** Read every two seconds, only while a panel is on screen. */

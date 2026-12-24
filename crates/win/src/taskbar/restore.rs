@@ -48,6 +48,12 @@ pub fn resize(tray: HWND, bar: &Bar, thickness: i32) {
 /// Moves the bar to another edge the way a user drags it there, so Explorer and every icon stay alive. Explorer goes by
 /// the pointer, which is lent for a moment. The bar must be unlocked and our hook gone. `false`: it did not go.
 pub fn drag_to(tray: HWND, edge: Edge) -> bool {
+    // A hand on the mouse or an Explorer still busy with its restore spoils a try, and the way out of that ends Explorer.
+    [30, 120, 400].into_iter().any(|settle| drag_once(tray, edge, Duration::from_millis(settle)))
+}
+
+fn drag_once(tray: HWND, edge: Edge, settle: Duration) -> bool {
+    let _turn = crate::shell::Turn::take();
     let Some(bar) = win::bar(tray) else { return false };
     let (m, t) = (bar.monitor, bar.thickness());
     let (mut rc, to) = match edge {
@@ -63,7 +69,7 @@ pub fn drag_to(tray: HWND, edge: Edge) -> bool {
         let _ = SetCursorPos(to.0, to.1);
         // The position Explorer asks for may be the one of the last message it took from its queue.
         win::post(tray, WM_NULL, 0, 0);
-        std::thread::sleep(Duration::from_millis(30));
+        std::thread::sleep(settle);
         // SAFETY: WM_MOVING is marshalled by the system; `rc` outlives the synchronous call. 9 is what Windows sends for a move.
         SendMessageTimeoutW(tray, WM_MOVING, WPARAM(9), LPARAM(&raw mut rc as isize), SMTO_ABORTIFHUNG, 600, None);
         let _ = SetWindowPos(tray, None, rc.left, rc.top, rc.right - rc.left, rc.bottom - rc.top, SWP_NOZORDER | SWP_NOACTIVATE);
@@ -217,6 +223,23 @@ pub fn put_back(j: &Journal, unload: Duration) -> Result<(), String> {
         return Err(NO_TASKBAR.into());
     }
     if unloaded { Ok(()) } else { Err("Taskbar đã về như cũ nhưng Explorer chưa nhả tệp móc. Khởi động lại Explorer nếu cần cài lại meomaybe.".into()) }
+}
+
+/// Before an update: everything back except the edge, which the new version would only move again. What it was stays on record.
+pub fn restore_for_update(path: &Path) -> Result<bool, String> {
+    let Some(mut j) = Journal::load(path) else { return restore_file(path) };
+    let edge = j.edge.take();
+    j.save(path)?;
+    let r = restore_file(path)?;
+    if edge.is_some() {
+        Journal { edge, ..Default::default() }.save(path)?;
+    }
+    Ok(r)
+}
+
+/// Left by an update: nothing but the original edge.
+pub fn only_edge(path: &Path) -> Option<Journal> {
+    Journal::load(path).filter(|j| *j == Journal { edge: j.edge, ..Default::default() })
 }
 
 /// Restores from the file a dead process left behind. Nothing to do is success.

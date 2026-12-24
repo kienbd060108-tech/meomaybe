@@ -285,6 +285,31 @@ fn themes_and_windhawk() {
 }
 
 #[test]
+fn what_was_switched_off_stays_off_in_the_next_set() {
+    let w = World::new("light");
+    let app = w.app();
+    let set = |name: &str| {
+        patch(&app, "/look/aura", json!({"enabled": true, "shape": "flame", "colors": ["#F00", "x", "#00ff00"], "width": 9999, "scope": "everywhere"}));
+        patch(&app, "/look/start/enabled", json!(true));
+        call(&app, "theme_save", json!({"name": name}))["id"].as_str().unwrap().to_string()
+    };
+    let (a, b) = (set("A"), set("B"));
+    let l = app.look().aura;
+    assert_eq!((l.colors, l.width), (vec!["#ff0000".to_string(), "#00ff00".into()], 200.0));
+    call(&app, "theme_apply", json!({"id": a}));
+    patch(&app, "/look/aura/scope", json!("desktop"));
+    patch(&app, "/look/start/enabled", json!(false));
+    let s = call(&app, "theme_apply", json!({"id": b}));
+    assert_eq!((&s["look"]["aura"]["scope"], &s["look"]["aura"]["enabled"], &s["look"]["start"]["enabled"]), (&json!("desktop"), &json!(true), &json!(false)));
+    // From a set without them, the next one brings its own.
+    call(&app, "theme_apply", json!({"id": "plain"}));
+    let s = call(&app, "theme_apply", json!({"id": a}));
+    assert_eq!((&s["look"]["aura"]["enabled"], &s["look"]["start"]["enabled"]), (&json!(true), &json!(true)));
+    let s = call(&app, "restore", json!({}));
+    assert_eq!((&s["look"]["aura"]["enabled"], &s["look"]["start"]["enabled"]), (&json!(false), &json!(false)));
+}
+
+#[test]
 fn library_search_files_and_guards() {
     let w = World::new("library");
     let app = w.app();

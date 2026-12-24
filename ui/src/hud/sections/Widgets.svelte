@@ -84,7 +84,7 @@
   {:else if f.type === 'dock'}<DockItems items={x.props.items ?? []} onset={v => prop('items', v)} />
   {:else if f.type === 'parts'}
     {const parts = $derived((x.props.parts ?? f.key) as string[])}
-    {#each [['sound', 'Loa và âm lượng'], ['mic', 'Micro'], ['displays', 'Màn hình, HDR, cổng vào']] as [id, name] (id)}<label class="line"><input type="checkbox" checked={parts.includes(id)} onchange={e => prop('parts', e.currentTarget.checked ? [...parts, id] : parts.filter(y => y !== id))} />{name}</label>{/each}
+    {#each [['sound', 'Loa và âm lượng'], ['mic', 'Micro'], ['apps', 'Âm lượng từng ứng dụng'], ['light', 'Độ sáng màn hình'], ['displays', 'Màn hình, HDR, cổng vào']] as [id, name] (id)}<label class="line"><input type="checkbox" checked={parts.includes(id)} onchange={e => prop('parts', e.currentTarget.checked ? [...parts, id] : parts.filter(y => y !== id))} />{name}</label>{/each}
   {:else if f.type === 'todos'}{@render todos()}
   {:else if f.type === 'zones'}
     {const zones = $derived((x.props.zones ?? []) as { city: string; tz: string }[])}

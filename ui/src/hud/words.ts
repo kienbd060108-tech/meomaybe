@@ -7,6 +7,7 @@ import type { PauseRules } from '../lib/gen/PauseRules'
 import { familyName } from './families'
 import { kindName } from './kinds.svelte'
 import { EFFECTS } from '../scene/effects.svelte'
+import { auraName } from './auras.svelte'
 import { artName, ornaments, trails } from './art'
 
 export const effects = EFFECTS
@@ -68,6 +69,13 @@ export const barLine = (t: Taskbar) => t.enabled ? `${shapes[t.shape]}, ${materi
 export const castLine = (c: Look['chibi']) => c.enabled && c.cast.length ? `${c.cast.length} bạn đang chạy` : 'Không có'
 export const trailLine = (t: Look['trail']) => t.kind ? `${trails[t.kind] ?? t.kind}, ${t.scope === 'desktop' ? 'chỉ trên desktop' : 'ở mọi nơi'}` : 'Không có'
 export const glassLine = (g: Look['glass']) => g.enabled ? `${pct(g.focus)} khi dùng, ${pct(g.idle)} khi bỏ đó` : 'Đang tắt'
+
+export const auraShapes = { glow: 'Quầng sáng', line: 'Nét mảnh', flame: 'Lửa', wave: 'Sóng', bolt: 'Tia sét', ribbon: 'Dải lụa', brush: 'Nét cọ', dots: 'Chấm sáng', scan: 'Vạch quét', smoke: 'Khói', frost: 'Băng giá', drip: 'Chảy giọt', pixel: 'Ô vuông', bars: 'Cột nhạc', petals: 'Cánh hoa', thorn: 'Gai' } as const
+export const auraFlows = { still: 'Đứng yên', breathe: 'Thở', run: 'Chạy quanh', chase: 'Vệt đuổi', shimmer: 'Lấp lánh', swap: 'Đổi màu', pulse: 'Nhịp đập', sound: 'Theo nhạc' } as const
+export const auraSides = { all: 'Bốn cạnh', ends: 'Trên và dưới', sides: 'Trái và phải', corners: 'Bốn góc', bottom: 'Dưới', top: 'Trên' } as const
+export const auraLine = (a: Look['aura']) => a.enabled ? `${auraName(a.preset) || auraShapes[a.shape]}, ${a.scope === 'desktop' ? 'khi thấy desktop' : 'luôn hiện'}` : 'Không'
+export const startLayouts = { list: 'Danh sách', grid: 'Lưới', split: 'Chia đôi', search: 'Ô tìm lớn', poster: 'Tấm hình' } as const
+export const startLine = (s: Look['start']) => s.enabled ? `${startLayouts[s.layout]}, ${s.matchBar ? 'cùng kiểu taskbar' : 'kiểu riêng'}` : 'Của Windows'
 
 export function widgetLine(w: Look['widgets']) {
   if (!w.enabled || !w.layers.length) return 'Đang tắt'

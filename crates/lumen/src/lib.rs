@@ -75,7 +75,9 @@ fn show(s: &backend::Snapshot) -> Value {
 
 /// Everything in the Start menu, by name.
 pub fn apps() -> Value {
-    catalog::scan().into_iter().map(|i| json!({"name": i.name, "target": if i.kind == "aumid" { format!("shell:AppsFolder\\{}", i.target) } else { i.target }})).collect()
+    // One program can stand twice in the Start menu; a list keyed by target must not.
+    let mut seen = std::collections::HashSet::new();
+    catalog::scan().into_iter().filter(|i| seen.insert(i.target.to_lowercase())).map(|i| json!({"name": i.name, "target": if i.kind == "aumid" { format!("shell:AppsFolder\\{}", i.target) } else { i.target }})).collect()
 }
 
 pub fn icon_png(target: &str) -> Option<Vec<u8>> { allowed(target).ok()?; unsafe { icon::png(target) } }

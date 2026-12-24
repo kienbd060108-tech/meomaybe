@@ -37,3 +37,7 @@
 /* Sparks are six elements the Frame adds under the widget. */
 .fx-spark { position: absolute; bottom: 0; width: 8px; height: 8px; border-radius: 50%; background: radial-gradient(#fff3c4, #ff8a2b 55%, #0000 72%); opacity: 0; animation: fx-ember 5s ease-out infinite; pointer-events: none; }
 @keyframes fx-ember { 0% { opacity: 0; transform: translate(0, 0) scale(1.2); } 12% { opacity: .95; } 60% { opacity: .6; } 100% { opacity: 0; transform: translate(var(--drift), -190px) scale(.3); } }
+
+/* Pictures and app icons as ink drawings; the one under the pointer gets its colour back. */
+.fx-mono img { filter: grayscale(1) contrast(1.2) !important; transition: filter .2s, transform .12s; }
+.fx-mono .hot img, .fx-mono :hover > img { filter: none !important; }

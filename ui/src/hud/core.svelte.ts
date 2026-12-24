@@ -5,14 +5,14 @@ import type { Snapshot } from '../lib/gen/Snapshot'
 import type { Theme } from '../lib/gen/Theme'
 import { defaultAt, getAt } from './defaults'
 
-export type Section = 'themes' | 'wallpaper' | 'widgets' | 'taskbar' | 'glass' | 'windhawk' | 'machine'
+export type Section = 'themes' | 'wallpaper' | 'widgets' | 'taskbar' | 'window' | 'glass' | 'windhawk' | 'machine'
 export type Item = {
   id: string; kind: 'image' | 'gif' | 'video' | 'live' | 'scene'; style: string; name: string; thumb: string; src: string
   styleLabel?: string; palette: string[]; credit: string; source: string; w: number; h: number
   /** Live packs only: what the pack lets people turn. */
   knobs?: { key: string; name: string; min: number; max: number; step?: number | null; default: number }[]
 }
-export type SheetKind = 'themes' | 'library' | 'kinds' | 'bars' | 'windhawk'
+export type SheetKind = 'themes' | 'library' | 'kinds' | 'bars' | 'auras' | 'windhawk'
 type Pick = { title: string; done: (item: Item) => void }
 type Place = { section: Section; row: string | null; widget: string | null; exe: string | null }
 type Toast = { id: number; text: string; bad: boolean; undo: boolean }
@@ -61,7 +61,7 @@ export function back() {
 
 /** Opens a row and brings the eye to it, wherever it lives. */
 export function jump(section: Section, row: string | null, to: Partial<Place> = {}) {
-  if (section === 'taskbar' && row && row !== 'chibi' && row !== 'trail' && !at('/look/taskbar/enabled')) { go('taskbar'); return toast('Taskbar đang để nguyên như Windows. Bật lên rồi mới chỉnh được mục này.') }
+  if (section === 'taskbar' && row && row !== 'chibi' && row !== 'trail' && row !== 'aura' && !at('/look/taskbar/enabled')) { go('taskbar'); return toast('Taskbar đang để nguyên như Windows. Bật lên rồi mới chỉnh được mục này.') }
   go(section, { row, ...to })
   ui.flash = row
   setTimeout(() => (ui.flash = null), 1200)
@@ -161,7 +161,7 @@ export function listen() {
     if (media.length) await addOwn(media)
   })
   refused.say = e => toast(say(e), { bad: true })
-  void loadThemes()
+  void loadThemes(); void import('./auras.svelte').then(m => m.loadAuras()); void import('./starts.svelte').then(m => m.loadStarts())
 }
 
 /* ---------- actions used from more than one place ---------- */

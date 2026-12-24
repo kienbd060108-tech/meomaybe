@@ -15,7 +15,7 @@ parking_lot.workspace = true
 windows-core = "0.62"
 windows = { version = "0.62", features = [
   "Data_Xml_Dom", "Devices_Enumeration", "Foundation", "Foundation_Collections", "Media_Control", "Storage_Streams",
-  "Win32_Devices_DeviceAndDriverInstallation", "Win32_Devices_HumanInterfaceDevice", "Win32_Devices_Properties",
+  "Win32_Devices_DeviceAndDriverInstallation", "Win32_Devices_Display", "Win32_Devices_HumanInterfaceDevice", "Win32_Devices_Properties",
   "Win32_Foundation", "Win32_Graphics_Dwm", "Win32_Graphics_Dxgi", "Win32_Graphics_Gdi",
   "Win32_Media_Audio", "Win32_Media_KernelStreaming", "Win32_Media_Multimedia",
   "Win32_NetworkManagement_IpHelper", "Win32_NetworkManagement_Ndis",

@@ -1,4 +1,5 @@
-//! Chibi that walk on the taskbar and the trail behind the pointer: two small click-through windows, no hooks.
+//! Chibi that walk on the taskbar, the trail behind the pointer and the light along the edges of the screen: click-through
+//! windows, no hooks.
 #![cfg_attr(not(windows), allow(dead_code))]
 use crate::taskbar::plan::{Bar, Rect};
 use mm_core::model::Edge;
@@ -36,8 +37,8 @@ mod live {
     use super::*;
     use crate::shell::class_name;
     use crate::taskbar::{win, Strip};
-    use mm_core::model::{Chibi, Palette, Scope, Trail};
-    use mm_paint::{Chibis, Pose, TrailFx};
+    use mm_core::model::{Aura, Chibi, Palette, Scope, Trail};
+    use mm_paint::{AuraFx, Chibis, Pose, TrailFx};
     use serde_json::{json, Value};
     use std::path::{Path, PathBuf};
     use std::time::{Duration, Instant};
@@ -157,8 +158,27 @@ mod live {
         due: Instant,
     }
 
+    /// The strips of light along the main monitor.
+    struct Edges {
+        fx: AuraFx,
+        layers: Vec<Layer>,
+        monitor: Rect,
+        bins: Vec<f32>,
+        level: f32,
+        due: Instant,
+        /// When to look again whether the desktop is free and the screen still has this size.
+        look: Instant,
+        out: bool,
+        /// Placing under the taskbar sank the strips once: from then on they only stay on top.
+        over: bool,
+    }
+
     pub struct Sprites {
         dir: PathBuf,
+        aura: Aura,
+        edges: Option<Edges>,
+        /// When to try the light again while there is none though it is wanted.
+        again: Option<Instant>,
         chibi: Chibi,
         trail: Trail,
         palette: Palette,
@@ -185,7 +205,10 @@ mod live {
     impl Sprites {
         pub fn new(data: &Path) -> Sprites {
             Sprites {
-                dir: data.join("chibi"),
+                dir: data.to_path_buf(),
+                aura: Aura::default(),
+                edges: None,
+                again: None,
                 chibi: Chibi::default(),
                 trail: Trail::default(),
                 palette: Palette::default(),
@@ -208,13 +231,54 @@ mod live {
         fn gather(&mut self, scale: f32) -> Result<(), String> {
             let c = &self.chibi;
             let height = (c.size.clamp(16.0, 256.0) * scale).round() as u32;
-            let cast = Chibis::new(&c.cast, &self.dir, height, c.speed, std::process::id() as u64);
+            let cast = Chibis::new(&c.cast, &self.dir.join("chibi"), height, c.speed, std::process::id() as u64);
             if cast.sprites.is_empty() {
                 return Err("Không mở được hình chibi nào. Hãy chọn nhân vật khác.".into());
             }
             let now = Instant::now();
             self.walk = Some(Walk { cast, layer: Layer::new()?, scale, drawn: vec![], place: (0, 0, 0), last: now, due: now });
             Ok(())
+        }
+
+        pub fn set_aura(&mut self, a: &Aura) -> Result<Value, String> {
+            self.aura = a.clone();
+            self.border()?;
+            Ok(json!({ "on": self.edges.is_some() }))
+        }
+
+        /// Everything anew: another look or another screen.
+        fn border(&mut self) -> Result<(), String> {
+            let old = self.edges.take();
+            // Explorer may be starting: without its bar the screen is not known yet.
+            self.again = self.aura.enabled.then(|| Instant::now() + Duration::from_secs(1));
+            let (monitor, scale) = plain_bar().map_or((Rect::new(0, 0, 0, 0), 1.0), |s| (s.bar.monitor, s.bar.scale()));
+            let known = mm_paint::motifs(&self.dir.join("aura"));
+            let Some(fx) = AuraFx::new(&self.aura, &known, monitor.w().max(0) as u32, monitor.h().max(0) as u32, scale) else { return Ok(()) };
+            // Sliders change it many times a second: keep the windows, or it flickers.
+            let mut layers = old.map_or(vec![], |e| e.layers);
+            let n = fx.strips().len();
+            layers.truncate(n);
+            while layers.len() < n {
+                layers.push(Layer::new()?);
+            }
+            let now = Instant::now();
+            self.edges = Some(Edges { fx, layers, monitor, bins: vec![], level: 0.0, due: now, look: now, out: false, over: false });
+            Ok(())
+        }
+
+        pub fn wants_sound(&self) -> bool {
+            self.edges.as_ref().is_some_and(|e| !e.out && e.fx.wants_sound())
+        }
+
+        pub fn set_sound(&mut self, bins: &[f32; 48]) {
+            if let Some(e) = self.edges.as_mut() {
+                e.bins.resize(48, 0.0);
+                for (old, new) in e.bins.iter_mut().zip(bins) {
+                    // Up at once, down gently.
+                    *old = new.max(*old * 0.8);
+                }
+                e.level = (bins.iter().sum::<f32>() / 24.0).min(1.0).max(e.level * 0.86);
+            }
         }
 
         pub fn set_trail(&mut self, t: &Trail) -> Result<Value, String> {
@@ -251,20 +315,21 @@ mod live {
         }
 
         pub fn clear(&mut self) {
-            (self.walk, self.tail) = (None, None);
+            (self.walk, self.tail, self.edges) = (None, None, None);
+            self.aura.enabled = false;
             (self.chibi.enabled, self.trail.kind) = (false, String::new());
         }
 
         /// Something may be on top of a film that just began.
         pub fn shown(&self) -> bool {
-            self.walk.as_ref().is_some_and(|w| w.layer.shown) || self.tail.as_ref().is_some_and(|t| t.layer.shown)
+            self.walk.as_ref().is_some_and(|w| w.layer.shown) || self.tail.as_ref().is_some_and(|t| t.layer.shown) || self.edges.as_ref().is_some_and(|e| !e.out)
         }
 
         pub fn next_due(&self) -> Option<Instant> {
             if self.idle {
                 return None;
             }
-            [self.walk.as_ref().map(|w| w.due), self.tail.as_ref().map(|t| t.due)].into_iter().flatten().min()
+            [self.walk.as_ref().map(|w| w.due), self.tail.as_ref().map(|t| t.due), self.edges.as_ref().map_or(self.again, |e| Some(e.due))].into_iter().flatten().min()
         }
 
         /// `strip` is the styled bar; without one chibi walk on the plain Windows bar.
@@ -278,6 +343,71 @@ mod live {
             }
             if self.tail.as_ref().is_some_and(|t| t.due <= now) {
                 self.follow(now);
+            }
+            if self.edges.as_ref().is_some_and(|e| e.due <= now) {
+                self.shine(now);
+            }
+            if self.edges.is_none() && self.again.is_some_and(|t| t <= now) {
+                let _ = self.border();
+            }
+        }
+
+        fn shine(&mut self, now: Instant) {
+            const LOOK: Duration = Duration::from_millis(500);
+            let Some(e) = self.edges.as_mut() else { return };
+            if e.look <= now {
+                e.look = now + LOOK;
+                let tray = win::main_tray();
+                if let Some(bar) = tray.and_then(win::bar).filter(|b| b.monitor != e.monitor) {
+                    if bar.monitor.w() > 0 && self.border().is_err() {
+                        self.edges = None;
+                    }
+                    return;
+                }
+                let m = e.monitor;
+                let covers = |r: Rect| {
+                    let (w, h) = (r.right.min(m.right) - r.left.max(m.left), r.bottom.min(m.bottom) - r.top.max(m.top));
+                    w > 0 && h > 0 && w as i64 * h as i64 * 5 > m.w() as i64 * m.h() as i64
+                };
+                let busy = || crate::shell::top_windows().into_iter().any(|h| crate::glass::app_window(h) && !unsafe { IsIconic(h) }.as_bool() && win::rect(h).is_some_and(covers));
+                let out = self.film == Some(m) || (self.aura.scope == Scope::Desktop && busy());
+                if out && !e.out {
+                    e.layers.iter_mut().for_each(Layer::hide);
+                }
+                e.out = out;
+                // Under the taskbar, which stays readable.
+                if !out {
+                    let above = |h: HWND| unsafe { GetWindowLongPtrW(h, GWL_EXSTYLE) } as u32 & WS_EX_TOPMOST.0 != 0;
+                    for l in e.layers.iter().filter(|l| l.shown) {
+                        let put = |after| unsafe { SetWindowPos(l.hwnd, Some(after), 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE | SWP_NOSENDCHANGING) };
+                        if let Some(tray) = tray.filter(|t| !e.over && above(*t)) {
+                            let _ = put(tray);
+                        }
+                        // Explorer lets its bar sink now and then, and a window placed after it sinks along, under every app.
+                        if !above(l.hwnd) {
+                            e.over = tray.is_some_and(above);
+                            let _ = put(HWND_TOPMOST);
+                        }
+                    }
+                }
+            }
+            if e.out {
+                e.due = e.look;
+                return;
+            }
+            e.fx.step(unsafe { windows::Win32::System::SystemInformation::GetTickCount64() }, e.level, &e.bins);
+            e.level *= 0.97;
+            for (l, a) in e.layers.iter_mut().zip(e.fx.strips()) {
+                let Some(out) = l.pixels(a.2 as i32, a.3 as i32) else { continue };
+                if e.fx.paint(out, a) {
+                    l.show((e.monitor.left + a.0 as i32, e.monitor.top + a.1 as i32), Rect::new(0, 0, a.2 as i32, a.3 as i32));
+                }
+            }
+            let fps = e.fx.fps();
+            // A still picture is painted once; after that only the look above is left.
+            e.due = if fps == 0 { now + Duration::from_secs(5) } else { now + Duration::from_millis(1000 / fps as u64) };
+            if self.aura.scope == Scope::Desktop || fps == 0 {
+                e.due = e.due.min(e.look);
             }
         }
 

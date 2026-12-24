@@ -18,7 +18,7 @@ tasklist /fi "imagename eq meomaybe-engine.exe" | find /i "meomaybe-engine.exe" 
 if /i "%SRC%"=="%DEST%\" goto shortcut
 if exist "%DEST%\meomaybe.exe" (
   echo Dang tat ban cu va tra Windows ve nhu cu...
-  "%DEST%\meomaybe.exe" --restore
+  "%DEST%\meomaybe.exe" --restore --update
   taskkill /f /im meomaybe.exe >nul 2>&1
   timeout /t 2 /nobreak >nul
 )

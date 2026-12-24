@@ -56,7 +56,8 @@
     const s = layers.map(l => sceneOf(l.face.slice(5))).find(s => s?.item === item)
     return s?.fg && !parallax && !filter.blur ? s : undefined
   })
-  const behind = (w: Widget) => !!scene && w.face === `canh-${scene.n}` && !w.props.front
+  /** Pieces to press, and pieces on fused glass (drawn over the picture), stay in front. */
+  const behind = (w: Widget) => !!scene && w.face === `canh-${scene.n}` && !w.props.front && w.plate !== 'fused' && !['dock', 'controls', 'coverflow'].includes(w.kind)
   const visible = $derived(layers.filter(w => !w.hidden && !(mode === 'desktop' && silent(w))))
   const tint = $derived.by(() => { const f = look.wallpaper.filter; return `brightness(${f.brightness}) contrast(${f.contrast}) saturate(${f.saturation})` })
   const plates = makePlates()

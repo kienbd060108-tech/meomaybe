@@ -25,6 +25,8 @@ const palette = (dark: boolean, ground: string, ink: string, muted: string, acce
 const look = (l: Pick<Look, 'wallpaper' | 'taskbar' | 'palette'> & { layers: Widget[]; trail: string; chibi?: string[]; textScale?: number }): Look => ({
   wallpaper: l.wallpaper, taskbar: l.taskbar, palette: l.palette, widgets: { enabled: true, everywhere: false, textScale: l.textScale ?? 1, layers: l.layers },
   chibi: { enabled: !!l.chibi, cast: l.chibi ?? [], size: 64, speed: 1 }, trail: { kind: l.trail, scope: 'desktop', amount: .5, color: '' }, glass: { enabled: false, focus: .96, idle: .88 },
+  aura: { enabled: false, preset: '', shape: 'glow', flow: 'breathe', sides: 'all', colors: ['#ff8a5c', '#ffc27a'], width: 64, strength: 0.8, speed: 0.6, motif: '', motifAmount: 0.5, scope: 'everywhere' },
+  start: { enabled: false, layout: 'list', matchBar: true, material: { kind: 'glass', color: '#101216', color2: '#101216', opacity: 0.55, art: '', fit: 'fill', posX: 0.5, posY: 0.5, zoom: 1, brightness: 1, gaze: true }, rim: { style: 'hairline', color: '#ffffff', color2: '#ffffff', width: 1, opacity: 0.35, glow: 0 }, ornament: { kind: '', color: '#ffffff', opacity: 0.8 }, radius: 16, image: '', imageDim: 0.45, imageBlur: 0, effect: '', effectAmount: 0.4, font: '', scale: 1 },
 })
 
 /** Magazine cover: the hour hangs in the blue, the weather is written into the cloud, the song crosses the grass. */

@@ -6,6 +6,7 @@
   import { asset } from '../../lib/api'
   import { act, files, item, set, store } from '../core.svelte'
   import { cast, eyes, loops, ornaments, pictures, trails } from '../art'
+  import AuraRow from './AuraRow.svelte'
   import BarPrint from '../parts/BarPrint.svelte'
   import Choices from '../parts/Choices.svelte'
   import Color from '../parts/Color.svelte'
@@ -17,7 +18,7 @@
   import Eyes from '../stage/Eyes.svelte'
   import Ornament from '../stage/Ornament.svelte'
   import Trail from '../stage/Trail.svelte'
-  import { barHidden, barLine, barOrnament, barPlace, barRim, barShape, barStuff, castLine, edges, fits, hides, marks, materials, pct, rims, shapes, trailLine } from '../words'
+  import { auraLine, barHidden, barLine, barOrnament, barPlace, barRim, barShape, barStuff, castLine, edges, fits, hides, marks, materials, pct, rims, shapes, trailLine } from '../words'
   import Pane from './Pane.svelte'
 
   const look = $derived(app.snap!.look)
@@ -150,6 +151,7 @@
         <Segment ptr="/look/trail/scope" label="Hiện ở" options={{ desktop: 'Chỉ desktop', everywhere: 'Mọi nơi' }} />
       {/if}
     </Row>
+    <Row id="aura" title="Viền sáng quanh màn hình" value={auraLine(look.aura)} keys={['/look/aura']}><AuraRow /></Row>
   {/snippet}
 </Pane>
 

@@ -2057,7 +2057,7 @@ dependencies = [
 
 [[package]]
 name = "meomaybe"
-version = "7.1.1"
+version = "7.2.0"
 dependencies = [
  "mm-core",
  "mm-lumen",
@@ -2111,7 +2111,7 @@ dependencies = [
 
 [[package]]
 name = "mm-core"
-version = "7.1.1"
+version = "7.2.0"
 dependencies = [
  "image",
  "parking_lot",
@@ -2123,7 +2123,7 @@ dependencies = [
 
 [[package]]
 name = "mm-dev"
-version = "7.1.1"
+version = "7.2.0"
 dependencies = [
  "mm-core",
  "parking_lot",
@@ -2133,7 +2133,7 @@ dependencies = [
 
 [[package]]
 name = "mm-lumen"
-version = "7.1.1"
+version = "7.2.0"
 dependencies = [
  "image",
  "serde",
@@ -2143,16 +2143,25 @@ dependencies = [
 
 [[package]]
 name = "mm-paint"
-version = "7.1.1"
+version = "7.2.0"
 dependencies = [
  "image",
  "mm-core",
+ "serde",
+ "serde_json",
  "tiny-skia",
 ]
 
 [[package]]
+name = "mm-startkey"
+version = "7.2.0"
+dependencies = [
+ "windows-sys 0.61.2",
+]
+
+[[package]]
 name = "mm-win"
-version = "7.1.1"
+version = "7.2.0"
 dependencies = [
  "mm-core",
  "mm-paint",

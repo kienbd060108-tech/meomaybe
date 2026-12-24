@@ -12,6 +12,7 @@ const pick: Record<string, () => Promise<unknown>> = {
   Geologica: () => import('@fontsource-variable/geologica/index.css'),
   'Grenze Gotisch': () => import('@fontsource-variable/grenze-gotisch/index.css'),
   'Hanken Grotesk': () => import('@fontsource-variable/hanken-grotesk/index.css'),
+  Imbue: () => import('@fontsource-variable/imbue/index.css'),
   Jaro: () => import('@fontsource-variable/jaro/index.css'),
   'JetBrains Mono': () => import('@fontsource-variable/jetbrains-mono/index.css'),
   Jura: () => import('@fontsource-variable/jura/index.css'),

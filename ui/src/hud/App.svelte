@@ -17,10 +17,11 @@
   import Themes from './sections/Themes.svelte'
   import Wall from './sections/Wall.svelte'
   import Widgets from './sections/Widgets.svelte'
+  import Window from './sections/Window.svelte'
   import Windhawk from './sections/Windhawk.svelte'
 
-  const sections: [Section, string][] = [['themes', 'Bộ cảnh'], ['wallpaper', 'Hình nền'], ['widgets', 'Widget'], ['taskbar', 'Taskbar'], ['glass', 'Kính app'], ['windhawk', 'Windhawk']]
-  const panes = { themes: Themes, wallpaper: Wall, widgets: Widgets, taskbar: Bar, glass: Glass, windhawk: Windhawk, machine: Machine }
+  const sections: [Section, string][] = [['themes', 'Bộ cảnh'], ['wallpaper', 'Hình nền'], ['widgets', 'Widget'], ['taskbar', 'Taskbar'], ['window', 'Window'], ['glass', 'Kính app'], ['windhawk', 'Windhawk']]
+  const panes = { themes: Themes, wallpaper: Wall, widgets: Widgets, taskbar: Bar, window: Window, glass: Glass, windhawk: Windhawk, machine: Machine }
   const Pane = $derived(panes[ui.section])
   const snap = $derived(app.snap)
   const tone = $derived(!snap || snap.prefs.hud.tone === 'auto' ? snap?.look.palette.dark ?? true ? 'dark' : 'light' : snap.prefs.hud.tone)
@@ -42,7 +43,7 @@
     else if (e.altKey && e.key === 'ArrowLeft') { e.preventDefault(); back() }
     else if (e.ctrlKey && !typing(e) && (k === 'y' || (k === 'z' && e.shiftKey))) { e.preventDefault(); void redo() }
     else if (e.ctrlKey && !typing(e) && k === 'z') { e.preventDefault(); void undo() }
-    else if (e.ctrlKey && !e.altKey && !e.shiftKey && +k >= 1 && +k <= 6) { e.preventDefault(); go(sections[+k - 1][0]) }
+    else if (e.ctrlKey && !e.altKey && !e.shiftKey && +k >= 1 && +k <= 7) { e.preventDefault(); go(sections[+k - 1][0]) }
     else if (e.key === 'Escape') { if (ui.sheet) ui.sheet = null; else if (ui.row) ui.row = null }
   }
 </script>

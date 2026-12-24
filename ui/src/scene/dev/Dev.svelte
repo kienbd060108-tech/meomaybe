@@ -2,6 +2,7 @@
   import { startFeeds } from '../../lib/data.svelte'
   import type { Look } from '../../lib/gen/Look'
   import type { Widget } from '../../lib/gen/Widget'
+  import { extra } from '../../extra'
   import { faces } from '../../faces'
   import { KINDS } from '../../faces/kinds'
   import Stage from '../Stage.svelte'
@@ -11,7 +12,7 @@
   let look = $state<Look | undefined>(id ? structuredClone(showpieces[id]) : undefined)
   if (look && q.get('wall')) look.wallpaper.item = q.get('wall')!
   // `set=canh-51` shows a shipped set as the desktop would.
-  if (q.get('set')) void fetch('/data/themes/00-canh.json').then(r => r.json()).then(all => {
+  if (q.get('set')) void Promise.all(['00-canh', 'anime', 'cyberpunk', 'darkfantasy', 'jdm', 'nhatban', 'thiennhien', 'toigian', 'tram', 'vutru'].map(f => fetch(`/data/themes/${f}.json`).then(r => r.json()).then(d => Array.isArray(d) ? d : d.themes ?? [d]))).then(f => f.flat()).then(all => {
     const l = all.find((x: any) => x.id === q.get('set')).look, base = structuredClone(showpieces[Object.keys(showpieces)[0]])
     look = { ...base, ...l, wallpaper: { ...base.wallpaper, weather: '', parallax: 0, ...l.wallpaper }, widgets: { enabled: true, textScale: 1, layers: l.widgets.layers.map((w: any) => ({ ...widget(w.kind, w.face, {}), ...w, props: { ...structuredClone(KINDS.find(k => k.id === w.kind)!.props), ...w.props } })) } }
   })
@@ -24,9 +25,9 @@
     { ...widget('dock', 'editorial'), anchor: 'bottom', x: 0, y: 90, props: { size: 64, items: ['a', 'b', 'c', 'd', 'e', 'f'].map((n, i) => ({ name: ['Chrome', 'Spotify', 'Discord', 'Word', 'Excel', 'Thùng rác'][i], target: sys(n), group: i === 3 || i === 4 ? 'Học' : undefined })) } }] } } as Look }
   let selected = $state<string>()
   startFeeds()
-  const fam = faces[face]
+  const fam = { ...faces[face], kinds: { ...extra, ...faces[face].kinds } } as (typeof faces)[string]
   const [ink, ground, accent] = (q.get('c') ?? 'f3f0e6,20242c,ffb25e').split(',').map(c => '#' + c)
-  const cells = KINDS.filter(k => fam.kinds[k.id] && (!only || only.includes(k.id))).flatMap(k => fam.kinds[k.id].names.map((name, cut) => ({ k, name, cut, w: widget(k.id, face, { cut, orient: q.has('v') ? 'vertical' : 'horizontal', textScale: t, props: structuredClone(k.props) }) })))
+  const cells = KINDS.filter(k => fam.kinds[k.id] && (!only || only.includes(k.id))).flatMap(k => fam.kinds[k.id].names.map((name, cut) => ({ k, name, cut, w: widget(k.id, face, { cut, orient: q.has('v') ? 'vertical' : 'horizontal', textScale: t, props: q.has('full') ? k.id === 'dock' ? { size: 60, items: ['a', 'b', 'c'].map((n, i) => ({ name: ['Chrome', 'Spotify', 'Discord'][i], target: sys(n) })).concat(['mm:play', 'mm:lock', 'mm:start'].map(t => ({ name: t, target: t }))) } : k.id === 'controls' ? { parts: ['sound', 'mic', 'apps', 'light'] } : structuredClone(k.props) : structuredClone(k.props) }) })))
   const change = (wid: string, p: Partial<Widget>) => { const w = look?.widgets.layers.find(l => l.id === wid); if (w) Object.assign(w, p) }
 </script>
 {#if q.get('set') && !look}…{:else if look}

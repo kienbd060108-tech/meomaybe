@@ -2,7 +2,7 @@
 use std::mem::{offset_of, size_of};
 
 /// SHA-256 of the only hook DLL this program will ever load into explorer.exe.
-pub const DLL_SHA256: &str = "d0c901617bc5dc93acd56fcdbf8899f8ea0eeb9159be5bd300df2ee903c38400";
+pub const DLL_SHA256: &str = "2d66371ba67352d44ab453db67dbe59020494e54188d788c31cd5f37a7ca12f6";
 
 pub const MAGIC: u32 = 0x4D45_4F35;
 pub const VERSION: u32 = 5;

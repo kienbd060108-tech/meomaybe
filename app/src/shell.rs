@@ -1,5 +1,5 @@
 //! Tauri side: windows, tray, hotkeys, and the `Host` the core talks to.
-use crate::{files, link::Link, os};
+use crate::{files, link::Link, os, start};
 use mm_core::{model::{Look, Prefs}, App, Dirs, Host};
 use parking_lot::Mutex;
 use serde_json::{json, Value};
@@ -11,6 +11,7 @@ use tauri_plugin_global_shortcut::{GlobalShortcutExt, ShortcutState};
 const HUD: &str = "hud";
 const EDIT: &str = "edit";
 const MUSIC: &str = "music";
+const START: &str = "start";
 /// A hidden HUD keeps its page this long, so reopening is instant; after that its memory is given back.
 const HUD_KEEP: Duration = Duration::from_secs(60);
 
@@ -25,6 +26,8 @@ struct Shell {
     unsaid: Mutex<Vec<Value>>,
     /// The last `pause` event, for pages that load later.
     paused: Mutex<Value>,
+    /// When the Start menu last went away: a click on the button that closed it must not open it again.
+    start_shut: Mutex<std::time::Instant>,
     /// Per monitor: its name and the label of the scene window made for it.
     placed: Mutex<Vec<(String, String)>>,
     #[cfg(windows)]
@@ -61,6 +64,8 @@ impl Shell {
         if ol.map(|l| &l.taskbar) != Some(&look.taskbar) { self.link.tell("taskbar", json!(look.taskbar)) }
         if ol.map(|l| &l.chibi) != Some(&look.chibi) { self.link.tell("chibi", json!(look.chibi)) }
         if ol.map(|l| &l.trail) != Some(&look.trail) { self.link.tell("trail", json!(look.trail)) }
+        if ol.map(|l| &l.aura) != Some(&look.aura) { self.link.tell("aura", json!(look.aura)) }
+        if ol.map(|l| l.start.enabled) != Some(look.start.enabled) { self.link.tell("start", json!({"on": look.start.enabled})) }
         if ol.map(|l| &l.glass) != Some(&look.glass) || op.map(|p| &p.glass) != Some(&prefs.glass) {
             self.link.tell("glass", json!({"look": look.glass, "rules": prefs.glass}));
         }
@@ -97,6 +102,7 @@ impl Host for Bridge {
         let Ok(s) = self.sh() else { return };
         s.push(new, prefs);
         let needs = |l: &Look| !l.wallpaper.item.is_empty() || l.widgets.enabled;
+        if old.start.enabled != new.start.enabled { let s = s.clone(); tauri::async_runtime::spawn_blocking(move || start_warm(&s)); }
         if needs(old) != needs(new) { let s = s.clone(); tauri::async_runtime::spawn_blocking(move || scenes(&s)); }
     }
 
@@ -198,6 +204,49 @@ fn toggle_edit(s: &Sh) {
         }
     };
     let _ = s.ui.emit("edit", json!({"on": on}));
+}
+
+/// The Start menu's window, made ahead of time so that it opens at once.
+fn start_warm(s: &Sh) {
+    static ONE: Mutex<()> = Mutex::new(());
+    let _one = ONE.lock();
+    let on = s.last.lock().as_ref().is_some_and(|(l, _)| l.start.enabled);
+    match s.ui.get_webview_window(START) {
+        Some(w) if !on => { let _ = w.destroy(); }
+        None if on => {
+            std::thread::spawn(start::data);
+            if let Err(e) = build(s, START, "start.html").transparent(true).shadow(false).always_on_top(true).skip_taskbar(true).resizable(false).inner_size(720.0, 720.0).build() {
+                s.toast(&format!("Không mở được menu Start: {e}"), "error");
+            }
+        }
+        _ => {}
+    }
+}
+
+/// The Windows key or the Start button. `v` says where the button and the taskbar are.
+fn start_open(s: &Sh, v: &Value) {
+    let Some(look) = s.last.lock().as_ref().map(|(l, _)| l.start.clone()).filter(|l| l.enabled) else { return };
+    start_warm(s);
+    let Some(w) = s.ui.get_webview_window(START) else { return };
+    if w.is_visible().unwrap_or(false) { return start_hide(s) }
+    if s.start_shut.lock().elapsed() < Duration::from_millis(350) { return }
+    use mm_core::StartLayout::*;
+    let (a, b) = match look.layout { List => (760.0, 720.0), Grid => (740.0, 740.0), Split => (940.0, 680.0), Search => (740.0, 600.0), Poster => (640.0, 800.0) };
+    let k = look.scale as f64;
+    let (x, y, wide, high) = start::spot(v, (a * k, b * k));
+    let _ = w.set_size(tauri::PhysicalSize::new(wide, high));
+    let _ = w.set_position(tauri::PhysicalPosition::new(x, y));
+    let _ = s.ui.emit_to(START, "start_open", json!({"search": v["search"], "edge": v["edge"], "x": x, "y": y, "monitor": v["monitor"]}));
+    let _ = w.show();
+    let _ = w.set_focus();
+}
+
+fn start_hide(s: &Sh) {
+    let Some(w) = s.ui.get_webview_window(START) else { return };
+    if !w.is_visible().unwrap_or(false) { return }
+    *s.start_shut.lock() = std::time::Instant::now();
+    let _ = s.ui.emit_to(START, "start_shut", Value::Null);
+    let _ = w.hide();
 }
 
 fn place(w: &WebviewWindow, m: &os::Screen) {
@@ -310,6 +359,7 @@ fn start_guard(s: &Sh) {
             }
             "error" | "glass" => ev.toast(v["text"].as_str().or(v.as_str()).unwrap_or("Có lỗi ở phần taskbar."), "error"),
             // A new resolution or another set of monitors; Windows settles for a moment first.
+            "start" => { let s = ev.clone(); std::thread::spawn(move || start_open(&s, &v)); }
             "display" => { let s = ev.clone(); std::thread::spawn(move || { std::thread::sleep(Duration::from_millis(700)); scenes(&s) }); }
             "offset" => {}
             other => { let _ = ev.ui.emit(other, v); }
@@ -331,11 +381,32 @@ fn watch(s: &Sh) {
     let mut keep: Vec<Box<dyn std::any::Any + Send>> = Vec::new();
     let m = s.clone();
     media::set_prefer(&s.core().prefs().media.prefer);
-    keep.push(Box::new(media::watch(move |n| {
-        *m.cover.lock() = n.cover.clone();
-        let cover = n.cover.as_ref().map(|b| format!("/system/cover?{:x}", b.iter().step_by(97).fold(b.len() as u64, |h, &x| h.wrapping_mul(31).wrapping_add(x as u64))));
-        m.core().media(json!({"active": n.active, "app": n.app, "title": n.title, "artist": n.artist, "album": n.album, "cover": cover,
+    fn tell(s: &Sh, n: &media::Now, cover: Option<Arc<Vec<u8>>>) {
+        let url = cover.as_ref().map(|b| format!("/system/cover?{:x}", b.iter().step_by(97).fold(b.len() as u64, |h, &x| h.wrapping_mul(31).wrapping_add(x as u64))));
+        *s.cover.lock() = cover;
+        s.core().media(json!({"active": n.active, "app": n.app, "title": n.title, "artist": n.artist, "album": n.album, "cover": url,
             "durationMs": n.duration_ms, "positionMs": n.position_ms, "at": n.at, "playing": n.playing}));
+    }
+    // What was found for the last title of a browser, so that pausing does not ask again.
+    type Found = (String, Option<Arc<Vec<u8>>>);
+    let better: Arc<Mutex<Found>> = Arc::default();
+    let latest: Arc<Mutex<media::Now>> = Arc::default();
+    keep.push(Box::new(media::watch(move |n| {
+        *latest.lock() = n.clone();
+        if !crate::art::wanted(&n.app, n.cover.as_ref().map(|c| c.as_slice())) { return tell(&m, n, n.cover.clone()) }
+        let mut known = better.lock();
+        if known.0 == n.title { return tell(&m, n, known.1.clone().or_else(|| n.cover.clone())) }
+        *known = (n.title.clone(), None);
+        tell(&m, n, n.cover.clone());
+        let (m, title, better, latest) = (m.clone(), n.title.clone(), better.clone(), latest.clone());
+        std::thread::spawn(move || {
+            let bridge = Bridge(OnceLock::from(m.clone()));
+            let Some(found) = crate::art::find(&bridge, &title).map(Arc::new) else { return };
+            let now = latest.lock().clone();
+            if now.title != title || !crate::art::wanted(&now.app, now.cover.as_ref().map(|c| c.as_slice())) { return }
+            *better.lock() = (title, Some(found.clone()));
+            tell(&m, &now, Some(found));
+        });
     })));
     let p = s.clone();
     keep.push(Box::new(peripherals::watch(move |list| { let _ = p.ui.emit("peripherals", json!(list)); })));
@@ -413,9 +484,22 @@ async fn call(app: AppHandle, window: WebviewWindow, cmd: String, args: Value) -
         "scene_ready" => { greet(&s); if window.label() == EDIT { let _ = window.show(); let _ = window.set_focus(); } else { scene_ready(&s, &window) } Ok(Value::Null) }
         "monitors" => Ok(json!(os::screens().iter().enumerate().map(|(i, m)| json!({"name": m.name, "primary": i == 0, "width": m.w, "height": m.h})).collect::<Vec<_>>())),
         "media_key" => os::media_key(args["do"].as_str().unwrap_or("")).map(|_| Value::Null),
+        "media_seek" => os::media_seek(args["ms"].as_u64().unwrap_or(0)).map(|_| Value::Null),
         "controls" => os::controls(None, args["sources"].as_bool().unwrap_or(false)),
         "controls_set" => os::controls(Some((args["control"].clone(), args["value"].as_f64().unwrap_or(-1.0) as f32)), false),
-        "dock_apps" => Ok(os::dock_apps()),
+        // One program's volume or silence, or just the list of them.
+        "mixer" => os::mixer(args["id"].as_str().map(|id| (id, args["volume"].as_f64().map(|v| v as f32), args["mute"].as_bool()))),
+        "lights" => os::lights(args["id"].as_str().map(|id| (id, args["value"].as_f64().unwrap_or(50.0) as f32))),
+        "dock_apps" => Ok(start::apps()),
+        "start_data" => Ok(start::data()),
+        "start_find" => Ok(start::search(args["q"].as_str().unwrap_or(""))),
+        "start_run" => { start_hide(&s); start::run(args["kind"].as_str().unwrap_or(""), args["target"].as_str().unwrap_or("")).map(|_| Value::Null) }
+        "start_hide" => { start_hide(&s); Ok(Value::Null) }
+        // The button in the control window: the menu as it looks now, without the Windows key.
+        "start_show" => { start_open(&s, &Value::Null); Ok(Value::Null) }
+        "start_hud" => { start_hide(&s); show_hud(&s); Ok(Value::Null) }
+        // A dock item that is a deed and not a program: `mm:lock`, `mm:play`…
+        "dock_do" if args["target"].as_str().is_some_and(|t| t.starts_with("mm:")) => quick(&s, &args["target"].as_str().unwrap_or("")[3..]).map(|_| Value::Null),
         "dock_do" => os::dock_do(args["target"].as_str().unwrap_or(""), args["do"].as_str().unwrap_or("open")).map(|_| Value::Null),
         "note_window" => note_window(&s, args["id"].as_str().unwrap_or("")),
         "note_image" => note_image(&args["bytes"]),
@@ -433,6 +517,23 @@ async fn call(app: AppHandle, window: WebviewWindow, cmd: String, args: Value) -
         "pick_save" => Ok(json!(rfd::FileDialog::new().set_parent(&window).set_file_name(args["name"].as_str().unwrap_or("meomaybe.json")).save_file())),
         _ => s.core().call(&cmd, args),
     }).await.map_err(|_| "Lệnh bị dừng giữa chừng.".to_string())?
+}
+
+/// The dock's own deeds. Restarting or switching off is left to the Start menu, where it takes two clicks.
+fn quick(s: &Sh, what: &str) -> Result<(), String> {
+    match what {
+        "play" | "next" | "previous" => os::media_key(what),
+        "mute" => {
+            let muted = os::controls(None, false)?["muted"].as_bool().unwrap_or(false);
+            os::controls(Some((json!({"kind": "mute"}), if muted { 0.0 } else { 1.0 })), false).map(|_| ())
+        }
+        "lock" | "sleep" => os::power(what),
+        "settings" => os::open_uri("ms-settings:"),
+        "music" => music_window(s, false).map(|_| ()),
+        "meomaybe" => { show_hud(s); Ok(()) }
+        "start" => { start_open(s, &Value::Null); Ok(()) }
+        _ => Err("Không có nút này.".into()),
+    }
 }
 
 /// A note widget in a small window of its own.
@@ -532,15 +633,18 @@ pub fn run(background: bool) {
         .on_window_event(|w, e| if let WindowEvent::DragDrop(DragDropEvent::Drop { paths, .. }) = e {
             // The page cannot see where a dropped file lives; the window can.
             let _ = w.emit_to(w.label(), "dropped", json!({"paths": paths}));
+        } else if let (WindowEvent::Focused(false), START) = (e, w.label()) {
+            let s = w.state::<Sh>().inner().clone();
+            std::thread::spawn(move || start_hide(&s));
         } else if let WindowEvent::CloseRequested { api, .. } = e {
             api.prevent_close();
             let s = w.state::<Sh>().inner().clone();
             let label = w.label().to_string();
-            std::thread::spawn(move || match label.as_str() { HUD => hide_hud(&s), EDIT => toggle_edit(&s), MUSIC => if let Some(w) = s.ui.get_webview_window(MUSIC) { let _ = w.hide(); }, l => if l.starts_with("note-") { if let Some(w) = s.ui.get_webview_window(l) { let _ = w.destroy(); } } });
+            std::thread::spawn(move || match label.as_str() { HUD => hide_hud(&s), START => start_hide(&s), EDIT => toggle_edit(&s), MUSIC => if let Some(w) = s.ui.get_webview_window(MUSIC) { let _ = w.hide(); }, l => if l.starts_with("note-") { if let Some(w) = s.ui.get_webview_window(l) { let _ = w.destroy(); } } });
         })
         .setup(move |app| {
             let bridge = Arc::new(Bridge(OnceLock::new()));
-            let sh = Arc::new(Shell { ui: app.handle().clone(), link: Link::new(), core: OnceLock::new(), hud_hidden: AtomicU32::new(0), last: Mutex::new(None), cover: Mutex::new(None), unsaid: Mutex::new(Vec::new()), paused: Mutex::new(Value::Null), placed: Mutex::new(Vec::new()),
+            let sh = Arc::new(Shell { ui: app.handle().clone(), link: Link::new(), core: OnceLock::new(), hud_hidden: AtomicU32::new(0), last: Mutex::new(None), cover: Mutex::new(None), unsaid: Mutex::new(Vec::new()), paused: Mutex::new(Value::Null), start_shut: Mutex::new(std::time::Instant::now()), placed: Mutex::new(Vec::new()),
                 #[cfg(windows)] watches: Mutex::new(Vec::new()) });
             let _ = bridge.0.set(sh.clone());
             let _ = sh.core.set(Arc::new(App::new(dirs.clone(), bridge)));
@@ -550,6 +654,7 @@ pub fn run(background: bool) {
             let bg = sh.clone();
             std::thread::spawn(move || {
                 scenes(&bg);
+                start_warm(&bg);
                 if !background { show_hud(&bg) }
                 loop { std::thread::sleep(Duration::from_secs(1)); bg.core().tick() }
             });

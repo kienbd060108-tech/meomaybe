@@ -1,8 +1,11 @@
 #![cfg_attr(windows, windows_subsystem = "windows")]
+#[cfg(windows)]
+mod art;
 mod files;
 mod link;
 mod os;
 mod shell;
+mod start;
 
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
@@ -16,7 +19,7 @@ fn main() {
         if let Some(i) = args.iter().position(|a| a == "--guard") {
             std::process::exit(args.get(i + 1).and_then(|p| p.parse().ok()).map_or(2, mm_win::guard::run));
         }
-        if has("--restore") { std::process::exit(mm_win::guard::restore_all()) }
+        if has("--restore") { std::process::exit(mm_win::guard::restore_all(has("--update"))) }
         if has("--self-test") { println!("{}", mm_win::guard::self_test()); return }
     }
     // A `webview2` folder next to the program (Microsoft's fixed-version runtime) wins over the one Windows has.

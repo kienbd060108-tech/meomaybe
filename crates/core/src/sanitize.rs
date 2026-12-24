@@ -63,6 +63,60 @@ fn filter(f: &mut Filter) {
     colour(&mut f.tint, &d.tint);
 }
 
+fn material(m: &mut Material, d: &Material) {
+    colour(&mut m.color, &d.color);
+    colour(&mut m.color2, &d.color2);
+    num(&mut m.opacity, 0.0, 1.0, d.opacity);
+    num(&mut m.pos_x, 0.0, 1.0, 0.5);
+    num(&mut m.pos_y, 0.0, 1.0, 0.5);
+    num(&mut m.zoom, 0.5, 4.0, 1.0);
+    num(&mut m.brightness, 0.2, 2.0, 1.0);
+    text(&mut m.art, 300);
+}
+
+fn rim(r: &mut Rim, d: &Rim) {
+    colour(&mut r.color, &d.color);
+    colour(&mut r.color2, &d.color2);
+    num(&mut r.width, 0.0, 6.0, d.width);
+    num(&mut r.opacity, 0.0, 1.0, d.opacity);
+    num(&mut r.glow, 0.0, 1.0, 0.0);
+}
+
+fn ornament(o: &mut Ornament, d: &Ornament) {
+    text(&mut o.kind, 40);
+    colour(&mut o.color, &d.color);
+    num(&mut o.opacity, 0.0, 1.0, d.opacity);
+}
+
+fn aura(a: &mut Aura) {
+    let d = Aura::default();
+    text(&mut a.preset, 40);
+    text(&mut a.motif, 40);
+    a.colors = a.colors.iter().filter_map(|c| hex_colour(c)).take(6).collect();
+    if a.colors.is_empty() {
+        a.colors = d.colors;
+    }
+    num(&mut a.width, 16.0, 200.0, d.width);
+    num(&mut a.strength, 0.05, 1.0, d.strength);
+    num(&mut a.speed, 0.05, 3.0, d.speed);
+    num(&mut a.motif_amount, 0.0, 1.0, d.motif_amount);
+}
+
+fn start(s: &mut Start) {
+    let d = Start::default();
+    material(&mut s.material, &d.material);
+    rim(&mut s.rim, &d.rim);
+    ornament(&mut s.ornament, &d.ornament);
+    num(&mut s.radius, 0.0, 48.0, d.radius);
+    text(&mut s.image, 300);
+    num(&mut s.image_dim, 0.0, 0.95, d.image_dim);
+    num(&mut s.image_blur, 0.0, 40.0, 0.0);
+    text(&mut s.effect, 20);
+    num(&mut s.effect_amount, 0.0, 1.0, d.effect_amount);
+    text(&mut s.font, 80);
+    num(&mut s.scale, 0.8, 1.4, 1.0);
+}
+
 fn taskbar(t: &mut Taskbar) {
     let d = Taskbar::default();
     num(&mut t.offset, -4000.0, 4000.0, 0.0);
@@ -70,24 +124,9 @@ fn taskbar(t: &mut Taskbar) {
     num(&mut t.radius, 0.0, 48.0, d.radius);
     num(&mut t.gap, 0.0, 40.0, d.gap);
     num(&mut t.visualizer, 0.0, 1.0, 0.0);
-    let m = &mut t.material;
-    colour(&mut m.color, &d.material.color);
-    colour(&mut m.color2, &d.material.color2);
-    num(&mut m.opacity, 0.0, 1.0, d.material.opacity);
-    num(&mut m.pos_x, 0.0, 1.0, 0.5);
-    num(&mut m.pos_y, 0.0, 1.0, 0.5);
-    num(&mut m.zoom, 0.5, 4.0, 1.0);
-    num(&mut m.brightness, 0.2, 2.0, 1.0);
-    text(&mut m.art, 300);
-    let r = &mut t.rim;
-    colour(&mut r.color, &d.rim.color);
-    colour(&mut r.color2, &d.rim.color2);
-    num(&mut r.width, 0.0, 6.0, d.rim.width);
-    num(&mut r.opacity, 0.0, 1.0, d.rim.opacity);
-    num(&mut r.glow, 0.0, 1.0, 0.0);
-    text(&mut t.ornament.kind, 40);
-    colour(&mut t.ornament.color, &d.ornament.color);
-    num(&mut t.ornament.opacity, 0.0, 1.0, d.ornament.opacity);
+    material(&mut t.material, &d.material);
+    rim(&mut t.rim, &d.rim);
+    ornament(&mut t.ornament, &d.ornament);
     colour(&mut t.indicator.color, &d.indicator.color);
 }
 
@@ -154,6 +193,8 @@ pub fn look(l: &mut Look) {
     unique(&mut l.chibi.cast, 20, 80);
     num(&mut l.chibi.size, 24.0, 200.0, 64.0);
     num(&mut l.chibi.speed, 0.1, 4.0, 1.0);
+    aura(&mut l.aura);
+    start(&mut l.start);
     text(&mut l.trail.kind, 40);
     num(&mut l.trail.amount, 0.0, 1.0, 0.5);
     l.trail.color = hex_colour(&l.trail.color).unwrap_or_default();

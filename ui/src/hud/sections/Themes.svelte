@@ -8,7 +8,7 @@
   import Icon from '../parts/Icon.svelte'
   import Row from '../parts/Row.svelte'
   import Switch from '../parts/Switch.svelte'
-  import { barLine, castLine, glassLine, trailLine, widgetLine } from '../words'
+  import { auraLine, startLine, barLine, castLine, glassLine, trailLine, widgetLine } from '../words'
   import Pane from './Pane.svelte'
 
   const snap = $derived(app.snap!)
@@ -23,6 +23,8 @@
     ['Widget', widgetLine(look.widgets), 'widgets', null],
     ['Chibi', castLine(look.chibi), 'taskbar', 'chibi'],
     ['Vệt chuột', trailLine(look.trail), 'taskbar', 'trail'],
+    ['Viền sáng', auraLine(look.aura), 'taskbar', 'aura'],
+    ['Window', startLine(look.start), 'window', null],
     ['Kính app', glassLine(look.glass), 'glass', null],
   ] as [string, string, Section, string | null][])
   const tones = $derived([look.palette.ground, look.palette.ink, look.palette.muted, look.palette.accent, look.palette.accent2])
@@ -64,7 +66,7 @@
         <input class="field" bind:value={name} placeholder="Đặt tên, ví dụ Phòng học tối" aria-label="Tên bộ cảnh" maxlength="60" />
         <button class="button main" disabled={!name.trim()}>Lưu</button>
       </form>
-      <p class="hint">Lưu cả hình nền, taskbar, widget, chibi, vệt chuột, kính app và màu.</p>
+      <p class="hint">Lưu cả hình nền, taskbar, widget, chibi, vệt chuột, viền sáng, menu Start, kính app và màu.</p>
     </Row>
     <Row id="mine" title="Bộ của bạn" value={mine.length ? `${mine.length} bộ` : 'Chưa có'}>
       {#each mine as t (t.id)}

@@ -8,9 +8,10 @@
   let { id, title, value = '', keys = [], children }: { id: string; title: string; value?: string; keys?: string[]; children: Snippet } = $props()
   const open = $derived(ui.row === id)
   const dirty = $derived(open && keys.some(changed))
-  let el: HTMLElement
+  let el: HTMLElement, tall = $state(0)
+  // Also when the row grows: a switch turned on at the bottom must not open its settings out of sight.
   $effect(() => {
-    if (open) void tick().then(() => setTimeout(() => el?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 230))
+    if (open && tall) void tick().then(() => setTimeout(() => el?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 230))
   })
 </script>
 
@@ -23,7 +24,7 @@
     </button>
     {#if dirty}<button class="link again" onclick={() => reset(keys, title.toLowerCase())}>Đặt lại</button>{/if}
   </div>
-  {#if open}<div class="body" transition:unfold><div class="stack inner">{@render children()}</div></div>{/if}
+  {#if open}<div class="body" transition:unfold><div class="stack inner" bind:offsetHeight={tall}>{@render children()}</div></div>{/if}
 </section>
 
 <style>

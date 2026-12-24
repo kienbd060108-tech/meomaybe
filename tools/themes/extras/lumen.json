@@ -1,0 +1,1522 @@
+{
+"canh-01": [
+{
+"kind": "dock",
+"cut": 3,
+"effect": "",
+"plate": "none"
+},
+{
+"kind": "controls",
+"cut": 0,
+"effect": "",
+"plate": "none"
+}
+],
+"canh-02": [
+{
+"kind": "dock",
+"cut": 0,
+"effect": "",
+"plate": "veil"
+},
+{
+"kind": "coverflow",
+"cut": 2,
+"effect": "",
+"plate": "veil"
+},
+{
+"kind": "controls",
+"cut": 0,
+"effect": "",
+"plate": "veil"
+}
+],
+"canh-03": [
+{
+"kind": "dock",
+"cut": 3,
+"effect": "",
+"plate": "fused"
+},
+{
+"kind": "controls",
+"cut": 3,
+"effect": "",
+"plate": "fused"
+}
+],
+"canh-04": [
+{
+"kind": "coverflow",
+"cut": 0,
+"effect": "",
+"plate": "fused"
+},
+{
+"kind": "dock",
+"cut": 2,
+"effect": "",
+"plate": "fused"
+}
+],
+"canh-05": [],
+"canh-06": [
+{
+"kind": "dock",
+"cut": 2,
+"effect": "",
+"plate": "glass"
+},
+{
+"kind": "controls",
+"cut": 3,
+"effect": "",
+"plate": "glass"
+}
+],
+"canh-07": [
+{
+"kind": "dock",
+"cut": 5,
+"effect": "mono",
+"plate": "none"
+},
+{
+"kind": "controls",
+"cut": 0,
+"effect": "mono",
+"plate": "none"
+}
+],
+"canh-08": [
+{
+"kind": "dock",
+"cut": 5,
+"effect": "",
+"plate": "none"
+},
+{
+"kind": "controls",
+"cut": 1,
+"effect": "",
+"plate": "none"
+}
+],
+"canh-09": [
+{
+"kind": "dock",
+"cut": 4,
+"effect": "",
+"plate": "glass"
+},
+{
+"kind": "controls",
+"cut": 1,
+"effect": "",
+"plate": "glass"
+}
+],
+"canh-10": [],
+"canh-11": [],
+"canh-12": [
+{
+"kind": "dock",
+"cut": 4,
+"effect": "",
+"plate": "veil"
+},
+{
+"kind": "controls",
+"cut": 1,
+"effect": "",
+"plate": "veil"
+}
+],
+"canh-13": [],
+"canh-14": [
+{
+"kind": "dock",
+"cut": 2,
+"effect": "",
+"plate": "fused"
+},
+{
+"kind": "controls",
+"cut": 1,
+"effect": "",
+"plate": "fused"
+}
+],
+"canh-15": [],
+"canh-16": [
+{
+"kind": "dock",
+"cut": 1,
+"effect": "",
+"plate": "veil"
+},
+{
+"kind": "controls",
+"cut": 0,
+"effect": "",
+"plate": "veil"
+}
+],
+"canh-17": [
+{
+"kind": "dock",
+"cut": 1,
+"effect": "",
+"plate": "glass"
+},
+{
+"kind": "coverflow",
+"cut": 0,
+"effect": "",
+"plate": "glass"
+},
+{
+"kind": "controls",
+"cut": 1,
+"effect": "",
+"plate": "glass"
+}
+],
+"canh-18": [],
+"canh-19": [
+{
+"kind": "dock",
+"cut": 2,
+"effect": "",
+"plate": "fused"
+},
+{
+"kind": "controls",
+"cut": 3,
+"effect": "",
+"plate": "fused"
+}
+],
+"canh-20": [
+{
+"kind": "dock",
+"cut": 0,
+"effect": "",
+"plate": "veil"
+},
+{
+"kind": "controls",
+"cut": 0,
+"effect": "",
+"plate": "veil"
+}
+],
+"canh-21": [
+{
+"kind": "controls",
+"cut": 0,
+"effect": "",
+"plate": "veil"
+}
+],
+"canh-22": [],
+"canh-23": [
+{
+"kind": "controls",
+"cut": 0,
+"effect": "",
+"plate": "none"
+}
+],
+"canh-24": [
+{
+"kind": "controls",
+"cut": 0,
+"effect": "",
+"plate": "none"
+}
+],
+"canh-25": [
+{
+"kind": "coverflow",
+"cut": 1,
+"effect": "",
+"plate": "veil"
+},
+{
+"kind": "dock",
+"cut": 3,
+"effect": "",
+"plate": "veil"
+},
+{
+"kind": "controls",
+"cut": 2,
+"effect": "",
+"plate": "veil"
+}
+],
+"canh-26": [
+{
+"kind": "dock",
+"cut": 0,
+"effect": "",
+"plate": "veil"
+},
+{
+"kind": "controls",
+"cut": 1,
+"effect": "",
+"plate": "veil"
+}
+],
+"canh-27": [
+{
+"kind": "dock",
+"cut": 2,
+"effect": "",
+"plate": "fused"
+}
+],
+"canh-28": [
+{
+"kind": "dock",
+"cut": 3,
+"effect": "",
+"plate": "glass"
+}
+],
+"canh-29": [
+{
+"kind": "dock",
+"cut": 5,
+"effect": "",
+"plate": "none"
+},
+{
+"kind": "controls",
+"cut": 0,
+"effect": "",
+"plate": "none"
+}
+],
+"canh-30": [],
+"canh-31": [
+{
+"kind": "dock",
+"cut": 3,
+"effect": "",
+"plate": "veil"
+},
+{
+"kind": "controls",
+"cut": 1,
+"effect": "",
+"plate": "veil"
+}
+],
+"canh-32": [],
+"canh-33": [],
+"canh-34": [
+{
+"kind": "dock",
+"cut": 1,
+"effect": "",
+"plate": "veil"
+},
+{
+"kind": "controls",
+"cut": 1,
+"effect": "",
+"plate": "veil"
+}
+],
+"canh-35": [
+{
+"kind": "dock",
+"cut": 5,
+"effect": "",
+"plate": "none"
+}
+],
+"canh-36": [],
+"canh-37": [
+{
+"kind": "dock",
+"cut": 0,
+"effect": "",
+"plate": "glass"
+},
+{
+"kind": "controls",
+"cut": 3,
+"effect": "",
+"plate": "glass"
+}
+],
+"canh-38": [
+{
+"kind": "dock",
+"cut": 0,
+"effect": "",
+"plate": "none"
+},
+{
+"kind": "controls",
+"cut": 0,
+"effect": "",
+"plate": "none"
+}
+],
+"canh-39": [],
+"canh-40": [],
+"canh-41": [
+{
+"kind": "dock",
+"cut": 2,
+"effect": "mono",
+"plate": "fused"
+},
+{
+"kind": "controls",
+"cut": 0,
+"effect": "mono",
+"plate": "fused"
+}
+],
+"canh-42": [
+{
+"kind": "dock",
+"cut": 5,
+"effect": "",
+"plate": "none"
+},
+{
+"kind": "controls",
+"cut": 2,
+"effect": "",
+"plate": "none"
+}
+],
+"canh-43": [
+{
+"kind": "dock",
+"cut": 0,
+"effect": "",
+"plate": "veil"
+}
+],
+"canh-44": [
+{
+"kind": "dock",
+"cut": 2,
+"effect": "",
+"plate": "fused"
+},
+{
+"kind": "controls",
+"cut": 3,
+"effect": "",
+"plate": "fused"
+}
+],
+"canh-45": [
+{
+"kind": "dock",
+"cut": 0,
+"effect": "",
+"plate": "glass"
+},
+{
+"kind": "controls",
+"cut": 2,
+"effect": "",
+"plate": "glass"
+}
+],
+"canh-46": [
+{
+"kind": "dock",
+"cut": 1,
+"effect": "",
+"plate": "glass"
+},
+{
+"kind": "controls",
+"cut": 0,
+"effect": "",
+"plate": "glass"
+}
+],
+"canh-47": [
+{
+"kind": "dock",
+"cut": 0,
+"effect": "",
+"plate": "none"
+},
+{
+"kind": "controls",
+"cut": 1,
+"effect": "",
+"plate": "none"
+}
+],
+"canh-48": [
+{
+"kind": "dock",
+"cut": 1,
+"effect": "",
+"plate": "none"
+}
+],
+"canh-49": [
+{
+"kind": "dock",
+"cut": 3,
+"effect": "",
+"plate": "glass"
+},
+{
+"kind": "controls",
+"cut": 3,
+"effect": "",
+"plate": "glass"
+}
+],
+"canh-50": [
+{
+"kind": "dock",
+"cut": 3,
+"effect": "",
+"plate": "fused"
+},
+{
+"kind": "controls",
+"cut": 1,
+"effect": "",
+"plate": "fused"
+}
+],
+"canh-51": [
+{
+"kind": "dock",
+"cut": 2,
+"effect": "",
+"plate": "glass"
+},
+{
+"kind": "controls",
+"cut": 0,
+"effect": "",
+"plate": "glass"
+}
+],
+"canh-52": [
+{
+"kind": "dock",
+"cut": 4,
+"effect": "",
+"plate": "fused"
+}
+],
+"canh-53": [
+{
+"kind": "dock",
+"cut": 3,
+"effect": "",
+"plate": "veil"
+}
+],
+"canh-54": [
+{
+"kind": "dock",
+"cut": 4,
+"effect": "",
+"plate": "veil"
+}
+],
+"canh-55": [
+{
+"kind": "dock",
+"cut": 4,
+"effect": "",
+"plate": "glass"
+},
+{
+"kind": "controls",
+"cut": 3,
+"effect": "",
+"plate": "glass"
+}
+],
+"canh-56": [
+{
+"kind": "dock",
+"cut": 3,
+"effect": "",
+"plate": "veil"
+}
+],
+"canh-57": [
+{
+"kind": "dock",
+"cut": 0,
+"effect": "",
+"plate": "veil"
+},
+{
+"kind": "controls",
+"cut": 2,
+"effect": "",
+"plate": "veil"
+}
+],
+"canh-58": [
+{
+"kind": "dock",
+"cut": 5,
+"effect": "",
+"plate": "none"
+},
+{
+"kind": "coverflow",
+"cut": 2,
+"effect": "",
+"plate": "none"
+}
+],
+"canh-59": [
+{
+"kind": "dock",
+"cut": 4,
+"effect": "",
+"plate": "glass"
+},
+{
+"kind": "controls",
+"cut": 3,
+"effect": "",
+"plate": "glass"
+}
+],
+"canh-60": [
+{
+"kind": "dock",
+"cut": 4,
+"effect": "",
+"plate": "veil"
+},
+{
+"kind": "controls",
+"cut": 1,
+"effect": "",
+"plate": "veil"
+}
+],
+"canh-61": [
+{
+"kind": "dock",
+"cut": 0,
+"effect": "",
+"plate": "veil"
+}
+],
+"canh-62": [
+{
+"kind": "dock",
+"cut": 4,
+"effect": "",
+"plate": "veil"
+}
+],
+"canh-63": [
+{
+"kind": "dock",
+"cut": 5,
+"effect": "mono",
+"plate": "none"
+},
+{
+"kind": "controls",
+"cut": 2,
+"effect": "mono",
+"plate": "none"
+}
+],
+"canh-64": [
+{
+"kind": "dock",
+"cut": 3,
+"effect": "",
+"plate": "veil"
+},
+{
+"kind": "controls",
+"cut": 1,
+"effect": "",
+"plate": "veil"
+}
+],
+"canh-65": [
+{
+"kind": "dock",
+"cut": 2,
+"effect": "",
+"plate": "fused"
+},
+{
+"kind": "controls",
+"cut": 3,
+"effect": "",
+"plate": "fused"
+}
+],
+"canh-66": [
+{
+"kind": "dock",
+"cut": 4,
+"effect": "",
+"plate": "veil"
+},
+{
+"kind": "controls",
+"cut": 3,
+"effect": "",
+"plate": "veil"
+}
+],
+"canh-67": [
+{
+"kind": "dock",
+"cut": 2,
+"effect": "",
+"plate": "glass"
+},
+{
+"kind": "controls",
+"cut": 3,
+"effect": "",
+"plate": "glass"
+}
+],
+"canh-68": [
+{
+"kind": "dock",
+"cut": 0,
+"effect": "",
+"plate": "veil"
+}
+],
+"canh-69": [
+{
+"kind": "dock",
+"cut": 2,
+"effect": "",
+"plate": "fused"
+},
+{
+"kind": "controls",
+"cut": 3,
+"effect": "",
+"plate": "fused"
+}
+],
+"canh-70": [
+{
+"kind": "dock",
+"cut": 3,
+"effect": "",
+"plate": "glass"
+},
+{
+"kind": "controls",
+"cut": 2,
+"effect": "",
+"plate": "glass"
+}
+],
+"canh-71": [
+{
+"kind": "dock",
+"cut": 5,
+"effect": "",
+"plate": "none"
+},
+{
+"kind": "coverflow",
+"cut": 4,
+"effect": "",
+"plate": "none"
+}
+],
+"canh-72": [],
+"canh-73": [
+{
+"kind": "dock",
+"cut": 4,
+"effect": "",
+"plate": "veil"
+}
+],
+"canh-74": [
+{
+"kind": "dock",
+"cut": 1,
+"effect": "",
+"plate": "glass"
+},
+{
+"kind": "controls",
+"cut": 3,
+"effect": "",
+"plate": "glass"
+}
+],
+"canh-75": [
+{
+"kind": "dock",
+"cut": 4,
+"effect": "",
+"plate": "fused"
+},
+{
+"kind": "controls",
+"cut": 3,
+"effect": "",
+"plate": "fused"
+}
+],
+"mm-dieu-nhay-tat-nang": [
+{
+"kind": "coverflow",
+"cut": 4,
+"effect": "",
+"plate": "veil"
+}
+],
+"mm-chuyen-tau-tuyet": [
+{
+"kind": "dock",
+"cut": 1,
+"effect": "",
+"plate": "glass"
+}
+],
+"mm-thanh-pho-dia-than": [
+{
+"kind": "dock",
+"cut": 4,
+"effect": "",
+"plate": "veil"
+},
+{
+"kind": "controls",
+"cut": 2,
+"effect": "",
+"plate": "veil"
+}
+],
+"mm-cay-hoa-mot-minh": [
+{
+"kind": "dock",
+"cut": 5,
+"effect": "",
+"plate": "none"
+}
+],
+"mm-he-chua-het": [
+{
+"kind": "coverflow",
+"cut": 1,
+"effect": "",
+"plate": "none"
+},
+{
+"kind": "dock",
+"cut": 0,
+"effect": "",
+"plate": "glass"
+}
+],
+"mm-mat-troi-den": [
+{
+"kind": "coverflow",
+"cut": 3,
+"effect": "",
+"plate": "veil"
+}
+],
+"mm-diem-ngam-hong": [
+{
+"kind": "dock",
+"cut": 4,
+"effect": "",
+"plate": "none"
+},
+{
+"kind": "coverflow",
+"cut": 4,
+"effect": "",
+"plate": "none"
+}
+],
+"mm-vom-cua-do": [
+{
+"kind": "coverflow",
+"cut": 1,
+"effect": "",
+"plate": "veil"
+},
+{
+"kind": "dock",
+"cut": 0,
+"effect": "",
+"plate": "veil"
+}
+],
+"mm-mai-nha-tam-muoi": [],
+"mm-tin-hieu-tang-bay": [
+{
+"kind": "coverflow",
+"cut": 0,
+"effect": "",
+"plate": "veil"
+}
+],
+"mm-thuc-don-hem-mua": [
+{
+"kind": "dock",
+"cut": 1,
+"effect": "",
+"plate": "glass"
+},
+{
+"kind": "coverflow",
+"cut": 1,
+"effect": "",
+"plate": "glass"
+},
+{
+"kind": "controls",
+"cut": 2,
+"effect": "",
+"plate": "glass"
+}
+],
+"mm-quan-bang-meo-hoang": [
+{
+"kind": "coverflow",
+"cut": 3,
+"effect": "",
+"plate": "glass"
+},
+{
+"kind": "controls",
+"cut": 2,
+"effect": "",
+"plate": "glass"
+},
+{
+"kind": "dock",
+"cut": 4,
+"effect": "",
+"plate": "glass"
+}
+],
+"mm-khong-luu-tang-chin-muoi": [
+{
+"kind": "coverflow",
+"cut": 0,
+"effect": "",
+"plate": "fused"
+},
+{
+"kind": "controls",
+"cut": 2,
+"effect": "",
+"plate": "fused"
+},
+{
+"kind": "dock",
+"cut": 2,
+"effect": "",
+"plate": "fused"
+}
+],
+"mm-khach-san-khong-ngu": [
+{
+"kind": "dock",
+"cut": 0,
+"effect": "",
+"plate": "glass"
+},
+{
+"kind": "controls",
+"cut": 2,
+"effect": "",
+"plate": "glass"
+}
+],
+"mm-hanh-tinh-hong": [
+{
+"kind": "coverflow",
+"cut": 4,
+"effect": "",
+"plate": "fused"
+},
+{
+"kind": "dock",
+"cut": 2,
+"effect": "",
+"plate": "fused"
+}
+],
+"mm-xe-ba-chan-troi": [
+{
+"kind": "dock",
+"cut": 5,
+"effect": "",
+"plate": "none"
+},
+{
+"kind": "controls",
+"cut": 1,
+"effect": "",
+"plate": "none"
+}
+],
+"mm-ke-gac-thanh": [
+{
+"kind": "dock",
+"cut": 4,
+"effect": "",
+"plate": "veil"
+},
+{
+"kind": "coverflow",
+"cut": 4,
+"effect": "",
+"plate": "veil"
+}
+],
+"mm-hao-quang-thu-hai": [],
+"mm-luoi-kiem-cuoi": [
+{
+"kind": "dock",
+"cut": 5,
+"effect": "",
+"plate": "veil"
+},
+{
+"kind": "controls",
+"cut": 0,
+"effect": "",
+"plate": "veil"
+}
+],
+"mm-hoi-bac": [
+{
+"kind": "coverflow",
+"cut": 3,
+"effect": "mono",
+"plate": "veil"
+},
+{
+"kind": "dock",
+"cut": 5,
+"effect": "mono",
+"plate": "none"
+}
+],
+"mm-ke-khoac-dem": [],
+"mm-trai-lua-duoi-thanh": [
+{
+"kind": "dock",
+"cut": 1,
+"effect": "",
+"plate": "veil"
+},
+{
+"kind": "coverflow",
+"cut": 1,
+"effect": "",
+"plate": "veil"
+}
+],
+"mm-dan-chim-bao-tran": [
+{
+"kind": "dock",
+"cut": 5,
+"effect": "",
+"plate": "none"
+},
+{
+"kind": "controls",
+"cut": 0,
+"effect": "",
+"plate": "none"
+}
+],
+"mm-nguyet-thuc-do": [],
+"mm-kinh-mau-thanh-duong": [
+{
+"kind": "dock",
+"cut": 2,
+"effect": "",
+"plate": "veil"
+},
+{
+"kind": "coverflow",
+"cut": 2,
+"effect": "",
+"plate": "veil"
+}
+],
+"mm-dau-lau-diem-anh": [
+{
+"kind": "dock",
+"cut": 1,
+"effect": "mono",
+"plate": "none"
+},
+{
+"kind": "controls",
+"cut": 1,
+"effect": "mono",
+"plate": "none"
+}
+],
+"mm-hiep-si-muc": [],
+"mm-vet-tim-duong-dua": [
+{
+"kind": "coverflow",
+"cut": 4,
+"effect": "",
+"plate": "glass"
+},
+{
+"kind": "dock",
+"cut": 4,
+"effect": "",
+"plate": "glass"
+}
+],
+"mm-mot-minh-do": [
+{
+"kind": "dock",
+"cut": 0,
+"effect": "",
+"plate": "veil"
+},
+{
+"kind": "controls",
+"cut": 0,
+"effect": "",
+"plate": "veil"
+}
+],
+"mm-giao-dau-luc-bon-gio": [
+{
+"kind": "dock",
+"cut": 1,
+"effect": "",
+"plate": "veil"
+},
+{
+"kind": "controls",
+"cut": 1,
+"effect": "",
+"plate": "veil"
+}
+],
+"mm-deo-khuya-vang-xe": [
+{
+"kind": "dock",
+"cut": 4,
+"effect": "",
+"plate": "veil"
+},
+{
+"kind": "controls",
+"cut": 2,
+"effect": "",
+"plate": "veil"
+}
+],
+"mm-ghe-lai-dem-mua": [
+{
+"kind": "dock",
+"cut": 1,
+"effect": "",
+"plate": "glass"
+},
+{
+"kind": "coverflow",
+"cut": 2,
+"effect": "",
+"plate": "glass"
+},
+{
+"kind": "controls",
+"cut": 1,
+"effect": "",
+"plate": "glass"
+}
+],
+"mm-itasha-hoang-hon": [
+{
+"kind": "dock",
+"cut": 4,
+"effect": "",
+"plate": "veil"
+}
+],
+"mm-hong-keo-cao-su": [
+{
+"kind": "dock",
+"cut": 5,
+"effect": "",
+"plate": "none"
+},
+{
+"kind": "controls",
+"cut": 0,
+"effect": "",
+"plate": "none"
+}
+],
+"mm-mot-net-tron": [],
+"mm-goi-ca-len-an": [
+{
+"kind": "dock",
+"cut": 2,
+"effect": "",
+"plate": "fused"
+}
+],
+"mm-dem-hoa-dang": [
+{
+"kind": "dock",
+"cut": 3,
+"effect": "",
+"plate": "veil"
+},
+{
+"kind": "coverflow",
+"cut": 1,
+"effect": "",
+"plate": "veil"
+}
+],
+"mm-bong-tren-trang": [],
+"mm-so-dung-tren-nui": [],
+"mm-ga-nui": [
+{
+"kind": "dock",
+"cut": 1,
+"effect": "",
+"plate": "veil"
+},
+{
+"kind": "coverflow",
+"cut": 2,
+"effect": "",
+"plate": "veil"
+},
+{
+"kind": "controls",
+"cut": 1,
+"effect": "",
+"plate": "veil"
+}
+],
+"mm-to-lich-binh-minh": [],
+"mm-thung-lung-mat-ong": [
+{
+"kind": "dock",
+"cut": 0,
+"effect": "",
+"plate": "veil"
+},
+{
+"kind": "controls",
+"cut": 2,
+"effect": "",
+"plate": "veil"
+}
+],
+"mm-sua-den-long": [
+{
+"kind": "dock",
+"cut": 2,
+"effect": "",
+"plate": "fused"
+},
+{
+"kind": "coverflow",
+"cut": 0,
+"effect": "",
+"plate": "fused"
+},
+{
+"kind": "controls",
+"cut": 3,
+"effect": "",
+"plate": "fused"
+}
+],
+"mm-suoi-ngoc": [],
+"mm-nui-soi-bong": [
+{
+"kind": "dock",
+"cut": 3,
+"effect": "",
+"plate": "glass"
+},
+{
+"kind": "controls",
+"cut": 0,
+"effect": "",
+"plate": "glass"
+}
+],
+"mm-dung-nhin-xuong": [
+{
+"kind": "dock",
+"cut": 4,
+"effect": "",
+"plate": "glass"
+},
+{
+"kind": "coverflow",
+"cut": 4,
+"effect": "",
+"plate": "glass"
+}
+],
+"mm-vach-xuat-phat": [
+{
+"kind": "dock",
+"cut": 0,
+"effect": "mono",
+"plate": "none"
+},
+{
+"kind": "controls",
+"cut": 1,
+"effect": "mono",
+"plate": "none"
+}
+],
+"mm-bao-cao-giay-den": [],
+"mm-co-uot": [],
+"mm-kinh-do": [],
+"mm-tuong-doc-ma": [
+{
+"kind": "dock",
+"cut": 5,
+"effect": "mono",
+"plate": "none"
+}
+],
+"mm-vang-son-mai": [],
+"mm-mot-hoi-tho": [
+{
+"kind": "dock",
+"cut": 5,
+"effect": "mono",
+"plate": "none"
+}
+],
+"mm-anh-mat-do": [
+{
+"kind": "coverflow",
+"cut": 2,
+"effect": "",
+"plate": "veil"
+},
+{
+"kind": "dock",
+"cut": 0,
+"effect": "",
+"plate": "veil"
+}
+],
+"mm-thanh-nu-lam": [
+{
+"kind": "dock",
+"cut": 5,
+"effect": "",
+"plate": "veil"
+},
+{
+"kind": "controls",
+"cut": 0,
+"effect": "",
+"plate": "veil"
+}
+],
+"mm-con-mat-canh": [
+{
+"kind": "controls",
+"cut": 0,
+"effect": "",
+"plate": "veil"
+}
+],
+"mm-dem-son-dau": [
+{
+"kind": "coverflow",
+"cut": 3,
+"effect": "",
+"plate": "veil"
+}
+],
+"mm-duoi-tan-den": [
+{
+"kind": "coverflow",
+"cut": 3,
+"effect": "",
+"plate": "veil"
+},
+{
+"kind": "controls",
+"cut": 2,
+"effect": "",
+"plate": "veil"
+},
+{
+"kind": "dock",
+"cut": 0,
+"effect": "",
+"plate": "veil"
+}
+],
+"mm-ria-cuc-quang": [
+{
+"kind": "dock",
+"cut": 2,
+"effect": "",
+"plate": "fused"
+},
+{
+"kind": "coverflow",
+"cut": 0,
+"effect": "",
+"plate": "fused"
+},
+{
+"kind": "controls",
+"cut": 0,
+"effect": "",
+"plate": "fused"
+}
+],
+"mm-ngan-ha-nghieng": [
+{
+"kind": "coverflow",
+"cut": 3,
+"effect": "",
+"plate": "glass"
+},
+{
+"kind": "dock",
+"cut": 3,
+"effect": "",
+"plate": "glass"
+}
+],
+"mm-tinh-van-lua": [
+{
+"kind": "dock",
+"cut": 1,
+"effect": "",
+"plate": "glass"
+},
+{
+"kind": "controls",
+"cut": 1,
+"effect": "",
+"plate": "glass"
+}
+],
+"mm-tram-quy-dao": [
+{
+"kind": "dock",
+"cut": 1,
+"effect": "",
+"plate": "glass"
+},
+{
+"kind": "controls",
+"cut": 0,
+"effect": "",
+"plate": "glass"
+}
+],
+"mm-chan-troi-su-kien": [
+{
+"kind": "dock",
+"cut": 3,
+"effect": "",
+"plate": "fused"
+}
+],
+"mm-hai-nua-bong-toi": [
+{
+"kind": "coverflow",
+"cut": 0,
+"effect": "",
+"plate": "fused"
+},
+{
+"kind": "controls",
+"cut": 2,
+"effect": "",
+"plate": "fused"
+},
+{
+"kind": "dock",
+"cut": 2,
+"effect": "",
+"plate": "fused"
+}
+],
+"mm-cong-anh-sang": [
+{
+"kind": "dock",
+"cut": 2,
+"effect": "",
+"plate": "fused"
+},
+{
+"kind": "controls",
+"cut": 3,
+"effect": "",
+"plate": "fused"
+}
+],
+"mm-ngan-ha-dong-chai": [
+{
+"kind": "coverflow",
+"cut": 1,
+"effect": "",
+"plate": "glass"
+},
+{
+"kind": "dock",
+"cut": 4,
+"effect": "",
+"plate": "glass"
+},
+{
+"kind": "controls",
+"cut": 3,
+"effect": "",
+"plate": "glass"
+}
+]
+}

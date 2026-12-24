@@ -22,6 +22,8 @@ export const LOOK: Look = {
   chibi: { enabled: false, cast: [], size: 64, speed: 1 },
   trail: { kind: '', scope: 'desktop', amount: 0.5, color: '' },
   glass: { enabled: false, focus: 0.94, idle: 0.82 },
+  aura: { enabled: false, preset: '', shape: 'glow', flow: 'breathe', sides: 'all', colors: ['#ff8a5c', '#ffc27a'], width: 64, strength: 0.8, speed: 0.6, motif: '', motifAmount: 0.5, scope: 'everywhere' },
+  start: { enabled: false, layout: 'list', matchBar: true, material: { kind: 'glass', color: '#101216', color2: '#101216', opacity: 0.55, art: '', fit: 'fill', posX: 0.5, posY: 0.5, zoom: 1, brightness: 1, gaze: true }, rim: { style: 'hairline', color: '#ffffff', color2: '#ffffff', width: 1, opacity: 0.35, glow: 0 }, ornament: { kind: '', color: '#ffffff', opacity: 0.8 }, radius: 16, image: '', imageDim: 0.45, imageBlur: 0, effect: '', effectAmount: 0.4, font: '', scale: 1 },
   palette: { mode: 'wallpaper', dark: true, ground: '#17191d', ink: '#f1f2f4', muted: '#a7acb5', accent: '#8fb7ff', accent2: '#f0b7c6' },
 }
 

@@ -555,6 +555,8 @@ impl App {
             "chibi" => new.look.chibi = seed.chibi,
             "trail" => new.look.trail = seed.trail,
             "glass" => new.look.glass = seed.glass,
+            "aura" => new.look.aura = seed.aura,
+            "start" => new.look.start = seed.start,
             "palette" => new.look.palette = seed.palette,
             "all" => {
                 new.look = seed;
@@ -593,8 +595,14 @@ impl App {
             // The theme left the colours to its wallpaper.
             self.sync_palette(&Look::default(), &mut look);
         }
-        let was = self.find_theme(&current.theme).map(|t| t.theme.look.widgets.layers).unwrap_or_default();
-        let mine = widgets::keep(&current.prefs.mine, &current.look.widgets.layers, &was);
+        let before = self.find_theme(&current.theme).map(|t| t.theme.look).unwrap_or_default();
+        // What the person switched off in the last set stays off in the next one, and the light stays where they want it.
+        look.aura.enabled &= !before.aura.enabled || current.look.aura.enabled;
+        look.start.enabled &= !before.start.enabled || current.look.start.enabled;
+        if current.look.aura.enabled {
+            look.aura.scope = current.look.aura.scope;
+        }
+        let mine = widgets::keep(&current.prefs.mine, &current.look.widgets.layers, &before.widgets.layers);
         widgets::fill(&mine, &mut look.widgets.layers);
         (look.taskbar.edge, look.taskbar.edge_own) = (current.look.taskbar.edge, current.look.taskbar.edge_own);
         self.ask_host(&look, &current.prefs)?;
@@ -649,6 +657,8 @@ impl App {
                 "chibi" => look.chibi = from.chibi.clone(),
                 "trail" => look.trail = from.trail.clone(),
                 "glass" => look.glass = from.glass.clone(),
+                "aura" => look.aura = from.aura.clone(),
+                "start" => look.start = from.start.clone(),
                 "palette" => look.palette = from.palette.clone(),
                 _ => {}
             }
@@ -700,6 +710,7 @@ impl App {
             let l = &mut c.look;
             (l.taskbar.enabled, l.glass.enabled, l.widgets.enabled, l.chibi.enabled) = (false, false, false, false);
             l.trail.kind.clear();
+            (l.aura.enabled, l.start.enabled) = (false, false);
             l.wallpaper.item.clear();
             l.wallpaper.per_monitor.clear();
             c.prefs.playlist.mode = PlaylistMode::Off;

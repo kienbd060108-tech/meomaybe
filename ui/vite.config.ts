@@ -6,6 +6,6 @@ const core = process.env.MM_DEV ?? 'http://127.0.0.1:7700'
 export default defineConfig({
   plugins: [svelte()],
   base: './',
-  build: { target: 'chrome120', rollupOptions: { input: { hud: 'hud.html', scene: 'scene.html', note: 'note.html' } } },
+  build: { target: 'chrome120', rollupOptions: { input: { hud: 'hud.html', scene: 'scene.html', note: 'note.html', start: 'start.html' } } },
   server: { proxy: Object.fromEntries(['/call', '/events', '/data', '/user'].map(p => [p, core])) },
 })

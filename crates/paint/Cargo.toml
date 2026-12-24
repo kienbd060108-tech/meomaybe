@@ -7,4 +7,6 @@ publish.workspace = true
 [dependencies]
 mm-core = { path = "../core" }
 image = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
 tiny-skia = { version = "0.12", default-features = false, features = ["std", "simd"] }

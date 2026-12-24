@@ -13,7 +13,7 @@ One binary, three roles.
 
 `meomaybe.exe --restore` puts taskbar, wallpaper and foreign windows back and exits (the 1-click script calls it). `--background` starts in the tray. `--self-test` prints JSON checks.
 
-main ↔ guard: newline-delimited JSON on the guard's stdin/stdout. main → guard: `{"id":n,"cmd":"taskbar","data":Taskbar}`, `chibi`, `trail`, `glass` (`{look:Glass,rules:GlassRules}`), `palette`, `windows` (list open windows), `pick`, `audio` (`{"on":bool}`), `perf`, `restore`, `quit`. guard → main: `{"id":n,"ok":…}` / `{"id":n,"err":"…"}` and events `{"ev":"fullscreen|audio|islands|explorer|glass|error","data":…}`. Latest wins: when several `taskbar` messages are queued only the last one is applied.
+main ↔ guard: newline-delimited JSON on the guard's stdin/stdout. main → guard: `{"id":n,"cmd":"taskbar","data":Taskbar}`, `chibi`, `trail`, `glass` (`{look:Glass,rules:GlassRules}`), `palette`, `aura` (the light round the main monitor; `scope:desktop` hides it under apps), `start` (`{on}`: Start and the Windows key answer us; Explorer is asked through `meomaybe-start.dll`, a WH_GETMESSAGE hook on its own threads, never a low-level hook), `windows` (list open windows), `pick`, `audio` (`{"on":bool}`), `perf`, `restore`, `quit`. guard → main: `{"id":n,"ok":…}` / `{"id":n,"err":"…"}` and events `{"ev":"fullscreen|audio|islands|explorer|glass|start|error","data":…}`. Latest wins: when several `taskbar` messages are queued only the last one is applied.
 
 ## Core API
 `mm_core::App::new(dirs: Dirs, host: Arc<dyn Host>)`, `app.call(cmd: &str, args: Value) -> Result<Value, String>`: every action in the product goes through `call`. The Tauri shell exposes exactly one command `call(cmd,args)`; `mm-dev` (Linux test server) exposes `POST /call {cmd,args}`, `GET /events` (SSE, each message `{event,payload}`), `/data/*`, `/user/*` and the built UI. So the UI is tested end to end in Chromium against the real Rust core.
@@ -27,7 +27,7 @@ Commands (args → result):
 - `state` → Snapshot
 - `patch {ptr, value, tag?}` → Snapshot. JSON pointer into `{look, prefs}`, e.g. `/look/taskbar/height`. Same `tag` within 800 ms coalesces into one undo step. Out-of-range values are clamped by `sanitize`, unknown enum text is an error.
 - `patches {items:[{ptr,value}], tag?}` atomic
-- `undo`, `redo`, `reset {section}` (`wallpaper|taskbar|widgets|chibi|trail|glass|palette|all`)
+- `undo`, `redo`, `reset {section}` (`wallpaper|taskbar|widgets|chibi|trail|glass|palette|aura|start|all`)
 - `themes {}` → `[Theme]` built-in + user; `theme_apply {id}` replaces the whole `look` in one step (rollback on host error); `theme_save {name}` , `theme_delete {id}`, `theme_export {id,path}`, `theme_import {path}` (`.meomaybe` zip: `theme.json` + media, size and path checked)
 - `library {kind?, style?, q?, offset?, limit?}` → `{total, items:[Item]}`; `library_add {paths}`, `library_remove {id}`; `item {id}`
 - `online_search {provider, q, page}` (wallhaven without key, SFW always forced; pexels/unsplash/pixabay with key), `online_get {item}` downloads to cache, emits `download {id, done, total}`, returns Item
@@ -67,7 +67,7 @@ When a value is unknown it is `null` and the UI says so. **Never invent data**: 
 14. His PC: Win10 22H2 19045, 1920×1080, Radeon RX 580, League of Legends, Spotify, Windhawk with TranslucentTaskbar, mouse "ATK X1 SE Nearlink", "USB Keyboard".
 15. Decorative fonts without Vietnamese glyphs (Outfit, Bebas Neue, Rajdhani, Cinzel, DotGothic16, Shippori Mincho…) may only set digits, Latin decoration or kanji.
 16. The button list lays itself out again only on `WM_THEMECHANGED` (measured on 22H2; a new size, `TraySettings` and size moves do nothing). The hook compares where the buttons really are with where it wants them.
-17. The edge changes by dragging (`WM_ENTERSIZEMOVE`, pointer on the edge, `WM_MOVING`, `WM_EXITSIZEMOVE`), about 0.1 s. Ending Explorer is the fallback: its icons need half a minute to come back.
+17. The edge changes by dragging (`WM_ENTERSIZEMOVE`, pointer on the edge, `WM_MOVING`, `WM_EXITSIZEMOVE`), about 0.1 s. When it fails the look stays on the edge the bar has and tries again after 4, 20 and 90 s; Explorer is never ended for it, its icons can need minutes to come back. Only one of our processes at a time touches Explorer (`shell::Turn`), and an update (`--restore --update`) leaves the edge where it is.
 18. After a change in `hook/`, run `hook/build.sh`: it builds the DLL and pins its hash.
 
 ## House rules

@@ -1782,7 +1782,8 @@ static int ComputeAndApplyNativeLayout(bool updateRegionAndTelemetry, int* outTa
         int gap = (g_Cfg.barShape == MEOMAYBE_SHAPE_TRIPLE_PILL) ? (std::max)(12, g_Cfg.islandGap) : 4;
         int from = (std::max)((totalLen - widest) / 2 + pad + leftGroupW + gap, listLocalLeft);
         int to = (totalLen + widest) / 2 - pad - rightGroupW - 8;
-        g_TaskListMaxWidth = (std::max)(48, to - from);
+        // The list keeps up to 3 pixels before its first button.
+        g_TaskListMaxWidth = (std::max)(48, to - from - 4);
     }
 
     // 5. Branch A (Win11 unified Start+Search+TaskView+Icons) vs Branch B (Classic left Start)
@@ -2017,7 +2018,8 @@ static int ComputeAndApplyNativeLayout(bool updateRegionAndTelemetry, int* outTa
     }
 
     // A few tries only: should Explorer insist on another place, asking for ever would just burn time.
-    if ((!updateRegionAndTelemetry && spanOrCountChanged) || (g_IconsMisplaced && g_MisplacedTries < 8))
+    // No icons at all: a new Explorer fills its list late, and a bar cut to nothing paints nothing that would tell us.
+    if ((!updateRegionAndTelemetry && spanOrCountChanged) || (g_IconsMisplaced && g_MisplacedTries < 8) || iconsCount == 0)
     {
         ArmSpanCheckTimer();
     }

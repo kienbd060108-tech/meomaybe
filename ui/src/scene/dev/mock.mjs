@@ -61,6 +61,8 @@ const weather = { city: 'Hà Nội', temp: 19.2, feels: 18, code: 2, text: 'Mây
 const band = (i, t) => Math.max(0, Math.min(1, (.95 - i / 60) * (.45 + .4 * S(t * 5 + i * .7) * S(t * 1.3 + i * .21) + .22 * S(t * 11 + i * 1.9))))
 
 const log = []
+const progs = [{ id: 'spotify.exe', name: 'Spotify', volume: 80, muted: false, playing: true }, { id: 'discord.exe', name: 'Discord', volume: 45, muted: true, playing: false }, { id: 'chrome.exe', name: 'Chrome', volume: 100, muted: false, playing: false }]
+const lamp = { id: 'd1', name: 'Độ sáng màn hình', value: 70 }
 const panel = { volume: 62, muted: false, outputs: [{ id: 'a', name: 'Loa (Realtek Audio)', on: true }, { id: 'b', name: 'Tai nghe USB', on: false }], mic: 80, micMuted: true, inputs: [{ id: 'm', name: 'Micro (USB)', on: true }], displays: [{ id: 'd1', name: 'DELL P2419H', on: true, primary: true, hdr: null, sources: [{ id: '15', name: 'DisplayPort 1', on: true }, { id: '17', name: 'HDMI 1', on: false }] }, { id: 'd2', name: 'LG 27GP850', on: false, primary: false, hdr: false, sources: [] }] }
 
 export default function mock() {
@@ -75,6 +77,9 @@ export default function mock() {
     lunar: ({ date }) => lunar(date),
     controls: () => panel,
     controls_set: ({ control: { kind, target }, value }) => { if (kind === 'volume') panel.volume = value; if (kind === 'mute') panel.muted = !!value; if (kind === 'audio') panel.outputs.forEach(o => { o.on = o.id === target }); log.push(kind); return panel },
+    dock_apps: () => ['Google Chrome', 'Discord', 'Spotify', 'Steam', 'Obsidian'].map(name => ({ name, target: `C:\\${name}` })),
+    mixer: a => { const p = progs.find(x => x.id === a.id); if (p) { if (a.volume != null) p.volume = a.volume; if (a.mute != null) p.muted = a.mute } return progs },
+    lights: a => { if (a.id) lamp.value = a.value; return [lamp] }, media_seek: a => { log.push(a); return null },
     dock_do: a => { log.push(a); return null }, media_key: a => { log.push(a); return null }, log: () => log, pointer: a => { send('pointer', a); return null },
     edit: a => { send('edit', a); return null },
   }
